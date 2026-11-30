@@ -100,7 +100,7 @@ The table always shows every pass with its "who can get it" column. Highlighting
 
 - For non-EU students, the U26 passes and the Fix365 are not highlighted but marked "ask the südtirolmobil Service Desk if you qualify". They may well be cheaper, but whether non-EU students can get them is unknown.
 - For students of 26 or older, the Euregio isn't highlighted because the intake doesn't ask about 28; it shows "if you are under 28".
-- This needs EU or non-EU status in the highlighting, which Adam is adding to #76. `passFits` in PR #107 currently highlights Flex and handles the Euregio differently; Richard and Laurel agree on one version before #89.
+- This needs EU or non-EU status in the highlighting, which Adam is adding to #76. `fittingPasses()` in `src/core/passes.ts` follows these tables, using the `highlight` lists of each pass in `content/steps/transport-pass.json`.
 
 ## Background: the residence permit and the length of stay
 

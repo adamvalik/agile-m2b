@@ -10,7 +10,8 @@
 // - lastChecked is a real date and not in the future
 // - every step in `requires` exists and is not the step itself
 // - `requires` has no cycles (a step cannot wait for itself through others)
-// - `passes` (#87): each name only once, and every stay has at least one pass
+// - `passes` (#87): each name only once, and every stay has at least one highlighted pass
+//   for EU and for non-EU students
 //
 // checkContent() is exported so the step data build (#44) can reuse it.
 
@@ -44,7 +45,8 @@ export function checkContent({ contentDir = defaultContentDir(), today = new Dat
   }
   const schema = JSON.parse(readFileSync(schemaPath, 'utf8'));
   const validate = new Ajv({ allErrors: true }).compile(schema);
-  const stays = schema.definitions?.pass?.properties?.fitsStay?.items?.enum ?? [];
+  const stays = schema.definitions?.stayList?.items?.enum ?? [];
+  const statuses = schema.definitions?.pass?.properties?.highlight?.required ?? [];
 
   if (!existsSync(stepsDir)) {
     warnings.push(`${shown(stepsDir)}: folder not found, so there are no step files to check`);
@@ -81,7 +83,7 @@ export function checkContent({ contentDir = defaultContentDir(), today = new Dat
     if (!validate(step)) {
       fileErrors.push(...describeSchemaErrors(validate.errors));
     } else if (step.passes) {
-      fileErrors.push(...checkPasses(step.passes, stays));
+      fileErrors.push(...checkPasses(step.passes, statuses, stays));
     }
 
     if (typeof step?.lastChecked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(step.lastChecked)) {
@@ -196,7 +198,7 @@ function checkDate(value, today) {
   return null;
 }
 
-function checkPasses(passes, stays) {
+function checkPasses(passes, statuses, stays) {
   const problems = [];
   const names = new Set();
   passes.forEach((pass, index) => {
@@ -207,11 +209,13 @@ function checkPasses(passes, stays) {
     }
     names.add(pass.name);
   });
-  for (const stay of stays) {
-    if (!passes.some((pass) => pass.fitsStay.includes(stay))) {
-      problems.push(
-        `"passes": no pass has "${stay}" in "fitsStay", so nothing would be highlighted for that stay`,
-      );
+  for (const status of statuses) {
+    for (const stay of stays) {
+      if (!passes.some((pass) => pass.highlight[status].includes(stay))) {
+        problems.push(
+          `"passes": no pass has "${stay}" in "highlight.${status}", so nothing would be highlighted for that stay`,
+        );
+      }
     }
   }
   return problems;
