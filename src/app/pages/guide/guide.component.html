@@ -87,6 +87,59 @@
     }
   </section>
 
+  @if (passes().length > 0) {
+    <section class="mt-8 border-t pt-6" aria-labelledby="passes-title">
+      <h2 id="passes-title" class="text-lg font-semibold">Passes and prices</h2>
+      <p class="mt-3 text-sm text-muted-foreground">
+        @if (passesFor; as passesFor) {
+          "Fits you" marks the passes for your answers: {{ passesFor }}.
+          <a routerLink="/intake" class="underline underline-offset-4">Change your answers</a>
+        } @else {
+          <a routerLink="/intake" class="underline underline-offset-4"
+            >Answer a few quick questions</a
+          >
+          to see which passes fit you.
+        }
+      </p>
+      <div hlmTableContainer class="mt-4">
+        <table hlmTable>
+          <caption class="sr-only">
+            Transport passes with their prices, how long they are valid and who can get them
+          </caption>
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh scope="col">Pass</th>
+              <th hlmTh scope="col" class="text-end">Price</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (row of passes(); track row.pass.name) {
+              <!-- A fitting pass gets the row's selected look and a text label, never colour alone. -->
+              <tr hlmTr [attr.data-state]="row.fits ? 'selected' : null">
+                <td hlmTd class="py-3 align-top whitespace-normal">
+                  <span class="flex flex-wrap items-center gap-2">
+                    <span class="font-medium">{{ row.pass.name }}</span>
+                    @if (row.fits) {
+                      <span hlmBadge>Fits you</span>
+                    }
+                  </span>
+                  <span class="mt-1 block text-muted-foreground">{{ row.pass.period }}</span>
+                  <span class="mt-1 block text-muted-foreground">{{ row.pass.whoCanGetIt }}</span>
+                  @if (row.note; as note) {
+                    <span class="mt-1 block">{{ note }}</span>
+                  }
+                </td>
+                <td hlmTd class="w-32 py-3 text-end align-top font-medium whitespace-normal">
+                  {{ row.pass.price }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
   @if (step.guide.fromHome; as fromHome) {
     <section class="mt-8 border-t pt-6">
       <h2 class="text-lg font-semibold">From home</h2>

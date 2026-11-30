@@ -35,6 +35,32 @@ const transportPass: Step = {
   id: 'transport-pass',
   title: 'Get your transport pass',
   requires: [{ step: 'tax-code', status: 'confirmed' }],
+  passes: [
+    {
+      name: 'U26 Fix30 Pass',
+      price: '€21',
+      period: '30 days',
+      ageLimit: 26,
+      highlight: { eu: ['semester'], 'non-eu': [] },
+      whoCanGetIt: 'Live in the EU. Italian tax code.',
+    },
+    {
+      name: 'Fix30 Pass',
+      price: '€39',
+      period: '30 days',
+      ageLimit: null,
+      highlight: { eu: ['semester'], 'non-eu': ['semester', 'year'] },
+      whoCanGetIt: 'Anyone with an Italian tax code.',
+    },
+    {
+      name: 'Fix365 Pass',
+      price: '€250',
+      period: 'One year',
+      ageLimit: null,
+      highlight: { eu: ['year'], 'non-eu': [] },
+      whoCanGetIt: 'Live in the EU. Italian tax code.',
+    },
+  ],
 };
 
 const residencePermit: Step = {
@@ -69,6 +95,17 @@ const buttonNamed = (page: HTMLElement, text: string) =>
 
 const headings = (page: HTMLElement) =>
   [...page.querySelectorAll('h2')].map((h) => h.textContent?.trim());
+
+/** The rows of the price table, as pass name and whether it is marked "Fits you". */
+const priceRows = (page: HTMLElement) =>
+  [...page.querySelectorAll('tbody tr')].map((row) => ({
+    text: row.textContent ?? '',
+    fits: row.getAttribute('data-state') === 'selected' && !!row.textContent?.includes('Fits you'),
+  }));
+const fitting = (page: HTMLElement) =>
+  priceRows(page)
+    .filter((row) => row.fits)
+    .map((row) => row.text.match(/^\s*(.+? Pass)/)?.[1]);
 
 describe('Guide', () => {
   beforeEach(() => localStorage.clear());
@@ -122,6 +159,61 @@ describe('Guide', () => {
 
     expect(page.querySelector('h1')?.textContent).toContain('Step not found');
     expect(page.querySelector('a[href="/checklist"]')).not.toBeNull();
+  });
+
+  describe('price table (#89)', () => {
+    it('lists every pass with its price, period and who can get it', async () => {
+      const page = await render('transport-pass');
+
+      expect(headings(page)).toContain('Passes and prices');
+      const rows = priceRows(page);
+      expect(rows).toHaveLength(3);
+      expect(rows[0].text).toContain('U26 Fix30 Pass');
+      expect(rows[0].text).toContain('€21');
+      expect(rows[0].text).toContain('30 days');
+      expect(rows[0].text).toContain('Live in the EU. Italian tax code.');
+    });
+
+    it('marks nothing without answers and links to the questions', async () => {
+      const page = await render('transport-pass');
+
+      expect(fitting(page)).toEqual([]);
+      expect(page.querySelector('section a[href="/intake"]')?.textContent).toContain(
+        'Answer a few quick questions',
+      );
+    });
+
+    it('marks the passes for the stay and age', async () => {
+      saveAnswers({ status: 'eu', arrivalDate: '2027-03-01', stay: 'semester', under26: 'yes' });
+      const page = await render('transport-pass');
+
+      expect(fitting(page)).toEqual(['U26 Fix30 Pass']);
+      expect(page.textContent).toContain('your answers: EU citizen, one semester, under 26.');
+    });
+
+    it('marks by stay only without an age answer', async () => {
+      saveAnswers({ status: 'eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('transport-pass');
+
+      expect(fitting(page)).toEqual(['U26 Fix30 Pass', 'Fix30 Pass']);
+    });
+
+    it('tells non-EU students to ask about the passes for EU residents', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'year', under26: 'yes' });
+      const page = await render('transport-pass');
+
+      expect(fitting(page)).toEqual(['Fix30 Pass']);
+      expect(priceRows(page)[0].text).toContain(
+        'Ask the südtirolmobil Service Desk if you qualify.',
+      );
+    });
+
+    it('shows no price table on a guide without passes', async () => {
+      const page = await render('tax-code');
+
+      expect(headings(page)).not.toContain('Passes and prices');
+      expect(page.querySelector('table')).toBeNull();
+    });
   });
 
   describe('marking the step done', () => {
