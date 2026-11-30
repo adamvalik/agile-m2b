@@ -25,3 +25,27 @@ export function fittingPasses<T extends Pass>(passes: readonly T[], answers: Pas
   const hasUnder26Pass = forAge.some((pass) => pass.ageLimit === AGE_ASKED);
   return hasUnder26Pass ? forAge.filter((pass) => pass.ageLimit !== null) : forAge;
 }
+
+/**
+ * The label next to a pass in the price table, or null. Follows the notes for #89:
+ * - non-EU students: a pass highlighted for EU students but never for non-EU students (the U26
+ *   passes and the Fix365) may still be open to them, but that is unknown, so it says to ask.
+ *   Once the research confirms it and the pass gets `highlight` stays for non-EU students,
+ *   the label goes away;
+ * - 26 or older: a student may still be under the age limit of a pass for older students (the
+ *   Euregio Ticket Students, under 28). The intake does not ask about that age, so the pass is
+ *   not highlighted but gets this label.
+ * A pass whose age limit the student is already over gets no label.
+ */
+export function passNote(pass: Pass, answers: PassAnswers): string | null {
+  const limit = pass.ageLimit;
+  const is26OrOlder = answers.under26 === 'no';
+  if (is26OrOlder && limit !== null && limit <= AGE_ASKED) return null;
+
+  const onlyForEu = pass.highlight.eu.length > 0 && pass.highlight['non-eu'].length === 0;
+  if (answers.status === 'non-eu' && onlyForEu) {
+    return 'Ask the südtirolmobil Service Desk if you qualify.';
+  }
+  if (is26OrOlder && limit !== null) return `If you are under ${limit}.`;
+  return null;
+}

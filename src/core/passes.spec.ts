@@ -1,5 +1,5 @@
 import { isStay, type Stay, type Under26 } from './answers';
-import { fittingPasses, type PassAnswers } from './passes';
+import { fittingPasses, type PassAnswers, passNote } from './passes';
 import type { Audience, Pass } from './step';
 import { findStep, loadSteps } from './steps';
 
@@ -92,6 +92,48 @@ describe('fittingPasses', () => {
       'Euregio',
       'Fix30',
     ]);
+  });
+});
+
+describe('passNote', () => {
+  const askDesk = 'Ask the südtirolmobil Service Desk if you qualify.';
+  const under28 = 'If you are under 28.';
+
+  function notes(answers: PassAnswers): Record<string, string> {
+    const found: Record<string, string> = {};
+    for (const p of passes) {
+      const note = passNote(p, answers);
+      if (note !== null) found[p.name] = note;
+    }
+    return found;
+  }
+
+  // The labels in the notes for #89 in research/step-facts/stay-and-age.md. They don't depend
+  // on the stay.
+  it.each<[Audience, Under26 | undefined, Record<string, string>]>([
+    ['eu', 'yes', {}],
+    ['eu', 'no', { Euregio: under28 }],
+    ['eu', undefined, {}],
+    ['non-eu', 'yes', { 'U26 Fix30': askDesk, 'U26 Fix365': askDesk, Fix365: askDesk }],
+    ['non-eu', 'no', { Fix365: askDesk, Euregio: under28 }],
+    ['non-eu', undefined, { 'U26 Fix30': askDesk, 'U26 Fix365': askDesk, Fix365: askDesk }],
+  ])('labels the passes for a %s student, under 26: %s', (status, under26, expected) => {
+    for (const stay of stays) {
+      expect(notes({ status, stay, under26 })).toEqual(expected);
+    }
+  });
+
+  it('treats "prefer not to say" like no age answer', () => {
+    for (const status of statuses) {
+      expect(notes({ status, stay: 'year', under26: 'prefer-not-to-say' })).toEqual(
+        notes({ status, stay: 'year' }),
+      );
+    }
+  });
+
+  it('drops the Service Desk label once a pass is highlighted for non-EU students too', () => {
+    const confirmed = pass('Fix365', null, ['year'], ['year']);
+    expect(passNote(confirmed, { status: 'non-eu', stay: 'year' })).toBeNull();
   });
 });
 
