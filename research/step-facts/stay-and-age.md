@@ -6,7 +6,7 @@
 | Issue | #85 (part of #76) |
 | Last checked | 2026-11-30 |
 | Researched by | Laurel |
-| Reviewed by | _pending (Richard, #86)_ |
+| Reviewed by | Richard (2026-11-30, #86) |
 
 Story #76 adds two intake questions: whether the student stays for **one semester or a full year**, and whether they are **under 26** (this one is optional). The transport pass guide uses the answers, together with EU or non-EU status, to highlight the passes that fit in its price table (#89). This file records what the official sources say about each pass. Statuses: **confirmed** (an official source says so), **unknown** (not settled by an official source).
 
