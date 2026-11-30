@@ -14,5 +14,6 @@ Contents (Sprint 1):
 | `progress.ts` | `loadDone()`, `saveDone()` and `toggleDone()`: the ids of the steps marked done, in `localStorage` next to the answers | #78 |
 | `passes.ts` | `fittingPasses()`: the transport passes to highlight in the price table, by EU or non-EU status, stay and, if given, age; `passNote()`: the label next to a pass, "Ask the südtirolmobil Service Desk if you qualify." for non-EU students or "If you are under 28." for students of 26 or older | #87 |
 | `timeline.ts` | `buildTimeline()`: puts the checklist items in the phases before travel, first week and later, with the days until arrival, days left to each due date, overdue steps and what to do now; `phaseOf()` and `daysBetween()` | #83 |
+| `timeline-view.ts` | `timelineMarks()`: the points on the timeline line (today, the arrival day, the phases) in screen order; the texts for them, the countdown, the days left and `timelineNote()`, which gives a step with a deadline its latest date and how it is counted | #84 |
 
 Every module gets a `*.spec.ts` next to it. Tests run with `npm test` (Vitest).
