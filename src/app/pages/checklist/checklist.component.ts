@@ -31,8 +31,11 @@ export class Checklist {
 
   protected readonly marks = inject(DoneMarks);
 
+  /** Before the arrival date, the next step is one that can start from home. */
+  private readonly today = new Date();
+
   protected readonly items = computed(() =>
-    this.answers ? toChecklistItems(this.ordered, this.answers, this.marks.ids()) : [],
+    this.answers ? toChecklistItems(this.ordered, this.answers, this.marks.ids(), this.today) : [],
   );
 
   protected readonly progress = computed(() => checklistProgress(this.items()));
