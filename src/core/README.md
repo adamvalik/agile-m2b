@@ -13,5 +13,6 @@ Contents (Sprint 1):
 | `checklist-items.ts` | `toChecklistItems()`: Next, Waiting, Optional, Done and to-do per step, what each step still waits for given the done marks, and its due date; `stepNote()` and `stepShortName()` for the checklist rows; `checklistProgress()`: required steps done and the next step | #52, #80, #81 |
 | `progress.ts` | `loadDone()`, `saveDone()` and `toggleDone()`: the ids of the steps marked done, in `localStorage` next to the answers | #78 |
 | `passes.ts` | `fittingPasses()`: the transport passes to highlight in the price table, by EU or non-EU status, stay and, if given, age; `passNote()`: the label next to a pass, "Ask the südtirolmobil Service Desk if you qualify." for non-EU students or "If you are under 28." for students of 26 or older | #87 |
+| `timeline.ts` | `buildTimeline()`: puts the checklist items in the phases before travel, first week and later, with the days until arrival, days left to each due date, overdue steps and what to do now; `phaseOf()` and `daysBetween()` | #83 |
 
 Every module gets a `*.spec.ts` next to it. Tests run with `npm test` (Vitest).
