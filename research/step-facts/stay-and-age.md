@@ -8,7 +8,7 @@
 | Researched by | Laurel |
 | Reviewed by | _pending (Richard, #86)_ |
 
-Story #76 adds two intake questions: whether the student stays for **one semester or a full year**, and (optionally) whether they are **under 26**. The transport pass guide uses the answers, together with EU or non-EU status, to highlight the passes that fit in its price table (#89). This file records what the official sources say about each pass. Statuses: **confirmed** (an official source says so), **unknown** (not settled by an official source).
+Story #76 adds two intake questions: whether the student stays for **one semester or a full year**, and whether they are **under 26** (this one is optional). The transport pass guide uses the answers, together with EU or non-EU status, to highlight the passes that fit in its price table (#89). This file records what the official sources say about each pass. Statuses: **confirmed** (an official source says so), **unknown** (not settled by an official source).
 
 ## Summary for the rules
 
@@ -18,32 +18,35 @@ Story #76 adds two intake questions: whether the student stays for **one semeste
 | 2 | For **a full year**, the yearly passes are cheaper: U26 Fix365 (€153) under 26, Fix365 (€250) otherwise | **confirmed** (our sums from official prices) | [3][4] |
 | 3 | The **U26** passes need the order at least one day before the 26th birthday | **confirmed** | [3] |
 | 4 | The **Euregio Ticket Students** is yearly only, under 28 when applying, and can't be cancelled | **confirmed** | [6] |
-| 5 | The **Fix30** and **Flex** passes have no age or EU residence rule, so they fit non-EU students | **confirmed** | [5][11] |
-| 6 | The **U26** and **Fix365** passes need EU or Swiss residence (or residence in the province, or work in South Tyrol for Fix365) | **confirmed**; whether non-EU students living in Bolzano count is **unknown** | [3][4] |
+| 5 | The **Fix30** has no age or residence rule (tax code only). The **Flex** is open to anyone who studies in South Tyrol. Both fit non-EU students | **confirmed** | [5][11] |
+| 6 | The **U26** passes need EU or Swiss residence, or residence in the province; the **Fix365** needs EU or Swiss residence, or work in South Tyrol | **confirmed**; whether a non-EU student living in Bolzano counts for either is **unknown** | [3][4] |
 | 7 | A pass can be refunded if the student leaves early | **unknown**: no page says so | [3][4][6][11][12] |
 
-All prices match `transport-pass.md` (checked 2026-11-17) and the pass data in PR #107. Nothing changed since then.
+All prices match `transport-pass.md` (checked 2026-11-17) and the pass data in PR #107. The Fix30 is not in `transport-pass.md` on `main` yet; PR #107 adds it. Nothing else changed.
 
 ## Semester or year
 
-A unibz semester is about five months. Each monthly pass runs **30 calendar days** from the day it is issued and has to be bought again for the next 30 days; a pass that is not renewed turns into a Flex Pass at no extra cost. [3][11] So a semester is five or six monthly passes, and a full year about ten to twelve.
+Each monthly pass runs **30 calendar days** from the day it is issued and has to be bought again for the next 30 days; a pass that is not renewed turns into a Flex Pass at no extra cost. [3][11] How many periods a stay needs depends on the student's dates; the unibz academic calendar has the semester dates. [13]
 
-### Cost by length of stay
+### Cost by number of 30-day periods
 
-| Pass | One semester (5 to 6 x 30 days) | Full year (10 to 12 x 30 days) | Monthly is cheaper up to | Source |
-|---|---|---|---|---|
-| U26 Fix30, €21 each | €105 to €126 | €210 to €252 | 7 periods (7 x €21 = €147, below €153) | [3] |
-| U26 Fix365, €153 | €153 | €153 | | [3] |
-| Fix30, €39 each | €195 to €234 | €390 to €468 | 6 periods (6 x €39 = €234, below €250) | [11] |
-| Fix365, €250 | €250 | €250 | | [4] |
-| Euregio Ticket Students, €377 | €377 (yearly only) | €377 | | [6] |
-| Flex | per km, at most €22 a day and €650 a year | same | | [5] |
+| Periods | About | U26 Fix30, €21 each | Fix30, €39 each |
+|---|---|---|---|
+| 4 | 4 months | €84 | €156 |
+| 5 | 5 months | €105 | €195 |
+| 6 | 6 months | €126 | €234 |
+| 7 | 7 months | €147 | €273 |
+| 8 | 8 months | €168 | €312 |
+| 10 | 10 months | €210 | €390 |
+| 12 | a year | €252 | €468 |
+| | **Yearly pass** | **U26 Fix365: €153** [3] | **Fix365: €250** [4] |
 
-- **One semester:** the U26 Fix30 (under 26) or the Fix30 (26 or older) costs less than the yearly pass, even for six periods.
-- **Full year:** the U26 Fix365 or the Fix365 costs less from the eighth (U26) or seventh (Fix365) period on.
-- **Flex:** pay per kilometre, from 13 cents per km for the first 1,000 km in a year. It suits students who travel little, for either stay. [5]
-- **Euregio Ticket Students:** there is **no semester option**; it is "valid for one year from the date of application". [6] For a semester it costs more than five or six Fix30 passes; it only pays off for a student who also travels a lot in Tyrol or Trentino.
-- **Fix365 monthly option:** the Fix365 pages also mention an option "from 39 EUR per month". [4][7] Whether it has a minimum term, or can be stopped at any time, is **unknown**. For a semester, the Fix30 (€39 for 30 days, no commitment stated) is the clear choice.
+- **U26:** monthly is cheaper up to **7 periods** (7 x €21 = €147, below €153). [3]
+- **26 or older:** the Fix30 is cheaper than the Fix365 up to **6 periods** (6 x €39 = €234, below €250). [4][11]
+- So a stay of about half a year is cheaper with monthly passes, and a full year with the yearly pass. This is why the app asks "one semester or a full year" and not exact dates.
+- **Euregio Ticket Students, €377:** there is **no semester option**; it is "valid for one year from the date of application". [6] For a full year it is cheaper than 10 to 12 Fix30 periods (€390 to €468), which matters for students who can't get the Fix365 (see Who can get each pass). It also covers Tyrol and Trentino.
+- **Flex:** pay per kilometre: 13 cents per km for the first 1,000 km in a year, less after that, at most €22 a day and €650 a year. It suits students who travel little, for either stay. [5]
+- **Fix365 monthly option:** the Fix365 pages also mention an option "from 39 EUR per month". [4][7] PR #107 says this is the Fix30, which also costs €39; no page links the two, so that is **our reading**. Whether the option has a minimum term is **unknown**. For a semester, the Fix30 (€39 for 30 days, no commitment stated) is the clear choice.
 
 ### Refunds when leaving early
 
@@ -64,8 +67,8 @@ A unibz semester is about five months. Each monthly pass runs **30 calendar days
 | Fix30, Fix365, Flex | no age rule, no under-26 price | | [4][5][11] |
 
 - The age counts **when ordering**, not on arrival: a student who arrives at 25 and turns 26 before ordering cannot get the U26 passes. [3] Keep the birthday note in the guide; the intake still asks only "under 26".
+- **Turning 26 during the stay:** each U26 Fix30 period is a new order, so after the 26th birthday the next period is a Fix30 at €39. For example, 2 x €21 + 4 x €39 = €198 for six periods, more than the U26 Fix365 at €153 bought before the birthday. Whether a U26 Fix365 bought at 25 stays valid after the birthday is **unknown** (open question 1). [3][11] For the guide: a student who turns 26 during the stay should compare both before ordering.
 - **The U19** fits only students under 19, so few exchange students. Leave it out of the table, or show it in a footnote.
-- **Validity after the 26th birthday (unknown):** the U26 page ties the age only to ordering. It doesn't say whether a yearly pass bought at 25 stays valid after the 26th birthday, or whether it can be renewed. [3]
 
 ## Who can get each pass
 
@@ -73,21 +76,31 @@ A unibz semester is about five months. Each monthly pass runs **30 calendar days
 |---|---|---|---|
 | U26 Fix30, U26 Fix365 | live in the EU or Switzerland, or resident in the province; Italian tax code | **unknown**: depends on whether "resident in the province" covers them (`transport-pass.md`, open question 1) | [3] |
 | Fix30 | Italian tax code only | yes | [11] |
-| Fix365 | live in the EU or Switzerland, or work in South Tyrol; Italian tax code | only if they work in South Tyrol | [4] |
-| Flex | live in the EU or Switzerland, or **work or study** in South Tyrol; Italian tax code | yes | [5] |
+| Fix365 | "a resident of the European Union" or Switzerland, or work in South Tyrol; Italian tax code | **unknown**: yes if they work in South Tyrol; otherwise depends on whether living in Bolzano counts as EU residence | [4] |
+| Flex | live in the EU or Switzerland, or **work or study** in South Tyrol; Italian tax code | yes, because they study in South Tyrol | [5] |
 | Euregio Ticket Students | enrolled at a university in Tyrol, South Tyrol or Trentino; no residence or tax code rule stated | probably yes; whether one-semester exchange students can get it is **unknown** | [6] |
 
 ## Notes for the price table (#89)
 
-The table always shows every pass with its "who can get it" column. Highlighting uses stay, then age if given, then EU or non-EU status:
+The table always shows every pass with its "who can get it" column. Highlighting uses stay, then age if given, then EU or non-EU status. Flex is never highlighted: it fits both stays for students who travel little, so the table shows it as an alternative.
+
+**EU students**
 
 | Stay | Under 26 | 26 or older | No age answer |
 |---|---|---|---|
 | One semester | U26 Fix30 | Fix30 | U26 Fix30 and Fix30 |
-| Full year | U26 Fix365 (Euregio as "also fits, covers Tyrol and Trentino") | Fix365; Euregio "if you are under 28" | U26 Fix365 and Fix365 |
+| Full year | U26 Fix365 | Fix365; Euregio "if you are under 28" | U26 Fix365 and Fix365 |
 
-- **Flex** fits both stays for students who travel little; show it as an alternative, not highlighted.
-- **Non-EU students:** the U26 passes and the Fix365 depend on EU residence. For them, highlight the **Fix30** (semester) or the **Fix30 and Flex** (year), and mark the U26 passes "ask the Service Desk if you qualify". This needs EU or non-EU status in the highlighting, which Adam is adding to #76.
+**Non-EU students**
+
+| Stay | Under 26 | 26 or older | No age answer |
+|---|---|---|---|
+| One semester | Fix30 | Fix30 | Fix30 |
+| Full year | Euregio and Fix30 | Fix30; Euregio "if you are under 28" | Euregio and Fix30 |
+
+- For non-EU students, the U26 passes and the Fix365 are not highlighted but marked "ask the südtirolmobil Service Desk if you qualify". They may well be cheaper, but whether non-EU students can get them is unknown.
+- For students of 26 or older, the Euregio isn't highlighted because the intake doesn't ask about 28; it shows "if you are under 28".
+- This needs EU or non-EU status in the highlighting, which Adam is adding to #76. `passFits` in PR #107 currently highlights Flex and handles the Euregio differently; Richard and Laurel agree on one version before #89.
 
 ## Background: the residence permit and the length of stay
 
@@ -95,7 +108,7 @@ Why the stay question doesn't change the steps: every exchange student stays at 
 
 - Foreigners staying "per periodi non superiori ai tre mesi" for study need no residence permit. [1] The declaration of presence page says the same as "non superiore a 90 giorni". [2]
 - So every non-EU exchange student needs the permit, and the step stays for all of them (`residence-permit.md`).
-- Stays of three months or less need a declaration of presence instead: the Schengen entry stamp counts as the declaration, but students arriving through another Schengen country declare at the Questura within 8 days of entering Italy. [2] This applies to full degree students' short stays, not to exchange students (#97, #98).
+- **Declaration of presence:** non-EU visitors staying three months or less make a declaration of presence instead. The Schengen entry stamp counts as the declaration; someone arriving through another Schengen country declares at the Questura within 8 days of entering Italy. [2] This doesn't apply to exchange students. It could matter for a full degree student who comes for a short stay before enrolling (#97, #98).
 - For stays under 90 days, non-EU students get the tax code at the Agenzia delle Entrate; for longer stays it comes with the permit application. (Sources 10 and 12 in `tax-code.md`.)
 
 ## Unknown and conflicting
@@ -105,14 +118,15 @@ Why the stay question doesn't change the steps: every exchange student stays at 
 
 ## Personal data
 
-The intake questions are ranges and optional; Definition of Done point 8 already allows them.
+The stay question is a range and the age question is optional; Definition of Done point 8 already allows both.
 
 ## Open questions
 
-1. Does a U26 Fix365 bought before the 26th birthday stay valid for the full 365 days? (Ask the südtirolmobil Service Desk, +39 0471 220 880.)
-2. Can non-EU students living in Bolzano for a semester get the U26 passes? (Already open as question 1 in `transport-pass.md`.)
+1. Does a U26 Fix365 bought before the 26th birthday stay valid for the full 365 days, and can a student who turns 26 during the stay keep the U26 price? (Ask the südtirolmobil Service Desk, +39 0471 220 880.)
+2. Can non-EU students living in Bolzano for a semester get the U26 passes or the Fix365? (The U26 part is already open as question 1 in `transport-pass.md`.)
 3. Can a yearly pass (U26 Fix365, Fix365) be refunded if the student leaves early, and does the Fix365 monthly option have a minimum term? (Read the online purchase terms, or ask the Service Desk.)
 4. Can one-semester exchange students get the Euregio Ticket Students? (Already open as question 2 in `transport-pass.md`.)
+5. How long are the unibz semesters in 2026/27, from the first lecture to the last exam? The calendar PDF could not be read automatically. [13]
 
 ## Sources
 
@@ -128,3 +142,4 @@ The intake questions are ranges and optional; Definition of Done point 8 already
 10. südtirolmobil – Price list 2026 (PDF, file dated 2026-10-12), text could not be extracted on 2026-11-26: https://www.suedtirolmobil.info/fileadmin/Preisliste_2026_EN.pdf
 11. südtirolmobil – südtirolmobil Fix30 Pass, checked 2026-11-30: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmobil-fix30-pass
 12. südtirolmobil – Refunds and credit, checked 2026-11-30: https://www.suedtirolmobil.info/en/contact-us/refunds-and-credit
+13. unibz Study Guide – Academic calendar 2026/27 (PDF linked from https://guide.unibz.it/en/life-on-campus/academic-calendar), text could not be extracted on 2026-11-30: https://guide.unibz.it/assets/life-on-campus/academic-calendar/academic-calendar-2026-2027_def.pdf
