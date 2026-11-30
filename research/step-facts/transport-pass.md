@@ -11,12 +11,12 @@
 ## Summary for the guide
 
 - **Under 26:** the **südtirolmobil U26 Pass** costs €153 for 365 days or €21 for 30 days. It must be ordered at least one day before the 26th birthday. [1][5][7]
-- **26 or older:** the **Fix365 Pass** costs €250 per year, the **Flex Pass** is paid per kilometre (up to €22 per day and €650 per year), and students under 28 can get the **Euregio Ticket Students** for €377 per year. [6][8][10]
-- The U26, Fix365 and Flex passes need a valid **Italian tax code**, so the tax code comes first. [1][6][8] The Euregio Ticket Students page doesn't mention one. [10]
+- **26 or older:** the **Fix30 Pass** costs €39 for 30 days and asks only for a tax code, so it is cheaper than the Fix365 for a semester (see `stay-and-age.md`). The **Fix365 Pass** costs €250 per year, the **Flex Pass** is paid per kilometre (up to €22 per day and €650 per year), and students under 28 can get the **Euregio Ticket Students** for €377 per year. [6][8][10][15]
+- The U26, Fix30, Fix365 and Flex passes need a valid **Italian tax code**, so the tax code comes first. [1][6][8][15] The Euregio Ticket Students page doesn't mention one. [10]
 - Ordering also needs an **ID card or passport** (team experience; stated on the Flex Pass page). [6]
 - The pass is ordered **online** in the südtirolmobil portal. The card is then **picked up in person at an Infopoint**, usually a few days later (team experience). [1][3]
 - Until the card is ready, students can buy **single tickets in the südtirolmobil app** with a name and a credit card; no tax code is mentioned. [4]
-- Whether **non-EU students** who are not resident in the province can get the U26 Pass is **unknown**. The Flex Pass is explicitly open to people who study in South Tyrol. [5][6]
+- Whether **non-EU students** who are not resident in the province can get the U26 Pass is **unknown**. The Fix30 Pass asks only for a tax code, and the Flex Pass is explicitly open to people who study in South Tyrol. [5][6][15]
 
 ## Name
 
@@ -150,18 +150,18 @@ Who to ask: südtirolmobil Service Desk, +39 0471 220 880. [3]
 
 ## Sources
 
-1. südtirolmobil – südtirolmobil U26 Pass (EN), checked 2026-11-17: https://www.altoadigemobilita.info/en/tickets/ticket-finder/suedtirolmobil-u26-pass
+1. südtirolmobil – südtirolmobil U26 Pass (EN), checked 2026-11-30: https://www.altoadigemobilita.info/en/tickets/ticket-finder/suedtirolmobil-u26-pass
 2. unibz Study Guide – Public transportation, checked 2026-11-17: https://guide.unibz.it/en/life-on-campus/public-transportation
 3. südtirolmobil – südtirolmobil Pass: the connection you need, checked 2026-11-17: https://www.suedtirolmobil.info/en/tickets/suedtirolmobil-fix365-pass-the-connection-you-need
-4. südtirolmobil – Buy tickets and check in online, checked 2026-11-17: https://suedtirolmobil.info/en/tickets/mobile-ticketing/buying-tickets-online
+4. südtirolmobil – Buy tickets and check in online, checked 2026-11-30: https://suedtirolmobil.info/en/tickets/mobile-ticketing/buying-tickets-online
 5. altoadigemobilità – altoadigemobilità U26 Pass (IT), checked 2026-11-17: https://www.suedtirolmobil.info/it/ticket/trovaticket/altoadigemobilita-u26-pass
-6. südtirolmobil – südtirolmobil Flex Pass, checked 2026-11-17: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmonil-flex-pass
+6. südtirolmobil – südtirolmobil Flex Pass, checked 2026-11-30: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmonil-flex-pass
 7. südtirolmobil – südtirolmobil U26 Pass (DE), checked 2026-11-17: https://www.suedtirolmobil.info/de/tickets/ticketfinder/suedtirolmobil-u26-pass
-8. südtirolmobil – südtirolmobil Fix365 Pass, checked 2026-11-17: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmobil-fix365-pass
-9. südtirolmobil – südtirolmobil passes, checked 2026-11-17: https://www.suedtirolmobil.info/en/tickets/fix365
-10. südtirolmobil – Euregio Ticket Students, checked 2026-11-17: https://suedtirolmobil.info/en/tickets/ticket-finder/euregio-ticket-students
-11. südtirolmobil – Ticket offices, checked 2026-11-17: https://www.suedtirolmobil.info/en/tickets/where-to-buy-tickets/suedtirolmobil-ticket-offices
+8. südtirolmobil – südtirolmobil Fix365 Pass, checked 2026-11-30: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmobil-fix365-pass
+9. südtirolmobil – südtirolmobil passes, checked 2026-11-30: https://www.suedtirolmobil.info/en/tickets/fix365
+10. südtirolmobil – Euregio Ticket Students, checked 2026-11-30: https://suedtirolmobil.info/en/tickets/ticket-finder/euregio-ticket-students
+11. südtirolmobil – Ticket offices, checked 2026-11-30: https://www.suedtirolmobil.info/en/tickets/where-to-buy-tickets/suedtirolmobil-ticket-offices
 12. südtirolmobil – Ticket finder, checked 2026-11-17: https://www.suedtirolmobil.info/en/tickets/ticket-finder
 13. Autonomous Province of Bolzano – Government resolution No. 356 of 27 May 2025, in force from 1 June 2025, checked 2026-11-14: https://www.suedtirolmobil.info/fileadmin/pdf/2025_News/Beschluss_der_Landesregierung_Nr._356_vom_27.05.2025.PDF (could not be rechecked on 2026-11-17: the file refused automated access)
 14. unibz – Exchange Students' Guide (file dated 2026-01-22), section "How to get around", checked 2026-11-17: https://www.unibz.it/assets/Documents/2026-01-22-International-Students-Guide-2025.pdf
-15. südtirolmobil – südtirolmobil Fix30 Pass, checked 2026-11-27: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmobil-fix30-pass
+15. südtirolmobil – südtirolmobil Fix30 Pass, checked 2026-11-30: https://www.suedtirolmobil.info/en/tickets/ticket-finder/suedtirolmobil-fix30-pass
