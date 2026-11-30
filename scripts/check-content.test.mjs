@@ -232,22 +232,27 @@ test('ignores files that are not JSON', () => {
 
 function pass(overrides = {}) {
   return {
-    name: 'Flex Pass',
-    price: '€22 a day at most',
-    period: 'No fixed period',
+    name: 'Fix30 Pass',
+    price: '€39',
+    period: '30 days from the day it is issued',
     ageLimit: null,
-    fitsStay: ['semester', 'year'],
-    whoCanGetIt: 'Anyone who studies in South Tyrol.',
+    highlight: { eu: ['semester', 'year'], 'non-eu': ['semester', 'year'] },
+    whoCanGetIt: 'Anyone with an Italian tax code.',
     ...overrides,
   };
 }
 
-test('a step with passes for every stay passes', () => {
+test('a step with a highlighted pass for every status and stay passes', () => {
   const result = run({
     'transport-pass.json': validStep({
       passes: [
-        pass({ name: 'U26 Fix30 Pass', ageLimit: 26, fitsStay: ['semester'] }),
-        pass({ name: 'Fix365 Pass', fitsStay: ['year'] }),
+        pass({
+          name: 'U26 Fix30 Pass',
+          ageLimit: 26,
+          highlight: { eu: ['semester'], 'non-eu': [] },
+        }),
+        pass({ name: 'Fix30 Pass', highlight: { eu: ['year'], 'non-eu': ['semester', 'year'] } }),
+        pass({ name: 'Flex Pass', highlight: { eu: [], 'non-eu': [] } }),
       ],
     }),
   });
@@ -266,22 +271,35 @@ test('fails when a pass has no age limit', () => {
   assertError(result, 'transport-pass.json', 'missing required field "passes[0].ageLimit"');
 });
 
-test('fails when a pass fits an unknown stay', () => {
+test('fails when a pass is highlighted for an unknown stay', () => {
   const result = run({
-    'transport-pass.json': validStep({ passes: [pass({ fitsStay: ['month'] })] }),
+    'transport-pass.json': validStep({
+      passes: [pass({ highlight: { eu: ['month'], 'non-eu': ['semester', 'year'] } })],
+    }),
   });
-  assertError(result, '"passes[0].fitsStay[0]" must be one of: semester, year');
+  assertError(result, '"passes[0].highlight.eu[0]" must be one of: semester, year');
+});
+
+test('fails when a pass has no list for non-EU students', () => {
+  const result = run({
+    'transport-pass.json': validStep({
+      passes: [pass({ highlight: { eu: ['semester', 'year'] } })],
+    }),
+  });
+  assertError(result, 'missing required field "passes[0].highlight.non-eu"');
 });
 
 test('fails when two passes have the same name', () => {
   const result = run({ 'transport-pass.json': validStep({ passes: [pass(), pass()] }) });
-  assertError(result, '"passes[1].name" is "Flex Pass", which an earlier pass already uses');
+  assertError(result, '"passes[1].name" is "Fix30 Pass", which an earlier pass already uses');
 });
 
-test('fails when no pass fits a stay', () => {
+test('fails when no pass is highlighted for a stay', () => {
   const result = run({
-    'transport-pass.json': validStep({ passes: [pass({ fitsStay: ['year'] })] }),
+    'transport-pass.json': validStep({
+      passes: [pass({ highlight: { eu: ['semester', 'year'], 'non-eu': ['year'] } })],
+    }),
   });
-  assertError(result, '"passes": no pass has "semester" in "fitsStay"');
+  assertError(result, '"passes": no pass has "semester" in "highlight.non-eu"');
   assert.deepEqual(result.steps, {});
 });

@@ -43,8 +43,11 @@ export interface Pass {
   readonly period: string;
   /** Only for people under this age when they order; null if the pass has no age rule. */
   readonly ageLimit: number | null;
-  /** The stays the pass is worth it for. */
-  readonly fitsStay: readonly Stay[];
+  /**
+   * The stays to highlight the pass for, by EU or non-EU status. An empty list means never,
+   * for example the Flex Pass, or a pass non-EU students may not be able to get.
+   */
+  readonly highlight: Readonly<Record<Audience, readonly Stay[]>>;
   readonly whoCanGetIt: string;
 }
 

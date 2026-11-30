@@ -138,7 +138,7 @@
       }
     },
     "passes": {
-      "description": "Only for the transport pass: the passes shown in the price table, in the order to show them. The app highlights the ones that fit the student's stay and, if given, age.",
+      "description": "Only for the transport pass: the passes shown in the price table, in the order to show them. The app highlights the ones that fit the student's EU or non-EU status, stay and, if given, age.",
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/definitions/pass" }
@@ -179,10 +179,16 @@
         }
       }
     },
+    "stayList": {
+      "description": "Stays: \"semester\" (one semester), \"year\" (a full year), both, or none.",
+      "type": "array",
+      "items": { "enum": ["semester", "year"] },
+      "uniqueItems": true
+    },
     "pass": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "price", "period", "ageLimit", "fitsStay", "whoCanGetIt"],
+      "required": ["name", "price", "period", "ageLimit", "highlight", "whoCanGetIt"],
       "properties": {
         "name": {
           "description": "Name of the pass, as close to the official name as possible, for example \"U26 Fix30 Pass\". Each name only once.",
@@ -204,12 +210,15 @@
           "type": ["integer", "null"],
           "minimum": 1
         },
-        "fitsStay": {
-          "description": "The stays the pass is worth it for: \"semester\" (one semester), \"year\" (a full year) or both. Every stay needs at least one pass.",
-          "type": "array",
-          "items": { "enum": ["semester", "year"] },
-          "minItems": 1,
-          "uniqueItems": true
+        "highlight": {
+          "description": "The stays to highlight the pass for, for EU students (\"eu\") and for non-EU students (\"non-eu\"). Use an empty list to never highlight it for them, for example the Flex Pass, or a pass non-EU students may not be able to get. Under 26, a highlighted U26 pass replaces the passes without an age limit; 26 or older, only passes without an age limit are highlighted. Every stay needs at least one highlighted pass for EU and for non-EU students.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["eu", "non-eu"],
+          "properties": {
+            "eu": { "$ref": "#/definitions/stayList" },
+            "non-eu": { "$ref": "#/definitions/stayList" }
+          }
         },
         "whoCanGetIt": {
           "description": "Who can get the pass, apart from the age limit: residence, work or study, tax code.",

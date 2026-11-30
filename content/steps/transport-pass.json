@@ -73,7 +73,7 @@
       "price": "€21",
       "period": "30 days from the day it is issued",
       "ageLimit": 26,
-      "fitsStay": ["semester"],
+      "highlight": { "eu": ["semester"], "non-eu": [] },
       "whoCanGetIt": "Live in the EU or Switzerland, or in the Province of Bolzano. Italian tax code."
     },
     {
@@ -81,7 +81,7 @@
       "price": "€153",
       "period": "One year from the day it is issued",
       "ageLimit": 26,
-      "fitsStay": ["year"],
+      "highlight": { "eu": ["year"], "non-eu": [] },
       "whoCanGetIt": "Live in the EU or Switzerland, or in the Province of Bolzano. Italian tax code."
     },
     {
@@ -89,7 +89,7 @@
       "price": "€39",
       "period": "30 days from the day it is issued",
       "ageLimit": null,
-      "fitsStay": ["semester"],
+      "highlight": { "eu": ["semester"], "non-eu": ["semester", "year"] },
       "whoCanGetIt": "Anyone with an Italian tax code."
     },
     {
@@ -97,7 +97,7 @@
       "price": "€250",
       "period": "One year",
       "ageLimit": null,
-      "fitsStay": ["year"],
+      "highlight": { "eu": ["year"], "non-eu": [] },
       "whoCanGetIt": "Live in the EU or Switzerland, or work in South Tyrol. Italian tax code."
     },
     {
@@ -105,7 +105,7 @@
       "price": "Per kilometre, at most €22 a day and €650 a year",
       "period": "No fixed period: you pay for what you travel",
       "ageLimit": null,
-      "fitsStay": ["semester", "year"],
+      "highlight": { "eu": [], "non-eu": [] },
       "whoCanGetIt": "Live in the EU or Switzerland, or work or study in South Tyrol. Italian tax code."
     },
     {
@@ -113,7 +113,7 @@
       "price": "€377",
       "period": "One year from the day you apply",
       "ageLimit": 28,
-      "fitsStay": ["year"],
+      "highlight": { "eu": [], "non-eu": ["year"] },
       "whoCanGetIt": "Enrolled at a university in South Tyrol, Tyrol or Trentino. Also covers Tyrol and parts of Trentino."
     }
   ]
