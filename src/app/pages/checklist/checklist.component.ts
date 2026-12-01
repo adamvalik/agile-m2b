@@ -24,6 +24,7 @@ import {
   timelineMarks,
   timelineNote,
 } from '../../../core/timeline-view';
+import { ClearData } from '../../clear-data/clear-data.component';
 import { DoneMarks } from '../../done-marks';
 import { STEPS } from '../../steps';
 import { TODAY } from '../../today';
@@ -38,7 +39,7 @@ import { TODAY } from '../../today';
  */
 @Component({
   selector: 'app-checklist',
-  imports: [RouterLink, NgIcon, HlmBadgeImports, HlmButtonImports, HlmCheckboxImports],
+  imports: [RouterLink, NgIcon, ClearData, HlmBadgeImports, HlmButtonImports, HlmCheckboxImports],
   providers: [provideIcons({ lucideArrowRight, lucidePlane })],
   templateUrl: './checklist.component.html',
 })
