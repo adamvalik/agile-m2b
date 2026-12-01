@@ -26,7 +26,15 @@
         Remove your answers and progress from this device? This cannot be undone.
       </p>
       <div class="flex gap-2">
-        <button hlmBtn size="sm" variant="destructive" type="button" (click)="clear()">
+        <!-- red-700 (red-800 on hover) keeps 4.5:1 on the light red background (WCAG 1.4.3). -->
+        <button
+          hlmBtn
+          size="sm"
+          variant="destructive"
+          type="button"
+          class="text-red-700 hover:text-red-800"
+          (click)="clear()"
+        >
           Yes, clear my data
         </button>
         <button hlmBtn size="sm" variant="ghost" type="button" (click)="cancel()">Cancel</button>
