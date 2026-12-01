@@ -176,11 +176,11 @@ Make sure the private tab is closed.
 
 - Read through the notes together while it's fresh and fill gaps.
 - Mark each problem by severity: **blocker** (couldn't continue), **serious** (got through with difficulty or a hint), **minor** (noticed, no effect).
-- Hand the note sheet to Laurel for the findings summary (#94). Richard uses the guide problems for #95.
+- Fill in the participant's file in [sessions/](sessions/) (T1.md to T4.md), or hand the note sheet below to Laurel, for the findings summary (#94). Richard uses the guide problems for #95.
 
 ## Note sheet
 
-Copy this once per participant.
+The same fields as the files in [sessions/](sessions/), for paper. Copy this once per participant.
 
 ```markdown
 ### T_ (EU / non-EU, semester / year, arrived about _ weeks ago)
@@ -202,8 +202,5 @@ Steps already done: tax code _, transport pass _, residence permit _, SIM _, ban
 | F. Before arrival | rating _ /5; would open: _ | missing: |
 
 Problems (blocker / serious / minor):
--
-
-Quotes (short, no identifying details):
 -
 ```

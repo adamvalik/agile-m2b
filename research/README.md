@@ -11,5 +11,5 @@ Evidence behind the Product Vision. Collected in autumn 2026 for a related cours
 | [interviews/](interviews/) | Notes from 5 student interviews (P1 to P5), with names and identifying details removed |
 | [competitor-research.md](competitor-research.md), [competitor-research-2.md](competitor-research-2.md) | Existing solutions |
 | [step-facts/](step-facts/) | Checked facts for the five official steps (#2), with sources and last-checked dates, and the dependency table between the steps (#41) |
-| [user-tests/](user-tests/) | Sprint 2 user tests with students in Bolzano (#14): the test script, and later the findings summary, with no personal details |
+| [user-tests/](user-tests/) | Sprint 2 user tests with students in Bolzano (#14): the test script, one notes file per participant in `sessions/`, and later the findings summary, with no personal details |
 
