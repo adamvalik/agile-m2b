@@ -2,6 +2,7 @@ import { toIsoDate } from './arrival-date';
 import { buildChecklist } from './checklist';
 import {
   type ChecklistItem,
+  checklistProgress,
   type ItemStep,
   stepNote,
   stepShortName,
@@ -165,6 +166,9 @@ describe('toChecklistItems with done marks', () => {
     expect(stepNote(transport)).toBe(
       'Start from home. May wait for: residence permit, Italian SIM card (not confirmed yet).',
     );
+    expect(stepNote(transport, true)).toBe(
+      'May wait for: residence permit, Italian SIM card (not confirmed yet).',
+    );
 
     const taxCode = itemFor(itemsFor('non-eu'), 'tax-code');
     expect(taxCode.state).toBe('todo');
@@ -188,6 +192,94 @@ describe('toChecklistItems with done marks', () => {
 
   it('ignores done marks for steps that are not on the checklist', () => {
     expect(itemsFor('eu', ['residence-permit', 'no-such-step'])).toEqual(itemsFor('eu'));
+  });
+});
+
+describe('toChecklistItems before the arrival date', () => {
+  // Arrival on Mon 1 March 2027, as in itemsFor().
+  const before = new Date(2027, 1, 18);
+  const onArrival = new Date(2027, 2, 1, 9, 30);
+  const states = (status: 'eu' | 'non-eu', today: Date, done: string[] = []) =>
+    toChecklistItems(
+      buildChecklist(steps, { status }),
+      { arrivalDate: '2027-03-01' },
+      new Set(done),
+      today,
+    ).map((item) => [item.step.id, item.state]);
+
+  it('gives a non-EU student a step from home as next, not the residence permit', () => {
+    expect(states('non-eu', before)).toEqual([
+      ['residence-permit', 'todo'],
+      ['tax-code', 'next'],
+      ['transport-pass', 'waiting'],
+      ['bank-account', 'optional'],
+      ['sim-card', 'optional'],
+    ]);
+  });
+
+  it('moves next to the next step from home once one is done', () => {
+    expect(states('non-eu', before, ['tax-code'])).toEqual([
+      ['residence-permit', 'todo'],
+      ['tax-code', 'done'],
+      ['transport-pass', 'next'],
+      ['bank-account', 'optional'],
+      ['sim-card', 'optional'],
+    ]);
+  });
+
+  it('gives a step for after arrival as next once nothing from home is left', () => {
+    const items = states('non-eu', before, ['tax-code', 'transport-pass']);
+    expect(items[0]).toEqual(['residence-permit', 'next']);
+  });
+
+  it('keeps the checklist order from the arrival day on', () => {
+    expect(states('non-eu', onArrival)[0]).toEqual(['residence-permit', 'next']);
+    expect(states('non-eu', new Date(2027, 2, 5))[0]).toEqual(['residence-permit', 'next']);
+  });
+
+  it('changes nothing for an EU student, whose next step is already from home', () => {
+    expect(states('eu', before)).toEqual(states('eu', onArrival));
+  });
+
+  it('counts the student as arrived when no date for today is given', () => {
+    const [first] = itemsFor('non-eu');
+    expect([first.step.id, first.state]).toEqual(['residence-permit', 'next']);
+  });
+});
+
+describe('checklistProgress', () => {
+  const count = (items: ChecklistItem[]) => {
+    const { done, total, next } = checklistProgress(items);
+    return { done, total, next: next?.step.id ?? null };
+  };
+
+  it('counts only required steps and names the next one', () => {
+    expect(count(itemsFor('non-eu'))).toEqual({ done: 0, total: 3, next: 'residence-permit' });
+  });
+
+  it('updates the count and the next step when a step is marked or unmarked', () => {
+    expect(count(itemsFor('non-eu', ['residence-permit']))).toEqual({
+      done: 1,
+      total: 3,
+      next: 'tax-code',
+    });
+    expect(count(itemsFor('non-eu', ['residence-permit', 'tax-code']))).toEqual({
+      done: 2,
+      total: 3,
+      next: 'transport-pass',
+    });
+  });
+
+  it('leaves done optional steps out of the count', () => {
+    expect(count(itemsFor('eu', ['sim-card']))).toEqual({ done: 0, total: 2, next: 'tax-code' });
+  });
+
+  it('gives no next step once every required step is done', () => {
+    expect(count(itemsFor('eu', ['tax-code', 'transport-pass']))).toEqual({
+      done: 2,
+      total: 2,
+      next: null,
+    });
   });
 });
 

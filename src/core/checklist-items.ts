@@ -4,7 +4,9 @@ import type { ChecklistStep } from './checklist';
 
 /**
  * How a step shows on the checklist (design/mobile/06-step-states.png):
- * - `next`: the one step to do now, the first required step that is neither done nor waiting
+ * - `next`: the one step to do now, the first required step that is neither done nor waiting.
+ *   Before the arrival date it is the first such step that can start from home; a step that
+ *   can only be done in Bolzano is next before arrival only when nothing from home is left
  * - `waiting`: a required step with a confirmed link to a step that is not done yet
  * - `optional`: the step file says `"optional": true`
  * - `todo`: any other required step
@@ -33,11 +35,15 @@ export interface ChecklistItem<T extends ItemStep = ItemStep> {
  * `done` holds the ids of the steps the student marked as done. A waiting step becomes available
  * once every step it needs through a confirmed link is done. Unknown links never make a step wait:
  * they stay a note until the linked step is done.
+ *
+ * `today` decides whether the student has arrived. Without it, the student counts as arrived,
+ * so every available step can be next.
  */
 export function toChecklistItems<T extends ItemStep>(
   ordered: readonly T[],
   answers: Pick<Answers, 'arrivalDate'>,
   done: ReadonlySet<string> = new Set(),
+  today?: Date,
 ): ChecklistItem<T>[] {
   const byId = new Map(ordered.map((step) => [step.id, step]));
   const notDone = (step: T, status: 'confirmed' | 'unknown') =>
@@ -46,8 +52,15 @@ export function toChecklistItems<T extends ItemStep>(
       .map((link) => byId.get(link.step))
       .filter((target): target is T => target !== undefined);
   const arrival = fromIsoDate(answers.arrivalDate);
+  const beforeArrival = today !== undefined && arrival !== null && startOfDay(today) < arrival;
 
-  let nextGiven = false;
+  // The steps that could be next: required, not done and not waiting.
+  const candidates = ordered.filter(
+    (step) => !done.has(step.id) && !step.optional && notDone(step, 'confirmed').length === 0,
+  );
+  const next =
+    (beforeArrival ? candidates.find((step) => step.startFromHome) : undefined) ?? candidates[0];
+
   return ordered.map((step): ChecklistItem<T> => {
     if (done.has(step.id)) {
       return { step, state: 'done', waitsFor: [], mayWaitFor: [], dueDate: dueDate(step, arrival) };
@@ -58,9 +71,8 @@ export function toChecklistItems<T extends ItemStep>(
       state = 'optional';
     } else if (waitsFor.length > 0) {
       state = 'waiting';
-    } else if (!nextGiven) {
+    } else if (step === next) {
       state = 'next';
-      nextGiven = true;
     } else {
       state = 'todo';
     }
@@ -72,6 +84,10 @@ export function toChecklistItems<T extends ItemStep>(
       dueDate: dueDate(step, arrival),
     };
   });
+}
+
+function startOfDay(date: Date): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 /**
@@ -91,14 +107,17 @@ export function stepShortName(title: string): string {
   return title.replace(/\s*\([^)]*\)\s*$/, '').replace(/^\S+\s+(?:your|an|a|the)\s+/i, '');
 }
 
-/** The line under a step's title on the checklist. */
-export function stepNote(item: ChecklistItem): string {
+/**
+ * The line under a step's title on the checklist. Once the student has arrived (`arrived`), a
+ * step without a deadline no longer gets "Start from home." or "After you arrive." (#12).
+ */
+export function stepNote(item: ChecklistItem, arrived = false): string {
   const names = (steps: readonly ItemStep[]) => steps.map((s) => stepShortName(s.title)).join(', ');
   const parts: string[] = [];
   const deadline = item.step.deadline;
   if (item.waitsFor.length > 0) {
     parts.push(`Waits for: ${names(item.waitsFor)}.`);
-  } else if (!deadline) {
+  } else if (!deadline && !arrived) {
     parts.push(item.step.startFromHome ? 'Start from home.' : 'After you arrive.');
   }
   if (deadline) {
@@ -120,4 +139,28 @@ export function stepsNeeding<T extends ChecklistStep>(steps: readonly T[], id: s
   return steps.filter((step) =>
     step.requires.some((link) => link.step === id && link.status === 'confirmed'),
   );
+}
+
+/** The summary at the top of the checklist: required steps done out of all required steps. */
+export interface ChecklistProgress<T extends ItemStep = ItemStep> {
+  readonly done: number;
+  readonly total: number;
+  /** The step to do now, or null when no required step can be done yet or all are done. */
+  readonly next: ChecklistItem<T> | null;
+}
+
+/**
+ * Counts the required steps that are done and finds the next step, from the items that
+ * `toChecklistItems` gives. Optional steps are left out of the count, so a student can finish
+ * the checklist without them.
+ */
+export function checklistProgress<T extends ItemStep>(
+  items: readonly ChecklistItem<T>[],
+): ChecklistProgress<T> {
+  const required = items.filter((item) => !item.step.optional);
+  return {
+    done: required.filter((item) => item.state === 'done').length,
+    total: required.length,
+    next: items.find((item) => item.state === 'next') ?? null,
+  };
 }

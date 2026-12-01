@@ -1,6 +1,8 @@
 // Types for one step of the checklist, matching content/step.schema.json (#43).
 // The step data itself is generated from content/steps/ at build time (#44).
 
+import type { Stay } from './answers';
+
 /** Who a step applies to. */
 export type Audience = 'eu' | 'non-eu';
 
@@ -34,6 +36,21 @@ export interface Guide {
   readonly whatComesNext: readonly string[];
 }
 
+export interface Pass {
+  readonly name: string;
+  readonly price: string;
+  /** How long the pass is valid. */
+  readonly period: string;
+  /** Only for people under this age when they order; null if the pass has no age rule. */
+  readonly ageLimit: number | null;
+  /**
+   * The stays to highlight the pass for, by EU or non-EU status. An empty list means never,
+   * for example the Flex Pass, or a pass non-EU students may not be able to get.
+   */
+  readonly highlight: Readonly<Record<Audience, readonly Stay[]>>;
+  readonly whoCanGetIt: string;
+}
+
 export interface Step {
   /** The file name without .json, for example "tax-code". */
   readonly id: string;
@@ -48,4 +65,6 @@ export interface Step {
   /** Date the facts were last checked, as YYYY-MM-DD. */
   readonly lastChecked: string;
   readonly guide: Guide;
+  /** Only on the transport pass, in the order to show them. */
+  readonly passes?: readonly Pass[];
 }
