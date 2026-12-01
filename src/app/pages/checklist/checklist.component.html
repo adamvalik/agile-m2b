@@ -5,9 +5,23 @@
     aria-label="Your answers"
     class="mt-6 flex items-center justify-between gap-4 rounded-xl bg-muted/60 p-4"
   >
-    <div>
-      <p class="font-medium">{{ answers.status === 'eu' ? 'EU citizen' : 'Non-EU citizen' }}</p>
-      <p class="text-sm text-muted-foreground">Arriving {{ arrival }}, staying {{ stay }}</p>
+    <div class="flex items-center gap-3">
+      @if (countdown(); as countdown) {
+        <ng-icon name="lucidePlane" size="1.125rem" class="shrink-0" aria-hidden="true" />
+        <div>
+          <p class="font-medium">{{ countdown }}</p>
+          <p class="text-sm text-muted-foreground">
+            {{ status }}, {{ arrival() }}, staying {{ stay }}
+          </p>
+        </div>
+      } @else {
+        <div>
+          <p class="font-medium">{{ status }}</p>
+          <p class="text-sm text-muted-foreground">
+            {{ capitalize(arrival()) }}, staying {{ stay }}
+          </p>
+        </div>
+      }
     </div>
     <a hlmBtn variant="outline" routerLink="/intake">
       Change<span class="sr-only"> your answers</span>
@@ -33,7 +47,9 @@
         <div class="mt-4 border-t pt-4">
           <h2 class="text-sm text-muted-foreground">Your next step</h2>
           <p class="mt-1 text-lg font-semibold">{{ next.step.title }}</p>
-          <p class="mt-1 text-sm text-muted-foreground">{{ note(next) }}</p>
+          @if (note(next); as text) {
+            <p class="mt-1 text-sm text-muted-foreground">{{ text }}</p>
+          }
           <a hlmBtn size="sm" class="mt-3" [routerLink]="['/steps', next.step.id]">
             Open guide<span class="sr-only">: {{ next.step.title }}</span>
             <ng-icon name="lucideArrowRight" aria-hidden="true" />
@@ -43,60 +59,121 @@
     </section>
   }
 
-  <ol class="mt-6 grid gap-3" aria-label="Steps in the order to do them">
-    @for (item of items(); track item.step.id) {
-      @let done = item.state === 'done';
+  <!-- The timeline (#84, design/mobile/11 and 12): a line joins today, the arrival day and the phases. -->
+  <ol class="mt-8" aria-label="Your timeline">
+    @for (mark of timelineMarks(); track $index) {
       <li
-        class="flex items-center gap-2 rounded-xl border ps-3 transition-colors has-[a:hover]:bg-muted/50"
-        [class.border-2]="item.state === 'next'"
-        [class.border-primary]="item.state === 'next'"
-        [class.border-dashed]="item.state === 'optional'"
+        class="relative ps-10 pb-8 before:absolute before:start-[11px] before:top-7 before:bottom-1 before:w-0.5 before:rounded-full before:bg-border last:pb-0 last:before:hidden"
       >
-        <!-- The padding gives the 16 px box a tap area of at least 24 px (WCAG 2.5.8). -->
-        <!-- The checkbox takes its name from this label (spartan links them through inputId). -->
-        <label class="flex shrink-0 cursor-pointer items-center p-1">
-          <hlm-checkbox
-            [inputId]="'done-' + item.step.id"
-            [checked]="done"
-            (checkedChange)="marks.toggle(item.step.id)"
-          />
-          <span class="sr-only">Done: {{ item.step.title }}</span>
-        </label>
-        <a
-          [routerLink]="['/steps', item.step.id]"
-          class="flex flex-1 flex-wrap items-center gap-3 rounded-e-xl ps-1 pe-4 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
-          [class.py-3]="done"
-          [class.py-4]="!done"
+        <span
+          class="absolute start-0 top-0 flex size-6 items-center justify-center"
+          aria-hidden="true"
         >
-          <!-- Badges sit beside the text and move below it when the row gets too narrow. -->
-          <span class="min-w-40 flex-1">
-            <span class="block font-medium" [class.text-muted-foreground]="done">{{
-              item.step.title
-            }}</span>
-            @if (!done) {
-              <span class="mt-0.5 block text-sm text-muted-foreground">{{ note(item) }}</span>
+          @switch (mark.kind) {
+            @case ('today') {
+              <span class="size-3 rounded-full bg-foreground"></span>
             }
-          </span>
-          <span class="ms-auto flex shrink-0 flex-col items-end gap-1.5">
-            @switch (item.state) {
-              @case ('done') {
-                <span hlmBadge class="bg-green-700 text-white">Done</span>
-              }
-              @case ('next') {
-                <span hlmBadge>Next</span>
-              }
-              @case ('waiting') {
-                <span hlmBadge variant="secondary">Waiting</span>
-              }
-              @case ('optional') {
-                <span hlmBadge variant="outline">Optional</span>
-              }
+            @case ('arrival') {
+              <ng-icon name="lucidePlane" size="1.125rem" />
             }
-            @if (!done && item.dueDate; as due) {
-              <span hlmBadge class="bg-amber-700 text-white">Due {{ formatDueDate(due) }}</span>
+            @case ('phase') {
+              <span
+                class="size-3.5 rounded-full bg-background"
+                [class]="
+                  isCurrent(mark.phase)
+                    ? 'border-[3px] border-foreground'
+                    : 'border-2 border-muted-foreground'
+                "
+              ></span>
             }
-          </span>
-        </a>
+          }
+        </span>
+
+        @switch (mark.kind) {
+          @case ('today') {
+            <p class="font-medium">{{ todayText }}</p>
+          }
+          @case ('arrival') {
+            @let text = arrivalText();
+            <p class="font-medium">{{ text.title }}</p>
+            @if (text.detail) {
+              <p class="text-sm text-muted-foreground">{{ text.detail }}</p>
+            }
+          }
+          @case ('phase') {
+            @let text = phaseText(mark.phase);
+            <h2 class="text-xl font-semibold tracking-tight">{{ text.title }}</h2>
+            @if (text.detail) {
+              <p class="mt-1 text-sm text-muted-foreground">{{ text.detail }}</p>
+            }
+            <ol class="mt-4 grid gap-3" [attr.aria-label]="text.title">
+              @for (entry of entriesOf(mark.phase); track entry.item.step.id) {
+                @let item = entry.item;
+                @let done = item.state === 'done';
+                <li
+                  data-step
+                  class="flex items-center gap-2 rounded-xl border ps-3 transition-colors has-[a:hover]:bg-muted/50"
+                  [class.border-2]="item.state === 'next'"
+                  [class.border-primary]="item.state === 'next'"
+                  [class.border-dashed]="item.state === 'optional'"
+                >
+                  <!-- The padding gives the 16 px box a tap area of at least 24 px (WCAG 2.5.8). -->
+                  <!-- The checkbox takes its name from this label (spartan links them through inputId). -->
+                  <label class="flex shrink-0 cursor-pointer items-center p-1">
+                    <hlm-checkbox
+                      [inputId]="'done-' + item.step.id"
+                      [checked]="done"
+                      (checkedChange)="marks.toggle(item.step.id)"
+                    />
+                    <span class="sr-only">Done: {{ item.step.title }}</span>
+                  </label>
+                  <a
+                    [routerLink]="['/steps', item.step.id]"
+                    class="flex flex-1 flex-wrap items-center gap-3 rounded-e-xl ps-1 pe-4 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                    [class.py-3]="done"
+                    [class.py-4]="!done"
+                  >
+                    <!-- Badges sit beside the text and move below it when the row gets too narrow. -->
+                    <span class="min-w-40 flex-1">
+                      <span class="block font-medium" [class.text-muted-foreground]="done">{{
+                        item.step.title
+                      }}</span>
+                      @if (!done && note(item); as text) {
+                        <span class="mt-0.5 block text-sm text-muted-foreground">{{ text }}</span>
+                      }
+                    </span>
+                    <span class="ms-auto flex shrink-0 flex-col items-end gap-1.5">
+                      @switch (item.state) {
+                        @case ('done') {
+                          <span hlmBadge class="bg-green-700 text-white">Done</span>
+                        }
+                        @case ('next') {
+                          <span hlmBadge>Next</span>
+                        }
+                        @case ('waiting') {
+                          <span hlmBadge variant="secondary">Waiting</span>
+                        }
+                        @case ('optional') {
+                          <span hlmBadge variant="outline">Optional</span>
+                        }
+                      }
+                      @if (entry.overdue) {
+                        <span hlmBadge class="bg-red-100 text-red-700">Overdue</span>
+                      } @else if (!done && item.dueDate; as due) {
+                        <span hlmBadge class="bg-amber-700 text-white"
+                          >Due {{ formatDueDate(due) }}</span
+                        >
+                        @if (entry.daysLeft !== null) {
+                          <span hlmBadge variant="outline">{{ daysLeftText(entry.daysLeft) }}</span>
+                        }
+                      }
+                    </span>
+                  </a>
+                </li>
+              }
+            </ol>
+          }
+        }
       </li>
     }
   </ol>

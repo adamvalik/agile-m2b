@@ -107,14 +107,17 @@ export function stepShortName(title: string): string {
   return title.replace(/\s*\([^)]*\)\s*$/, '').replace(/^\S+\s+(?:your|an|a|the)\s+/i, '');
 }
 
-/** The line under a step's title on the checklist. */
-export function stepNote(item: ChecklistItem): string {
+/**
+ * The line under a step's title on the checklist. Once the student has arrived (`arrived`), a
+ * step without a deadline no longer gets "Start from home." or "After you arrive." (#12).
+ */
+export function stepNote(item: ChecklistItem, arrived = false): string {
   const names = (steps: readonly ItemStep[]) => steps.map((s) => stepShortName(s.title)).join(', ');
   const parts: string[] = [];
   const deadline = item.step.deadline;
   if (item.waitsFor.length > 0) {
     parts.push(`Waits for: ${names(item.waitsFor)}.`);
-  } else if (!deadline) {
+  } else if (!deadline && !arrived) {
     parts.push(item.step.startFromHome ? 'Start from home.' : 'After you arrive.');
   }
   if (deadline) {
