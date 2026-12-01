@@ -166,6 +166,9 @@ describe('toChecklistItems with done marks', () => {
     expect(stepNote(transport)).toBe(
       'Start from home. May wait for: residence permit, Italian SIM card (not confirmed yet).',
     );
+    expect(stepNote(transport, true)).toBe(
+      'May wait for: residence permit, Italian SIM card (not confirmed yet).',
+    );
 
     const taxCode = itemFor(itemsFor('non-eu'), 'tax-code');
     expect(taxCode.state).toBe('todo');

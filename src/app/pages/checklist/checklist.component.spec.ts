@@ -343,6 +343,8 @@ describe('Checklist', () => {
 
       expect(page.textContent).not.toContain('Before you travel');
       expect(page.textContent).not.toContain('until you arrive');
+      expect(page.textContent).not.toContain('Start from home.');
+      expect(page.textContent).not.toContain('After you arrive.');
       expect(timelinePoints(page)).toEqual([
         'Mon 1 March: you arrived in Bolzano',
         'Today, Wed 3 March',

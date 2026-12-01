@@ -108,12 +108,15 @@ export function daysLeftText(daysLeft: number): string {
  * The line under a step on the timeline. A step with a due date names the latest day and how the
  * deadline is counted (#12): "By Wed 10 March: 8 working days after you arrive, counting
  * Saturdays.", or once it has passed, "Was due Wed 10 March, ... Do it as soon as you can."
- * Other steps get the checklist note from `stepNote()`.
+ * Other steps get the checklist note from `stepNote()`, without the advice on when to start once
+ * the student has arrived, so the note can be empty.
  */
-export function timelineNote(item: ChecklistItem, today: Date): string {
+export function timelineNote(item: ChecklistItem, today: Date, arrived: boolean): string {
   const deadline = item.step.deadline;
   const due = item.dueDate;
-  if (!deadline || !due || item.state === 'done' || item.waitsFor.length > 0) return stepNote(item);
+  if (!deadline || !due || item.state === 'done' || item.waitsFor.length > 0) {
+    return stepNote(item, arrived);
+  }
 
   const days = `${deadline.workingDays} working ${deadline.workingDays === 1 ? 'day' : 'days'}`;
   if (daysBetween(today, due) < 0) {

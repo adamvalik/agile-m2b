@@ -112,7 +112,7 @@ export class Checklist {
   }
 
   protected note(item: ChecklistItem): string {
-    return timelineNote(item, this.today);
+    return timelineNote(item, this.today, this.timeline()?.arrived ?? false);
   }
 
   protected readonly capitalize = capitalize;

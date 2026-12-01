@@ -169,28 +169,33 @@ describe('daysLeftText', () => {
 describe('timelineNote', () => {
   it('gives the latest date for the permit and how the deadline is counted', () => {
     const permit = item(timeline(beforeArrival), 'residence-permit');
-    expect(timelineNote(permit, beforeArrival)).toBe(
+    expect(timelineNote(permit, beforeArrival, false)).toBe(
       'By Wed 10 March: 8 working days after you arrive, counting Saturdays.',
     );
   });
 
   it('still gives the date on the due day itself', () => {
     const due = new Date(2027, 2, 10, 18, 0);
-    expect(timelineNote(item(timeline(due), 'residence-permit'), due)).toBe(
+    expect(timelineNote(item(timeline(due), 'residence-permit'), due, true)).toBe(
       'By Wed 10 March: 8 working days after you arrive, counting Saturdays.',
     );
   });
 
   it('says to act as soon as possible once the date has passed', () => {
     const permit = item(timeline(afterFirstWeek), 'residence-permit');
-    expect(timelineNote(permit, afterFirstWeek)).toBe(
+    expect(timelineNote(permit, afterFirstWeek, true)).toBe(
       'Was due Wed 10 March, 8 working days after you arrived. Do it as soon as you can.',
     );
   });
 
   it('gives other steps the checklist note', () => {
-    expect(timelineNote(item(timeline(beforeArrival), 'tax-code'), beforeArrival)).toBe(
+    expect(timelineNote(item(timeline(beforeArrival), 'tax-code'), beforeArrival, false)).toBe(
       'Start from home.',
     );
+  });
+
+  it('drops the advice on when to start once the student has arrived (#12)', () => {
+    expect(timelineNote(item(timeline(firstWeek), 'tax-code'), firstWeek, true)).toBe('');
+    expect(timelineNote(item(timeline(firstWeek), 'sim-card'), firstWeek, true)).toBe('');
   });
 });
