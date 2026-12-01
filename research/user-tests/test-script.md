@@ -25,10 +25,8 @@ We test the app, not the student. Pre-arrival value can only be checked indirect
 
 ## Before the day
 
-- [ ] Check which of #84 (timeline), #89 (price table) and #101 (clear my data) are live on the morning of 2 December. Parts 6 and 7 below depend on them.
-- [ ] Open the live app on a phone and run through the script once.
-- [ ] Check "Your next step" for a non-EU student arriving in 10 days. Until the fix for the checklist lands, the app shows the residence permit, which can only be done after arriving (see Part 3).
-- [ ] Check whether the transport pass guide lists the Fix30 (Richard is adding it) and adjust the answer key in Part 4 if not.
+- [ ] Everything the script uses is live since 1 December: the timeline (#84), the price table (#89), clear my data (#101), the next step fix for non-EU students (#111) and the Fix30 in the guide (#112). On the morning of the sessions, check that nothing was merged since that changes the flow.
+- [ ] Open the live app on a phone and run through the script once, as an EU and as a non-EU student.
 - [ ] Assign each participant one guide (Part 4), so every guide is covered: the non-EU participant always gets the residence permit, the others the tax code or the transport pass.
 - [ ] Give each participant a code (T1, T2, T3, ...). Use only the code in the notes.
 - [ ] Print or copy the note sheet (end of this file), one per participant. Have a timer ready (a phone stopwatch).
@@ -80,7 +78,7 @@ When the checklist is on screen, say:
 
 - Note what they name and why, word for word if short.
 - Score B as **sensible** if the step makes sense for someone arriving in 10 days, even when it differs from "Your next step" in the app. Note separately whether it matches the app.
-- **Known issue:** before arrival, the app may show the residence permit as "Your next step" for non-EU students, although it can only be done after arriving (see "Before the day"). A non-EU participant who names the tax code is right. Record it as sensible, not matching, and note the mismatch as a finding for the summary (#94).
+- Before arrival, "Your next step" is a step that can start from home: the tax code if nothing is done yet, for EU and non-EU students alike (#111).
 - Then ask: "Is there anything on this screen you don't understand?"
 
 ## Part 4: Follow a guide (8 min, goals C and D)
@@ -105,7 +103,7 @@ Open the assigned guide and ask its questions one by one. For each, note: found 
 | Question | Answer in the guide |
 |---|---|
 | What do you need before you can order the pass? | an Italian tax code |
-| Which pass would you choose, and what does it cost? | from the guide text: under 26, the U26 Pass (€153 for 365 days or €21 for 30 days); 26 or older, the Flex Pass (per km, at most €650 a year) or, under 28, the Euregio Ticket Students (€377); EU students also the Fix365 (€250); the Fix30 (€39) once it is in the guide. With the price table (#89) live: the highlighted pass. Note whether they find one that fits them |
+| Which pass would you choose, and what does it cost? | the pass marked "Fits you" in the price table, which depends on their status, stay and age. In the guide text: under 26, the U26 Pass (€153 for 365 days or €21 for 30 days); 26 or older, the Fix30 (€39 for 30 days) for a semester, the Fix365 (€250, EU students) for a year, or the Flex or the Euregio Ticket Students (€377, under 28). Note whether they find the table and whether they agree with "Fits you" |
 | How do you get the card itself? | order online in the südtirolmobil portal, pick it up at an Infopoint |
 | How do you travel until the card is ready? | single tickets in the südtirolmobil app |
 
@@ -135,11 +133,13 @@ Say:
 - **Don't let them close the private tab:** on most phones, closing the only private tab ends the private session and deletes the saved data. We would record "done mark lost" for something the browser did, not the app.
 - Note: did they find how to mark it done? After reloading, is the done mark still there, and does "Your next step" change?
 
-## Part 6: After arrival (4 min, only if the timeline #84 is live)
+## Part 6: After arrival (4 min)
 
 Say:
 
 > Now imagine you arrived **5 days ago**. Change your arrival date to 5 days before today.
+
+("Change" is at the top of the checklist and opens the intake again.)
 
 Then ask:
 
@@ -147,12 +147,15 @@ Then ask:
 2. What should you do now?
 3. Is anything late, or due soon? How do you know?
 
-Note whether they find "Change", and whether they understand the phases and the deadline. If the timeline isn't live, skip this part and note "skipped".
+- Note whether they find "Change", and whether they understand the phases ("In your first week" instead of "Before you travel") and the deadline.
+- What to expect: the before-travel phase is gone and its steps are now in "In your first week". Non-EU students see the residence permit with its due date and the days left. EU students have no step with a deadline, so for them question 3 should be "no".
 
-## Part 7: Optional checks (2 min, only what is live)
+## Part 7: Price table and clear my data (3 min)
 
-- **Price table (#89):** if it's live and they haven't seen it in Part 4, open the transport pass guide and ask: "Which pass fits you?" Note whether the highlighted pass is the one they would pick.
-- **Clear my data (#101):** ask: "Imagine you used a friend's phone. How would you remove your answers?" Note whether they find it and understand what it removes.
+- **Price table (#89):** if they haven't seen it in Part 4, open the transport pass guide and ask: "Which pass would you pick?" Note whether it is the one marked "Fits you", and whether the labels next to the passes make sense to them.
+  - **Known issue:** a student of 26 or older staying one semester also sees "If you are under 28." next to the Euregio Ticket Students, although it is yearly only and costs more than monthly passes for a semester. If they pick it for that reason, note it as a finding.
+- **Clear my data (#101), always last:** ask: "Imagine you used a friend's phone. How would you remove your answers?" Note whether they find "Clear my data" at the bottom of the checklist and understand what it removes.
+  - After clearing, the app goes back to the first page without a message saying the data was removed (a known gap). Note their reaction: do they know it worked?
 
 ## Part 8: Before you arrived (3 min, goal F)
 
@@ -182,7 +185,7 @@ Copy this once per participant.
 ```markdown
 ### T_ (EU / non-EU, semester / year, arrived about _ weeks ago)
 
-Team: guide _, notes _. Live that day: timeline yes/no, price table yes/no, clear data yes/no.
+Team: guide _, notes _.
 
 Steps already done: tax code _, transport pass _, residence permit _, SIM _, bank _
 
@@ -193,8 +196,9 @@ Steps already done: tax code _, transport pass _, residence permit _, SIM _, ban
 | C. Guide: _ | Q1 _ / Q2 _ / Q3 _ / Q4 _ / Q5 _ (found, hint, not found) | |
 | D. Non-EU review | | wrong / missing / different: |
 | E. Done mark kept after reload | yes/no; next step changed: yes/no | |
-| Timeline (Part 6) | skipped / done | |
-| Optional (Part 7) | | |
+| Timeline (Part 6) | found Change: yes/no; understood phases: yes/no; deadline: yes/no | |
+| Price table (Part 7) | picked: _ ; matches "Fits you": yes/no | labels: |
+| Clear my data (Part 7) | found: yes/no; knew it worked: yes/no | |
 | F. Before arrival | rating _ /5; would open: _ | missing: |
 
 Problems (blocker / serious / minor):
