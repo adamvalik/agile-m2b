@@ -23,20 +23,31 @@ import {
 import { HlmAlertImports } from '@spartan-ng/helm/alert';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmTableImports } from '@spartan-ng/helm/table';
 import { loadAnswers } from '../../../core/answers';
 import { formatDueDate, formatLongDate, fromIsoDate } from '../../../core/arrival-date';
 import { dueDate, stepShortName, stepsNeeding } from '../../../core/checklist-items';
+import { fittingPasses, type PassAnswers, passNote } from '../../../core/passes';
 import { findStep, mainSource } from '../../../core/steps';
 import { DoneMarks } from '../../done-marks';
 import { STEPS } from '../../steps';
 
 /**
  * The guide for one step (sketch 07), read from its file in content/steps/. Under the facts the
- * student marks the step done, or undoes the mark (#79, sketches 09 and 10).
+ * student marks the step done, or undoes the mark (#79, sketches 09 and 10). A step with passes
+ * (the transport pass) shows them as a price table and marks the ones that fit the student (#89,
+ * sketch 13).
  */
 @Component({
   selector: 'app-guide',
-  imports: [RouterLink, NgIcon, HlmAlertImports, HlmBadgeImports, HlmButtonImports],
+  imports: [
+    RouterLink,
+    NgIcon,
+    HlmAlertImports,
+    HlmBadgeImports,
+    HlmButtonImports,
+    HlmTableImports,
+  ],
   providers: [
     provideIcons({
       lucideCheck,
@@ -90,6 +101,24 @@ export class Guide {
     return date ? formatDueDate(date) : null;
   });
 
+  /**
+   * The passes in the price table (#89), in the order of the step file. Without answers nothing is
+   * marked; the rules for marking and the labels are in core/passes.ts.
+   */
+  protected readonly passes = computed(() => {
+    const passes = this.step()?.passes ?? [];
+    const answers = this.answers;
+    const fitting = new Set(answers ? fittingPasses(passes, answers) : []);
+    return passes.map((pass) => ({
+      pass,
+      fits: fitting.has(pass),
+      note: answers ? passNote(pass, answers) : null,
+    }));
+  });
+
+  /** The answers the marks are based on, for example "non-EU citizen, one semester, under 26". */
+  protected readonly passesFor = this.answers ? describeForPasses(this.answers) : null;
+
   constructor() {
     const title = inject(Title);
     effect(() => {
@@ -108,4 +137,14 @@ export class Guide {
       { injector: this.injector },
     );
   }
+}
+
+function describeForPasses(answers: PassAnswers): string {
+  const parts = [
+    answers.status === 'eu' ? 'EU citizen' : 'non-EU citizen',
+    answers.stay === 'semester' ? 'one semester' : 'a full year',
+  ];
+  if (answers.under26 === 'yes') parts.push('under 26');
+  if (answers.under26 === 'no') parts.push('26 or older');
+  return parts.join(', ');
 }
