@@ -82,9 +82,12 @@ export class HlmTFoot {
 })
 export class HlmTr {
   constructor() {
+    // M2B: a selected row is bg-muted/50 instead of the kit's bg-muted, so muted-foreground text
+    // in it keeps 4.5:1 (WCAG 1.4.3). No hover colour, since our table rows cannot be clicked.
+    // The Figma screens use the same colour.
     classes(
       () =>
-        'hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors has-aria-expanded:bg-muted/50',
+        'data-[state=selected]:bg-muted/50 border-b transition-colors has-aria-expanded:bg-muted/50',
     );
   }
 }
