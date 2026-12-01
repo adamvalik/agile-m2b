@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { ANSWERS_STORAGE_KEY, saveAnswers } from '../../core/answers';
 import { PROGRESS_STORAGE_KEY, saveDone } from '../../core/progress';
+import { DoneMarks } from '../done-marks';
 import { ClearData } from './clear-data.component';
 
 async function render() {
@@ -57,6 +58,8 @@ describe('ClearData', () => {
     saveDone(new Set(['tax-code']));
     const { click } = await render();
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
+    const marks = TestBed.inject(DoneMarks);
+    expect(marks.isDone('tax-code')).toBe(true);
 
     await click('Clear my data');
     await click('Yes, clear my data');
@@ -64,5 +67,6 @@ describe('ClearData', () => {
     expect(localStorage.getItem(ANSWERS_STORAGE_KEY)).toBeNull();
     expect(localStorage.getItem(PROGRESS_STORAGE_KEY)).toBeNull();
     expect(navigate).toHaveBeenCalledWith('/');
+    expect([...marks.ids()]).toEqual([]);
   });
 });

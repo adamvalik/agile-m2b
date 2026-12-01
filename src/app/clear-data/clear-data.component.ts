@@ -10,6 +10,7 @@ import {
 import { Router } from '@angular/router';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { clearStoredData } from '../../core/stored-data';
+import { DoneMarks } from '../done-marks';
 
 /**
  * Privacy note and a "Clear my data" action (#90). The action asks for confirmation inline
@@ -23,6 +24,7 @@ import { clearStoredData } from '../../core/stored-data';
 export class ClearData {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
+  private readonly marks = inject(DoneMarks);
 
   protected readonly confirming = signal(false);
   protected readonly failed = signal(false);
@@ -46,6 +48,8 @@ export class ClearData {
       this.failed.set(true);
       return;
     }
+    // The done marks of this visit are kept in memory too; drop them, so new answers start empty.
+    this.marks.reload();
     await this.router.navigateByUrl('/');
   }
 

@@ -21,10 +21,15 @@ export class DoneMarks {
     // change here does not overwrite what was marked there.
     const window = inject(DOCUMENT).defaultView;
     const reload = (event: StorageEvent) => {
-      if (event.key === PROGRESS_STORAGE_KEY || event.key === null) this.marks.set(loadDone());
+      if (event.key === PROGRESS_STORAGE_KEY || event.key === null) this.reload();
     };
     window?.addEventListener('storage', reload);
     inject(DestroyRef).onDestroy(() => window?.removeEventListener('storage', reload));
+  }
+
+  /** Reads the marks again from `localStorage`, for example after this tab cleared all data. */
+  reload(): void {
+    this.marks.set(loadDone());
   }
 
   isDone(id: string): boolean {
