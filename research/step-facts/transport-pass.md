@@ -16,7 +16,7 @@
 - Ordering also needs an **ID card or passport** (team experience; stated on the Flex Pass page). [6]
 - The pass is ordered **online** in the südtirolmobil portal. The card is then **picked up in person at an Infopoint**, usually a few days later (team experience). [1][3]
 - Until the card is ready, students can buy **single tickets in the südtirolmobil app** with a name and a credit card; no tax code is mentioned. [4]
-- Whether **non-EU students** who are not resident in the province can get the U26 Pass is **unknown**. The Fix30 Pass asks only for a tax code, and the Flex Pass is explicitly open to people who study in South Tyrol. [5][6][15]
+- **Non-EU students** under 26 can get the U26 Pass in practice: a non-EU student under 26, living in Bolzano for a semester, got the U26 Pass with only an Italian tax code (user test T1, 2026-12-02, [sessions/T1.md](../user-tests/sessions/T1.md)). No official source says so yet. The Fix30 Pass asks only for a tax code, and the Flex Pass is explicitly open to people who study in South Tyrol. [5][6][15]
 
 ## Name
 
@@ -125,12 +125,12 @@ Opening hours are from the ticket offices page and may vary on public holidays. 
 |---|---|---|
 | `tax-code` | confirmed | [1][5][6][8] |
 | `bank-account` | not required (card and pagoPA accepted) | [1] |
-| `residence-permit` (non-EU) | unknown, see below | [5] |
+| `residence-permit` (non-EU) | not required in practice (user test T1: only the tax code was asked for) | [5] |
 
 ## Answers for #39
 
 **Can a non-EU student who is not yet resident in the province get the U26 Pass?**
-**Unknown.** The rule allows people who live in an EU country or Switzerland, or who are resident in the Province of Bolzano. [1] It doesn't say whether a non-EU student temporarily living in Bolzano without registered residence counts. The Italian and German pages speak of habitual residence ("residenza abituale", "gewöhnlicher Aufenthalt"), which might cover a student living in Bolzano for a semester. This is our reading; only the Service Desk can confirm it. [5][7]
+**Yes, in practice.** The rule allows people who live in an EU country or Switzerland, or who are resident in the Province of Bolzano. [1] A non-EU student living in Bolzano lives in an EU country, and the Italian and German pages speak of habitual residence ("residenza abituale", "gewöhnlicher Aufenthalt"), not registered residence. [5][7] This matches what happened: a non-EU student under 26, living in Bolzano for a semester, got the U26 Pass with only an Italian tax code (user test T1, 2026-12-02, [sessions/T1.md](../user-tests/sessions/T1.md)). The app now marks the U26 passes as fitting for non-EU students under 26. A Service Desk confirmation would still be good to have.
 Alternatives that look open to them:
 - the **Flex Pass**, which explicitly includes people who study in South Tyrol [6]
 - the **Euregio Ticket Students**, whose page sets no residence rule [10]
@@ -142,7 +142,7 @@ Who to ask: südtirolmobil Service Desk, +39 0471 220 880. [3]
 
 ## Open questions
 
-1. Can non-EU students without registered residence in the province get the U26 Pass? (Ask the Service Desk.)
+1. ~~Can non-EU students without registered residence in the province get the U26 Pass?~~ Answered in practice by user test T1 (2026-12-02): yes, with only a tax code. A Service Desk confirmation would still be good to have.
 2. Can exchange students get the Euregio Ticket Students, and does it need a tax code? Its page mentions neither. [10]
 3. Card pick-up is from team experience only (both Bolzano Infopoints, a few days). Can the Service Desk confirm whether the Bressanone and Brunico Infopoints also hand out new cards?
 4. Does a non-EU student need their residence permit or its receipt to order any pass?
