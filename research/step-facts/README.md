@@ -34,7 +34,7 @@ The numbers in brackets refer to the sources list in the fact file named in the 
 | 3 | `bank-account` | `residence-permit` | non-EU | **confirmed** | The unibz Exchange Students' Guide asks non-EU students for the permit or the post office receipt for the permit application; the Italian Banking Association guide mentions the permit. So the permit application is enough; the card itself is not needed. | bank-account.md [12][14] |
 | 4 | `sim-card` | `tax-code` | all | **corrected to unknown** | The law asks only for an identity document and does not mention the tax code. Operators often ask for it anyway. | sim-card.md [2][3][4] |
 | 5 | `sim-card` | `residence-permit` | non-EU | **corrected** | Not needed: the law accepts a passport as an alternative to the permit. | sim-card.md [2] |
-| 6 | `transport-pass` | `residence-permit` | non-EU | **unknown** | The U26 Pass is for people living in the EU or Switzerland, or resident in the province. The Italian and German pages say "habitual residence", which might cover a student living in Bolzano for a semester, but that is our reading. Whether the permit or its receipt is needed to order any pass is not stated. The Flex Pass is open to anyone who studies in South Tyrol. | transport-pass.md [1][5][6][7], open questions 1 and 4 |
+| 6 | `transport-pass` | `residence-permit` | non-EU | **corrected** (in practice) | Not needed in practice: in user test T1 (2 December 2026), a non-EU student under 26 living in Bolzano got the U26 Pass with only an Italian tax code. No official source says so. The U26 Pass is for people living in the EU or Switzerland, or resident in the province, and the Italian and German pages say "habitual residence". The Flex Pass is open to anyone who studies in South Tyrol. | transport-pass.md [1][5][6][7], [user-tests/sessions/T1.md](../user-tests/sessions/T1.md) |
 | 7 | `transport-pass` | `bank-account` | all | **corrected** | Not needed: the pass can be paid by Visa, Mastercard or pagoPA. | transport-pass.md [1] |
 | 8 | `tax-code` | `residence-permit` | non-EU | **unknown** | For study stays over 90 days the code is normally assigned by the Questura with the permit application. Whether non-EU exchange students can, or must, get it from the Agenzia delle Entrate first is not stated. | tax-code.md [1][10][12], open question 2 |
 | 9 | `residence-permit` | `tax-code` | non-EU | **corrected** | Not needed: the national kit list for study permits does not ask for a tax code (the one for work permits does), and the code is assigned through the permit application. | residence-permit.md [1][3][7] |
@@ -81,7 +81,7 @@ Only **confirmed** links set the order. Unknown links are shown to students as h
 
 1. `residence-permit`: deadline of 8 working days, so it goes first even though nothing confirmed comes before it
 2. `tax-code`
-3. `transport-pass` (needs the tax code; eligibility for the U26 Pass is unknown, row 6)
+3. `transport-pass` (needs the tax code; under 26, the U26 Pass is open to them in practice, row 6)
 4. `bank-account`, optional (needs the tax code and the permit application, since the receipt is accepted)
 5. `sim-card`, optional
 
@@ -95,8 +95,8 @@ This changes the guide text, not the order.
 ## Notes for the step files (#50)
 
 - **Links that apply to non-EU students only** (row 3) can be written in `requires` without extra fields: `residence-permit` only applies to non-EU students, so for EU students the app should ignore a `requires` entry that points to a step not on their checklist. #51 needs to handle this.
-- **Corrected links** (rows 5, 7, 9) are left out of `requires`.
-- **Unknown links** (rows 4, 6, 8, 10, 11) go in with `"status": "unknown"`, so they can be confirmed later without changing code. They are hints only: the checklist order (#51) uses confirmed links alone.
+- **Corrected links** (rows 5, 6, 7, 9) are left out of `requires`. Row 6 was an unknown link until user test T1 (#95).
+- **Unknown links** (rows 4, 8, 10, 11) go in with `"status": "unknown"`, so they can be confirmed later without changing code. They are hints only: the checklist order (#51) uses confirmed links alone.
 - **No loops, not even through unknown links.** Rows 10 and 12 point in opposite directions (the bank account might need a SIM card, the SIM card might need a bank account). Both are unknown, but writing both would make a loop, and the content check (#45) rejects any loop in `requires`. Only row 10 goes into the step files: a bank asking for an Italian phone number (for example for security codes) is the more likely of the two. Row 12 stays in the table as an open question and is added to `requires` only if a source confirms it and row 10 turns out wrong.
 - **Residence permit deadline:** 8 working days from entry into Italy, by law (residence-permit.md [9]). Use `"countsFrom": "arrival"`. Only the unibz guide counts from the Schengen area, so the guide text should still advise applying in the first days.
 
@@ -106,7 +106,7 @@ Suggested `requires` per step:
 |---|---|
 | `tax-code` | `residence-permit` (unknown) |
 | `residence-permit` | none |
-| `transport-pass` | `tax-code` (confirmed), `residence-permit` (unknown), `sim-card` (unknown) |
+| `transport-pass` | `tax-code` (confirmed), `sim-card` (unknown) |
 | `bank-account` | `tax-code` (confirmed), `residence-permit` (confirmed), `sim-card` (unknown) |
 | `sim-card` | `tax-code` (unknown) |
 
@@ -119,6 +119,6 @@ The schema file is [content/step.schema.json](../../content/step.schema.json).
 Only the questions that affect links between steps; each fact file has its own full list.
 
 1. Can non-EU exchange students get the tax code from the Agenzia delle Entrate before the Questura assigns it with their permit? (row 8; tax-code.md question 2, residence-permit.md question 5; ask the unibz International Relations Office)
-2. Can a non-EU student without registered residence in the province get the U26 Pass, and does ordering need the permit or its receipt? (row 6; transport-pass.md questions 1 and 4; ask the südtirolmobil Service Desk)
+2. ~~Can a non-EU student without registered residence in the province get the U26 Pass, and does ordering need the permit or its receipt?~~ Answered in practice by user test T1 (2 December 2026): yes, with only a tax code (row 6). A Service Desk confirmation would still be good to have.
 3. Do SIM shops in Bolzano sell to students without a tax code? (row 4; sim-card.md question 1)
 4. Do banks or the südtirolmobil portal need an Italian phone number? (rows 10, 11; sim-card.md question 4)
