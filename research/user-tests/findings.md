@@ -69,12 +69,12 @@ Severity as in the test script: blocker (couldn't continue), serious (got throug
 | # | Where | What happened | Seen by | Severity | Follow-up |
 |---|---|---|---|---|---|
 | 1 | Transport pass price table | "Fits you" followed citizenship instead of age for the U26 Pass, so a non-EU student under 26 was sent to a pass costing almost twice as much | T1 | serious | fixed in #119 (2 December) |
-| 2 | Residence permit guide | "Keep the envelope open" missed on the first read | T1 | minor | #95: make the warning stand out |
-| 3 | Checklist, transport pass row | "May wait for: Italian SIM card (not confirmed yet)." was unclear: do I need an Italian SIM first, and what is not confirmed? | T3 | minor | #95: reword the note, or confirm the link in [step-facts](../step-facts/) |
-| 4 | Transport pass guide text | the U26 Pass could be named with its Fix365 and Fix30 variants, as in the price table | T2 | minor | #95 |
-| 5 | Clear my data | no message that the data was removed | T1, T2 | minor | backlog item for the team |
-| 6 | Timeline | the change from "Before you travel" to "In your first week" is easy to miss | T2 | minor | backlog item for the team |
-| 7 | Intake form | the age question is optional and also has "Prefer not to say", which seems double | T2 | minor | backlog item for the team |
+| 2 | Residence permit guide | "Keep the envelope open" missed on the first read | T1 | minor | fixed in #95 (PR #122): "Do not seal the envelope" is now its own line in the guide |
+| 3 | Checklist, transport pass row | "May wait for: Italian SIM card (not confirmed yet)." was unclear: do I need an Italian SIM first, and what is not confirmed? | T3 | minor | fixed in #95 (PR #122): the note now reads "You might need your … first; we have not confirmed this." The transport pass no longer links to the residence permit, since T1 got the U26 Pass with only a tax code |
+| 4 | Transport pass guide text | the U26 Pass could be named with its Fix365 and Fix30 variants, as in the price table | T2 | minor | fixed in #95 (PR #122) |
+| 5 | Clear my data | no message that the data was removed | T1, T2 | minor | backlog: #121 |
+| 6 | Timeline | the change from "Before you travel" to "In your first week" is easy to miss | T2 | minor | backlog: #121 |
+| 7 | Intake form | the age question is optional and also has "Prefer not to say", which seems double | T2 | minor | backlog: #121 |
 
 No blockers.
 
@@ -82,10 +82,23 @@ No blockers.
 
 For the team to decide in the Sprint 2 review (#14, last criterion):
 
-- The MVP flow works for students who have arrived: quick to start, a clear next step, guides that can be followed, and progress that stays. The guides #7, #9 and #10 can be closed, with the two residence permit points (envelope, price) going to #95.
+- The MVP flow works for students who have arrived: quick to start, a clear next step, guides that can be followed, and progress that stays. The guides #7, #9 and #10 can be closed. Of the two residence permit points, the envelope was fixed in #95; the price could not be checked by a student and stays an open question.
 - The pre-arrival value is only checked indirectly, but all three would have opened the app after acceptance or a few weeks before travel, and T1 named the order of the steps and the 8-day deadline as what they lacked. This supports building for that moment.
 - What T1 missed most was not an official step: where things are at unibz and everyday basics. This fits the open vision (map, tips from earlier students) and could become a backlog item.
 - Problems 5 to 7 are small and could be grouped into one polish story.
+
+### What we changed (#96)
+
+| Finding | Change |
+|---|---|
+| The guides #7, #9 and #10 can be followed | #7, #9 and #10 closed |
+| Problems 2 to 4 (guide text) | fixed in #95 (PR #122) |
+| Problems 5 to 7 (small UI issues) | grouped into one story, #121 |
+| T1 missed where things are at unibz and everyday basics | new story #123, to be confirmed with more students before building; related to #23 (map) and #25 (tips) |
+| All three would have opened the app after acceptance or a few weeks before travel | supports #21 (share the app with accepted students) and #22 (before-departure test); #22 can ask the same question with a before-departure scenario |
+| The residence permit price (about €116) was not confirmed by a student | stays as in the sources; added as an open question in [step-facts/residence-permit.md](../step-facts/residence-permit.md) |
+| U26 Pass open to a non-EU student with only a tax code | step-facts updated in #95; a Service Desk confirmation is still open ([step-facts/transport-pass.md](../step-facts/transport-pass.md), question 1) |
+| Product Vision | evidence, assumptions and ideas updated in [product-vision.md](../../product-vision.md) |
 
 ## Limits
 
