@@ -57,10 +57,12 @@ const steps: ItemStep[] = [
     appliesTo: ['eu', 'non-eu'],
     optional: false,
     startFromHome: true,
-    requires: [confirmed('tax-code'), unknown('residence-permit'), unknown('sim-card')],
+    requires: [confirmed('tax-code'), unknown('sim-card')],
     deadline: null,
   },
 ];
+
+const maybeSim = 'You might need your Italian SIM card first; we have not confirmed this.';
 
 function itemsFor(status: 'eu' | 'non-eu', done: string[] = []): ChecklistItem[] {
   return toChecklistItems(
@@ -83,17 +85,29 @@ describe('toChecklistItems', () => {
       ['tax-code', 'next', 'Start from home.'],
       ['transport-pass', 'waiting', 'Waits for: tax code.'],
       ['bank-account', 'optional', 'Waits for: tax code.'],
-      ['sim-card', 'optional', 'After you arrive. May wait for: tax code (not confirmed yet).'],
+      [
+        'sim-card',
+        'optional',
+        'After you arrive. You might need your tax code first; we have not confirmed this.',
+      ],
     ]);
   });
 
   it('gives a non-EU student the residence permit first, with its deadline', () => {
     expect(summary(itemsFor('non-eu'))).toEqual([
       ['residence-permit', 'next', 'Within 8 working days after you arrive.'],
-      ['tax-code', 'todo', 'Start from home. May wait for: residence permit (not confirmed yet).'],
+      [
+        'tax-code',
+        'todo',
+        'Start from home. You might need your residence permit first; we have not confirmed this.',
+      ],
       ['transport-pass', 'waiting', 'Waits for: tax code.'],
       ['bank-account', 'optional', 'Waits for: tax code, residence permit.'],
-      ['sim-card', 'optional', 'After you arrive. May wait for: tax code (not confirmed yet).'],
+      [
+        'sim-card',
+        'optional',
+        'After you arrive. You might need your tax code first; we have not confirmed this.',
+      ],
     ]);
   });
 
@@ -122,16 +136,8 @@ describe('toChecklistItems with done marks', () => {
 
     expect(summary(itemsFor('eu', ['tax-code']))).toEqual([
       ['tax-code', 'done', 'Start from home.'],
-      [
-        'transport-pass',
-        'next',
-        'Start from home. May wait for: Italian SIM card (not confirmed yet).',
-      ],
-      [
-        'bank-account',
-        'optional',
-        'After you arrive. May wait for: Italian SIM card (not confirmed yet).',
-      ],
+      ['transport-pass', 'next', `Start from home. ${maybeSim}`],
+      ['bank-account', 'optional', `After you arrive. ${maybeSim}`],
       ['sim-card', 'optional', 'After you arrive.'],
     ]);
   });
@@ -162,13 +168,9 @@ describe('toChecklistItems with done marks', () => {
     const transport = itemFor(itemsFor('non-eu', ['tax-code']), 'transport-pass');
     expect(transport.state).toBe('todo');
     expect(transport.waitsFor).toEqual([]);
-    expect(ids(transport.mayWaitFor)).toEqual(['residence-permit', 'sim-card']);
-    expect(stepNote(transport)).toBe(
-      'Start from home. May wait for: residence permit, Italian SIM card (not confirmed yet).',
-    );
-    expect(stepNote(transport, true)).toBe(
-      'May wait for: residence permit, Italian SIM card (not confirmed yet).',
-    );
+    expect(ids(transport.mayWaitFor)).toEqual(['sim-card']);
+    expect(stepNote(transport)).toBe(`Start from home. ${maybeSim}`);
+    expect(stepNote(transport, true)).toBe(maybeSim);
 
     const taxCode = itemFor(itemsFor('non-eu'), 'tax-code');
     expect(taxCode.state).toBe('todo');
@@ -176,12 +178,21 @@ describe('toChecklistItems with done marks', () => {
     expect(ids(taxCode.mayWaitFor)).toEqual(['residence-permit']);
   });
 
-  it('drops an unknown link from the note once its step is done', () => {
-    const transport = itemFor(
-      itemsFor('non-eu', ['tax-code', 'residence-permit']),
-      'transport-pass',
+  it('names several unknown links in one sentence', () => {
+    const transport = { ...steps[4], requires: [unknown('residence-permit'), unknown('sim-card')] };
+    const items = toChecklistItems(
+      buildChecklist([...steps.slice(0, 4), transport], { status: 'non-eu' }),
+      { arrivalDate: '2027-03-01' },
     );
-    expect(ids(transport.mayWaitFor)).toEqual(['sim-card']);
+    expect(stepNote(itemFor(items, 'transport-pass'), true)).toBe(
+      'You might need your residence permit and Italian SIM card first; we have not confirmed this.',
+    );
+  });
+
+  it('drops an unknown link from the note once its step is done', () => {
+    const transport = itemFor(itemsFor('eu', ['tax-code', 'sim-card']), 'transport-pass');
+    expect(transport.mayWaitFor).toEqual([]);
+    expect(stepNote(transport)).toBe('Start from home.');
   });
 
   it('shows a step marked done as done, even when a step it needs is not', () => {
