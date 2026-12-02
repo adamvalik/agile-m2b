@@ -145,7 +145,7 @@ Who to ask: südtirolmobil Service Desk, +39 0471 220 880. [3]
 1. ~~Can non-EU students without registered residence in the province get the U26 Pass?~~ Answered in practice by user test T1 (2026-12-02): yes, with only a tax code. A Service Desk confirmation would still be good to have.
 2. Can exchange students get the Euregio Ticket Students, and does it need a tax code? Its page mentions neither. [10]
 3. Card pick-up is from team experience only (both Bolzano Infopoints, a few days). Can the Service Desk confirm whether the Bressanone and Brunico Infopoints also hand out new cards?
-4. Does a non-EU student need their residence permit or its receipt to order any pass?
+4. Does a non-EU student need their residence permit or its receipt to order any pass? Answered for the U26 Pass by user test T1 (2026-12-02): no, only the tax code was asked for, so the app no longer links the pass to the residence permit (#95). Still open for the other passes.
 5. Can a new pass be ordered at an Infopoint, or only online? The ticket offices page says some info points offer services for annual passes, but lists only top-ups and duplicates. [11] (Ask the Service Desk.)
 
 ## Sources

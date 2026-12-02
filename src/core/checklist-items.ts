@@ -110,9 +110,14 @@ export function stepShortName(title: string): string {
 /**
  * The line under a step's title on the checklist. Once the student has arrived (`arrived`), a
  * step without a deadline no longer gets "Start from home." or "After you arrive." (#12).
+ *
+ * Unknown links say plainly that the student might need the other step first and that this is
+ * what we have not confirmed, since "May wait for: ... (not confirmed yet)" was unclear in the
+ * user tests (#95).
  */
 export function stepNote(item: ChecklistItem, arrived = false): string {
-  const names = (steps: readonly ItemStep[]) => steps.map((s) => stepShortName(s.title)).join(', ');
+  const shortNames = (steps: readonly ItemStep[]) => steps.map((s) => stepShortName(s.title));
+  const names = (steps: readonly ItemStep[]) => shortNames(steps).join(', ');
   const parts: string[] = [];
   const deadline = item.step.deadline;
   if (item.waitsFor.length > 0) {
@@ -126,9 +131,16 @@ export function stepNote(item: ChecklistItem, arrived = false): string {
     parts.push(`Within ${days} after ${from}.`);
   }
   if (item.waitsFor.length === 0 && item.mayWaitFor.length > 0) {
-    parts.push(`May wait for: ${names(item.mayWaitFor)} (not confirmed yet).`);
+    const maybe = andList(shortNames(item.mayWaitFor));
+    parts.push(`You might need your ${maybe} first; we have not confirmed this.`);
   }
   return parts.join(' ');
+}
+
+/** Joins names for a sentence: "a", "a and b", "a, b and c". */
+function andList(names: readonly string[]): string {
+  if (names.length <= 1) return names.join('');
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }
 
 /**
