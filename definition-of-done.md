@@ -23,7 +23,7 @@ A user story counts as **Done** only when every point below holds. A story that 
 
 10. Every official step names its official source and a last-checked date.
 11. A second team member has reviewed the facts against the sources.
-12. Anything we could not confirm is marked as unknown, not stated as fact.
+12. Anything we could not confirm is marked as unknown, not stated as fact, and the app shows it as unknown, not as a "no" (for example "not confirmed, ask at the Service Desk").
 13. Research notes contain no names or identifying details of interviewees.
 14. The output is committed in the repo (for example `research/step-facts/`, `design/`, `content/`).
 
@@ -43,3 +43,4 @@ In both cases the pull request says why it needs no review, and for an agreed de
 | 2026-11-11 | Initial version | Sprint 1 Planning |
 | 2026-11-24 | Added [Merging without a review](#merging-without-a-review): minor documentation changes and documents that record an agreed decision can be merged without a review | Sprint 1 Retrospective: a review was not needed for such changes, for example the stack decision agreed verbally (#59) |
 | 2026-11-25 | Point 8: the intake may also ask whether the stay is one semester or a full year and, optionally, whether the student is under 26 | Sprint 2 Planning: these answers change which transport pass and prices fit; both are ranges, not personal data |
+| 2026-12-02 | Point 12: the app shows an unconfirmed fact as unknown, not as a "no" | Sprint 2 Retrospective: the U26 passes were unknown for non-EU students, and the price table marked them as not fitting, which sent a student to a pass costing almost twice as much (#119) |

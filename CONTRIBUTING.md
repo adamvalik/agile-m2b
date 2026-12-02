@@ -75,5 +75,6 @@ The backlog and the sprint board are the GitHub project [M2B Agile Processes](ht
 - **Tasks** are sub-issues of their story, labelled `task`, each with one owner. Tasks have no points.
 - **Sprint board view:** filtered to `label:task` and grouped by Parent issue, so each story is a row with its tasks moving across the Status columns.
 - **Stories view:** a table filtered to `label:story`, with Sub-issues progress, Estimate, Priority, Sprint and Status.
-- **Status of a story:** In progress when its first task starts; Done when it meets the Definition of Done and is accepted at the Sprint Review.
+- **Workflow:** Product Backlog → Sprint Backlog → In progress → In review → Ready for acceptance → Done.
+- **Status of a story:** In progress when its first task starts; Ready for acceptance when all its tasks are done and it meets the Definition of Done; Done only when the Product Owner accepts it at the Sprint Review. Don't close the story issue before then.
 - A task moves to In review when its pull request is open, and to Done when the pull request is merged.

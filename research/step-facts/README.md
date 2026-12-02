@@ -15,7 +15,7 @@ The five step files were last checked on 2026-11-17; `stay-and-age.md` on 2026-1
 
 ## Dependencies between steps
 
-Issue #41. Last checked 2026-11-17. Researched by Laurel. Reviewed by _pending (Richard, see #42)_.
+Issue #41. Last checked 2026-11-17. Researched by Laurel. Reviewed by Richard.
 
 Every link the team assumed (in the desk research, competitor research or a fact file), and what the sources say. Statuses:
 
