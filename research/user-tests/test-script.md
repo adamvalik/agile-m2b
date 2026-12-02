@@ -176,7 +176,7 @@ Make sure the private tab is closed.
 
 - Read through the notes together while it's fresh and fill gaps.
 - Mark each problem by severity: **blocker** (couldn't continue), **serious** (got through with difficulty or a hint), **minor** (noticed, no effect).
-- Fill in the participant's file in [sessions/](sessions/) (T1.md to T4.md), or hand the note sheet below to Laurel, for the findings summary (#94). Richard uses the guide problems for #95.
+- Fill in the participant's file in [sessions/](sessions/) (T1.md to T3.md), or hand the note sheet below to Laurel, for the findings summary (#94). Richard uses the guide problems for #95.
 
 ## Note sheet
 
