@@ -93,10 +93,6 @@ The user tests support the direction from Sprint 1: the core flow works for stud
 | Closed the guide stories | #7, #9, #10 |
 | New story: small UI fixes from the tests | #121 |
 | New story: where things are at unibz and the everyday basics | #123 |
-| Supported by the tests, no change in priority | #21 share the app with accepted students, #22 before-departure test |
-| Added at Sprint 2 Planning, stays P2 | #98 full degree students |
 | Updated | [product-vision.md](../product-vision.md) |
-
-#121 and #123 have no estimate or priority yet; the team estimates them and picks the Sprint 3 stories at Sprint 3 Planning (3 December).
 
 Summary in the [meeting log](meeting-log.md).
