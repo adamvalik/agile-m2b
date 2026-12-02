@@ -32,6 +32,7 @@ We did some research: 5 student interviews and 44 responds on a survey. They all
 
 - **Timing matters:** students who arranged the tax code from home had no delay, while those who found out on arrival waited up to 2 weeks and had no transport pass meanwhile.
 - **Scattered advice:** students rely on many sources, and peers pass on wrong tips as well as useful ones.
+- **First user tests (Sprint 2):** 3 students already in Bolzano, 1 of them non-EU, got their checklist in about a minute, named a sensible next step and followed the guides. All three rated the app 4 out of 5 for before arrival and said they would have opened it after acceptance or a few weeks before travel. The non-EU student named the order of the steps and the 8-day deadline as what they had to ask others about ([findings](research/user-tests/findings.md)).
 
 Other observations:
 
@@ -49,6 +50,7 @@ The final shape is still open. We start with the need that has the strongest sup
 | Adaptive checklist with step-by-step guides | Official steps, in time and in the right order |
 | Language help | Italian-only pages and offices |
 | Interactive map with layers | Finding places and services, such as sports facilities |
+| Campus and everyday basics | Where things are at unibz, where to shop, how to get a bike |
 | Activity groups | Finding people for sports and other activities |
 | Tips from earlier students | Keeping practical knowledge between groups |
 
@@ -83,7 +85,7 @@ The MVP starts with problem areas 1 and 2 from our brainstorm, official steps th
 
 **In scope:**
 
-- A short intake: EU or non-EU, arrival date (saved without an user account)
+- A short intake: EU or non-EU, arrival date and, optionally, whether the student is under 26 (saved without an user account)
 - A personal, ordered checklist that starts with the tax code and transport pass, adds the residence permit for non-EU students, and treats SIM card and bank account as optional
 - A short step-by-step guide for each task, including common mistakes such as going to the tax office without an appointment
 - A clear signal of which tasks to start from home, which have a deadline, and which need other steps first
@@ -92,6 +94,7 @@ The MVP starts with problem areas 1 and 2 from our brainstorm, official steps th
 **Ideas to explore next:**
 
 - An interactive map with switchable layers, such as sports facilities and services, offering what Google Maps does not
+- A short guide to where things are at unibz and to everyday basics, such as shopping and getting a bike (asked for by one test participant, #123)
 - Groups for finding people to join activities, such as different sports, adding something beyond ESU events and WhatsApp groups
 - Tips from earlier student groups, with a way to catch wrong or outdated advice
 
@@ -131,12 +134,12 @@ The riskiest assumption is that students discover the app before they arrive: if
 
 | Assumption | Support so far |
 | --- | --- |
-| Students can be reached before arrival | None yet |
-| Knowing earlier solves most of the official-step problem | Good for the tax code, weak for the residence permit, where the procedure itself is hard |
-| Students want more than official steps, such as a map or activity groups | Unclear so far |
+| Students can be reached before arrival | Indirect only: all 3 test participants said they would have opened the app after acceptance or a few weeks before travel, but they answered from memory and we have not reached a student before arrival |
+| Knowing earlier solves most of the official-step problem | Good for the tax code, weak for the residence permit, where the procedure itself is hard; in the tests the residence permit guide was the only one that needed a hint |
+| Students want more than official steps, such as a map or activity groups | Unclear so far; 1 of 3 test participants missed unibz places and everyday basics |
 | Students would choose this over group chats and AI chatbots | Unknown; students already combine several sources |
-| EU or non-EU status and arrival date are enough to adapt the checklist | Partial; language, visa timing and length of stay also seem to matter |
-| The steps are stable enough to document | Doubtful; a student said the pass is in-person only while the operator's page says online, and the pass was recently renamed |
+| EU or non-EU status and arrival date are enough to adapt the checklist | Partial; age matters for the transport pass, so the intake now asks it as an optional question, and language, visa timing and length of stay also seem to matter |
+| The steps are stable enough to document | Doubtful; a student said the pass is in-person only while the operator's page says online, and the pass was recently renamed. In the tests a non-EU student got a pass that official pages leave unclear for them, so practice can differ from the sources |
 
 **Constraints:**
 
