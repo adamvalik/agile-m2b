@@ -15,12 +15,12 @@ function pass(name: string, ageLimit: number | null, eu: Stay[], nonEu: Stay[] =
 }
 
 const passes = [
-  pass('U26 Fix30', 26, ['semester']),
-  pass('U26 Fix365', 26, ['year']),
+  pass('U26 Fix30', 26, ['semester'], ['semester']),
+  pass('U26 Fix365', 26, ['year'], ['year']),
   pass('Fix30', null, ['semester'], ['semester', 'year']),
   pass('Fix365', null, ['year']),
   pass('Flex', null, []),
-  pass('Euregio', 28, [], ['year']),
+  pass('Euregio', 28, []),
 ];
 
 function names(answers: PassAnswers, from: readonly Pass[] = passes): string[] {
@@ -40,12 +40,12 @@ describe('fittingPasses', () => {
     ['eu', 'year', 'yes', ['U26 Fix365']],
     ['eu', 'year', 'no', ['Fix365']],
     ['eu', 'year', undefined, ['U26 Fix365', 'Fix365']],
-    ['non-eu', 'semester', 'yes', ['Fix30']],
+    ['non-eu', 'semester', 'yes', ['U26 Fix30']],
     ['non-eu', 'semester', 'no', ['Fix30']],
-    ['non-eu', 'semester', undefined, ['Fix30']],
-    ['non-eu', 'year', 'yes', ['Fix30', 'Euregio']],
+    ['non-eu', 'semester', undefined, ['U26 Fix30', 'Fix30']],
+    ['non-eu', 'year', 'yes', ['U26 Fix365']],
     ['non-eu', 'year', 'no', ['Fix30']],
-    ['non-eu', 'year', undefined, ['Fix30', 'Euregio']],
+    ['non-eu', 'year', undefined, ['U26 Fix365', 'Fix30']],
   ])(
     'highlights for a %s student staying a %s, under 26: %s',
     (status, stay, under26, expected) => {
@@ -89,8 +89,8 @@ describe('fittingPasses', () => {
 
   it('keeps the order of the step file', () => {
     expect(names({ status: 'non-eu', stay: 'year' }, [...passes].reverse())).toEqual([
-      'Euregio',
       'Fix30',
+      'U26 Fix365',
     ]);
   });
 });
@@ -114,9 +114,9 @@ describe('passNote', () => {
     ['eu', 'yes', {}],
     ['eu', 'no', { Euregio: under28 }],
     ['eu', undefined, {}],
-    ['non-eu', 'yes', { 'U26 Fix30': askDesk, 'U26 Fix365': askDesk, Fix365: askDesk }],
+    ['non-eu', 'yes', { Fix365: askDesk }],
     ['non-eu', 'no', { Fix365: askDesk, Euregio: under28 }],
-    ['non-eu', undefined, { 'U26 Fix30': askDesk, 'U26 Fix365': askDesk, Fix365: askDesk }],
+    ['non-eu', undefined, { Fix365: askDesk }],
   ])('labels the passes for a %s student, under 26: %s', (status, under26, expected) => {
     for (const stay of stays) {
       expect(notes({ status, stay, under26 })).toEqual(expected);

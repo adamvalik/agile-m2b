@@ -11,8 +11,7 @@ const AGE_ASKED = 26;
  * notes for #89 in research/step-facts/stay-and-age.md:
  * - by EU or non-EU status and stay, from each pass's `highlight` lists;
  * - under 26: no pass for a lower age, and a highlighted under-26 pass replaces the passes
- *   without an age limit, as it costs less (non-EU students keep them, since the U26 passes
- *   are not highlighted for them);
+ *   without an age limit, as it costs less;
  * - 26 or older: only passes without an age limit (the intake does not ask about 28);
  * - no age answer: by status and stay only.
  */
@@ -28,10 +27,10 @@ export function fittingPasses<T extends Pass>(passes: readonly T[], answers: Pas
 
 /**
  * The label next to a pass in the price table, or null. Follows the notes for #89:
- * - non-EU students: a pass highlighted for EU students but never for non-EU students (the U26
- *   passes and the Fix365) may still be open to them, but that is unknown, so it says to ask.
- *   Once the research confirms it and the pass gets `highlight` stays for non-EU students,
- *   the label goes away;
+ * - non-EU students: a pass highlighted for EU students but never for non-EU students (the
+ *   Fix365) may still be open to them, but that is unknown, so it says to ask. Once the research
+ *   confirms it and the pass gets `highlight` stays for non-EU students, the label goes away,
+ *   as it did for the U26 passes (user test T1);
  * - 26 or older: a student may still be under the age limit of a pass for older students (the
  *   Euregio Ticket Students, under 28). The intake does not ask about that age, so the pass is
  *   not highlighted but gets this label.
