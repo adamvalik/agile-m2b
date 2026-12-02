@@ -21,6 +21,76 @@ Template for a new entry:
 
 ---
 
+## 2026-12-02, Sprint 2 Retrospective (13:00–13:30)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+Full notes: [sprint-2-retrospective.md](sprint-2-retrospective.md)
+
+### Discussed and decided
+
+- **Sprint 1 improvements:** draft PRs on the first day, enforced reviews, the `story` label and the user tests worked. Development was mainly done on 30 November and the tests ran on 1 December, a day ahead of the plan. Stories were closed before the Review, against our story status rule.
+- **Went well:** all 17 points delivered; first user tests with clear results; the findings were acted on the next morning; everyone started in parallel on day one; reviews requested real changes.
+- **Difficulties:** an unknown fact (U26 passes for non-EU students) turned into a wrong "Fits you" in the price table; #76 took 8 PRs; the last merges landed on the morning of the tests; one test session not run to the script.
+- **Collaboration:** clear ownership and parallel work; fast reviews; one sync, on 1 December.
+- **Planning:** 17 planned, 17 done. We started straight away and, with the weekend in between, finished on Monday and Tuesday morning; #76 was underestimated.
+- **Improvements for Sprint 3:** show unknown facts as unknown in the app; two short syncs a week; a new Ready for acceptance column, where finished stories wait until the Product Owner accepts them at the Sprint Review (In review stays for tasks with open PRs).
+- **Definition of Done:** point 12 now also says the app shows an unconfirmed fact as unknown, not as a "no"; recorded in the change log of [definition-of-done.md](../definition-of-done.md).
+
+### Next steps
+
+| Who | What | Issue |
+| --- | --- | --- |
+| Adam | Add the Ready for acceptance column to the board | |
+| Adam | Schedule two syncs a week for Sprint 3 | |
+| Laurel, Richard | Check the content for facts marked unknown that the app shows as a "no" | |
+
+---
+
+## 2026-12-02, Sprint 2 Review (12:30–13:00)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+Full notes: [sprint-2-review.md](sprint-2-review.md)
+
+### Discussed and decided
+
+- **Demo:** showed on the [live app](https://m2b-agile.vercel.app/) marking steps done with the progress summary, the timeline before and after arrival, the stay and age questions with the price table, and clearing the data.
+- **Accepted stories:** #13, #11, #12, #76, #20, #14, #7, #9, #10: 17 of 17 points.
+- **Sprint Goal:** fully met; three students in Bolzano used the app.
+- **User feedback:** checklist in about a minute, the right next step, the tax code and transport pass guides followed without help, the residence permit guide with one hint, done marks kept, 4 out of 5 for before arrival. One serious problem (wrong "Fits you" for a non-EU student under 26), fixed the next morning (#119); three guide texts fixed (#122).
+- **Product Backlog changes:** #7, #9 and #10 closed; new stories #121 (small UI fixes from the tests) and #123 (where things are at unibz and everyday basics); #21 and #22 supported by the tests; Product Vision updated.
+
+### Next steps
+
+| Who | What | Issue |
+| --- | --- | --- |
+| everyone | Estimate #121 and #123 and pick the Sprint 3 stories at Sprint 3 Planning (3 Dec) | #121, #123 |
+| Adam | Write the Sprint 2 report | |
+
+---
+
+## 2026-12-01, team sync (13:00–13:15)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+### Discussed and decided
+
+- **Development done:** checked the board together. Development was mainly done on 30 November; the last merges (timeline screen #113, price table #114, clear data #101) landed this morning, so all feature stories (#13, #11, #12, #76, #20) are live on the public URL.
+- **User tests today:** the test script is updated for the features now live (#115), and every session has a notes file (#116).
+- **On track for the finalisation on 2 December:** session notes, findings summary, guide fixes, backlog and Product Vision update, then the Sprint Review and Retrospective.
+
+### Next steps
+
+| Who | What | Issue |
+| --- | --- | --- |
+| everyone | Run the user test sessions today and merge the notes by the morning of 2 Dec | #93 |
+| Laurel | Write the findings summary | #94 |
+| Richard | Fix what is unclear in the guides | #95 |
+| Adam | Update the Product Backlog and Product Vision from the findings | #96 |
+
+---
+
 ## 2026-11-25, Sprint 2 Planning (13:30–14:00)
 
 **Attended:** Adam, Laurel, Tom, Richard
