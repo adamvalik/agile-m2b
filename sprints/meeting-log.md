@@ -21,6 +21,28 @@ Template for a new entry:
 
 ---
 
+## 2026-12-04, Sprint 3 Planning (13:00–13:30)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+Full plan: [sprint-3-plan.md](sprint-3-plan.md)
+
+### Discussed and decided
+
+- **Sprint Goal:** a map of the places for each step and everyday basics, calendar deadlines and the tax code booking walkthrough, tried by at least 3 students; two channels asked about the app (Lab 6 experiment).
+- **Selected stories:** #23, #127, #128, #21, #22, #123, #15, #121. **19 story points planned.**
+- **Experiment:** emails on 7 December, reminder on 11 December ([partner-outreach.md](../research/experiments/partner-outreach.md)).
+
+### Next steps
+
+| Who | What | Issue |
+| --- | --- | --- |
+| Adam | Send the emails and the reminder | #138 |
+| everyone | Ask students for a session on 14 December | #141 |
+| everyone | Start the first task with a draft PR | |
+
+---
+
 ## 2026-12-02, Sprint 2 Retrospective (13:00–13:30)
 
 **Attended:** Adam, Laurel, Tom, Richard
