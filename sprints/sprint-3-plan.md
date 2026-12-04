@@ -3,7 +3,7 @@
 **Dates:** Friday 4 to Wednesday 16 December 2026 (the last sprint)
 **Board:** [M2B Agile Processes](https://github.com/users/adamvalik/projects/1)
 **Definition of Done:** [definition-of-done.md](../definition-of-done.md)
-**Input:** [Sprint 2 Review](sprint-2-review.md), [Sprint 2 Retrospective](sprint-2-retrospective.md), [user test findings](../research/user-tests/findings.md), Lab 6 ([Task 2](../research/experiments/lab-6-task-2.md), [Task 3](../research/experiments/lab-6-task-3.md))
+**Input:** [Sprint 2 Review](sprint-2-review.md), [Sprint 2 Retrospective](sprint-2-retrospective.md), [user test findings](../research/user-tests/findings.md), Lab 6
 
 ## Start
 
@@ -31,6 +31,14 @@
 | | **Total** | | **19** |
 
 **If we fall behind,** we drop #121 first, then #123, then #15.
+
+## Product Backlog changes
+
+| Change | Items |
+| --- | --- |
+| **Added** | #128 Ask two channels whether they would share the app (experiment, 2 points); #127 Add a deadline to my calendar (2 points) |
+| **Modified** | #21 (only the message the experiment sends, 1 point); #22 (test only the new features, 2 points); #23 (map of the places our steps need); #123 (everyday places as a layer on the map) |
+| **Reprioritised** | #22 and #23 to P0 |
 
 ## Order of work
 
