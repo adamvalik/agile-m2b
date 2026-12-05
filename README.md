@@ -39,7 +39,7 @@ More in the [Product Vision](product-vision.md) and the [research](research/READ
 | Framework | [Angular](https://angular.dev/) with TypeScript, a single-page app |
 | UI | [Tailwind CSS](https://tailwindcss.com/) v4 and [spartan/ui](https://www.spartan.ng/) components, matching the [Figma screens](design/README.md) |
 | App logic | Plain TypeScript in `src/core/`, data in `localStorage` | 
-| Step content | Editable files in `content/steps/`, checked and turned into JSON at build time |
+| Step and place content | Editable files in `content/steps/` and `content/places/`, checked and turned into data at build time |
 | Hosting | [Vercel](https://vercel.com/) | 
 | Later backend | A small TypeScript API, for example on [Render](https://render.com/) | 
 
@@ -52,7 +52,7 @@ npm install      # once, and after pulling dependency changes; also activates th
 npm start              # dev server at http://localhost:4200, reloads on save
 npm test               # unit tests (Vitest)
 npm run build          # production build in dist/agile-m2b/browser
-npm run check:content  # check the step files in content/steps (also runs before start and build)
+npm run check:content  # check the step and place files in content/ (also runs before start and build)
 npm run test:scripts   # tests for the content check
 ```
 
@@ -63,7 +63,7 @@ Where code goes:
 | `src/app/` | Angular components and pages (UI) | 
 | `libs/ui/` | spartan/ui components, copied into the repo so we can change them, imported as `@spartan-ng/helm/<name>` | 
 | `src/core/` | Checklist logic, answers and progress in `localStorage` | 
-| `content/` | Step files and their schema | 
+| `content/` | Step and place files, and their schemas | 
 | `scripts/` | Content check and build step | 
 
 To add another spartan/ui component (see the [list](https://www.spartan.ng/components)), for example a badge:
@@ -105,6 +105,43 @@ To make a change:
 3. Open a pull request. On GitHub this works in the browser: click the pencil icon, edit, then **Commit changes** → **Create a new branch** → **Propose changes**. Use a commit message such as `fix(content): update tax code office hours`, or `feat(content): add sim-card step` for a new step.
 4. Check the PR's preview link (see [Deployment](#deployment)) and ask a teammate to review. CI checks every step file and names the file and field if something is missing; to check before you push, run `npm run check:content`. After the merge, the live app updates.
 
+## Add a place
+
+Every place on the map is one JSON file in [`content/places/`](content/places/), or in any folder inside it, such as `content/places/offices/`. The file name is the place's id: `agenzia-entrate-bolzano.json` is the place `agenzia-entrate-bolzano`, so each file name may be used only once, in all folders together. Folders only keep the files tidy: nothing is taken from them, not even the category. An office can list the steps done there, and the guide of each of those steps links to it. Everyday places (unibz buildings, student residences, shops, pharmacies, stations, places to get a bike) list no steps: they show on their own map layer and never as official steps.
+
+As for steps, facts come first: check the address and opening hours against an official source. A fact no source confirms is `null` (or `"unknown"` for `appointment`), and the app shows it as unknown. The directions link is made from the coordinates, so it needs no field.
+
+| Field | What it means |
+| --- | --- |
+| `name` | Name on the map and in the list, as close to the official name as possible (up to 80 characters) |
+| `category` | `office` for an office, such as one where a step is done. For everyday places: `unibz` (university buildings and services), `housing` (student residences), `groceries` (supermarkets and food markets), `shopping` (other shops, for example for household things), `health` (pharmacies, hospitals, doctors), `transport` (train and bus stations, the airport bus) or `bike` (places to rent, buy or repair a bike) |
+| `steps` | Ids of the steps done here, for example `["tax-code"]`. Only an `office` lists steps: `[]` for an office where no step is done, and always for everyday places |
+| `address` | Street and number, postcode and town, for example `"Piazza Giorgio Ambrosoli 24, 39100 Bolzano"`; `null` if no source confirms it |
+| `coordinates` | Where the pin goes: `lat` and `lon` in decimal degrees, for example `{ "lat": 46.4983, "lon": 11.3548 }`. On [openstreetmap.org](https://www.openstreetmap.org/), right-click the place and choose **Show address** to see them. They must be in South Tyrol |
+| `openingHours` | `null` if no source gives the hours. Otherwise `appointment`, `days` and, if needed, `notes` (see below) |
+| `sources` | Official pages with the address and opening hours, each with a title and an `https://` link; the first is shown as the main source |
+| `lastChecked` | Date the facts were last checked against the sources, as `YYYY-MM-DD` |
+
+Opening hours:
+
+- `appointment`: `required` (by appointment only), `possible` (walk in, but booking saves time), `none` (just walk in) or `unknown`.
+- `days`: the days of the week, `mon` to `sun`. Each day is a list of time slots in order, or `null` if no source gives that day. Leave out a day the place is closed (writing `[]` means the same). A slot has `from` and `to` in 24-hour time, such as `"08:30"`. Add `"by": ["phone"]` to a slot that is by phone only, or `"by": ["phone", "video"]` for phone or video call; leave `by` out for in person.
+- `notes`: what the days cannot say, one short line each, such as "Closed on public holidays." or summer hours.
+
+For example, an office that is open on Wednesday morning and afternoon, on Thursday only by phone or video call, and closed on the days left out:
+
+```json
+"wed": [
+  { "from": "08:00", "to": "13:00" },
+  { "from": "13:30", "to": "15:00" }
+],
+"thu": [{ "from": "08:30", "to": "13:00", "by": ["phone", "video"] }],
+```
+
+The full rules are in [`content/place.schema.json`](content/place.schema.json).
+
+To add a place, copy [`content/templates/place.template.json`](content/templates/place.template.json) to `content/places/<id>.json` (or into any folder inside `content/places/`), replace every `<...>` placeholder, set `steps` and the days the place is open, and set `lastChecked` to the day you checked the sources. Then open a pull request as for a step (steps 3 and 4 above), with a commit message such as `feat(content): add agenzia-entrate-bolzano place`. CI checks every place file too: a missing field, a misspelt day, a file name used twice, a step id with no step file, coordinates outside South Tyrol (often `lat` and `lon` the wrong way round), or a time slot that closes before it opens or overlaps the one before it.
+
 ## How we work
 
 We work in Scrum with three sprints in five weeks: Sprint 2 is one week, the others two.
@@ -137,10 +174,10 @@ We work in Scrum with three sprints in five weeks: Sprint 2 is one week, the oth
 | Path | What it holds |
 | --- | --- |
 | [src/](src/) | The Angular app (`src/app/`) and plain TypeScript logic (`src/core/`) |
-| [content/](content/) | Step files, their schema and a template; see [Edit a step](#edit-a-step) |
+| [content/](content/) | Step and place files, their schemas and templates; see [Edit a step](#edit-a-step) and [Add a place](#add-a-place) |
 | [libs/ui/](libs/ui/) | spartan/ui components used by the app |
 | [design/](design/README.md) | Link to the Figma file and exported screens |
-| [scripts/](scripts/) | Build-time scripts, such as the step content check |
+| [scripts/](scripts/) | Build-time scripts, such as the content check |
 | [public/](public/) | Static files served as they are (favicon) |
 | [project-context.md](project-context.md) | Team project context (Deliverable 1) |
 | [product-vision.md](product-vision.md) | Product Vision (Deliverable 2) |
