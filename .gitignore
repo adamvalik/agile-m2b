@@ -30,5 +30,6 @@ Thumbs.db
 .claude/
 .env*
 
-# Step data, generated from content/steps/ by scripts/build-steps.mjs (#44)
+# Step and place data, generated from content/steps/ and content/places/ by scripts/build-steps.mjs (#44, #130)
 /src/core/steps.generated.ts
+/src/core/places.generated.ts
