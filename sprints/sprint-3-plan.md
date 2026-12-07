@@ -117,7 +117,7 @@ The criteria in the issues stay. The last #15 criterion (someone who does not sp
 | Test Card | |
 | --- | --- |
 | **We believe that** | at least one channel that reaches incoming unibz students before arrival would share an app like ours with them |
-| **To verify that, we will** | email the International Relations Office and the exchange student association on 7 December with a short description, a link to the early version and one question: would you share an app like this with incoming students once it is ready, and what would it need for that? One reminder on 11 December |
+| **To verify that, we will** | email the International Relations Office and the exchange student association on 7 December with a short description, a link to the early version and one question: once it is ready, would you share it with incoming students, and what would it need for that? The email says we are not asking them to share it now. One reminder on 11 December |
 | **And measure** | the number of replies, the grade of each, and any conditions or reasons for a no |
 | **We are right if** | at least one channel answers by 16 December, 12:00, that it would share an app like this (grade 3 or 4 of 4) |
 
