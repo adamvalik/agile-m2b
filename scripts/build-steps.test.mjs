@@ -208,15 +208,18 @@ test('writes nothing when a place file fails the content check', () => {
   assert.equal(existsSync(placesOutFile), false);
 });
 
-test('writes a day left out of the file as closed, keeps unknown days, Monday first', () => {
+test('writes the days Monday first and keeps closed and unknown days', () => {
   const day = [{ from: '08:30', to: '13:00' }];
   const place = validPlace({
-    openingHours: { appointment: 'none', days: { fri: day, mon: day, wed: null } },
+    openingHours: {
+      appointment: 'none',
+      days: { sun: [], fri: day, mon: day, sat: [], wed: null, thu: day, tue: [] },
+    },
   });
   const { placesOutFile } = buildWith({ 'tax-code.json': validStep() }, { 'a.json': place });
   const { days } = readData(placesOutFile)[0].openingHours;
 
-  assert.deepEqual(days, { mon: day, tue: [], wed: null, thu: [], fri: day, sat: [], sun: [] });
+  assert.deepEqual(days, { mon: day, tue: [], wed: null, thu: day, fri: day, sat: [], sun: [] });
   assert.deepEqual(Object.keys(days), ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
 });
 

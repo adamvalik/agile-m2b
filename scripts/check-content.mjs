@@ -204,7 +204,12 @@ export function describeSchemaErrors(ajvErrors = [], schemaFile = 'content/step.
       case 'required': {
         const missing = error.params.missingProperty;
         const full = field ? `${field}.${missing}` : missing;
-        messages.push(`missing required field "${full}"`);
+        // Every day must be there, so a closed day is never just assumed.
+        const hint =
+          field === 'openingHours.days'
+            ? ' (write [] if the place is closed that day, or null if no source gives it)'
+            : '';
+        messages.push(`missing required field "${full}"${hint}`);
         break;
       }
       case 'additionalProperties':

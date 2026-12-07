@@ -15,7 +15,9 @@
         { "from": "14:00", "to": "16:00" }
       ],
       "thu": [{ "from": "08:30", "to": "13:00", "by": ["phone", "video"] }],
-      "fri": null
+      "fri": null,
+      "sat": [],
+      "sun": []
     },
     "notes": ["<Anything the days cannot say, for example: Closed on public holidays.>"]
   },

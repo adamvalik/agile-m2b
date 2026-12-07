@@ -70,9 +70,10 @@
           "enum": ["required", "possible", "none", "unknown"]
         },
         "days": {
-          "description": "The days of the week (mon to sun): each with its time slots in order, or null if no source gives that day. Leave out a day the place is closed (or write []).",
+          "description": "All seven days of the week (mon to sun), each with its time slots in order, [] if the place is closed that day, or null if no source gives that day. A day left out fails the content check, so a closed day is never just assumed.",
           "type": "object",
           "additionalProperties": false,
+          "required": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
           "properties": {
             "mon": { "$ref": "#/definitions/day" },
             "tue": { "$ref": "#/definitions/day" },
@@ -120,7 +121,7 @@
   },
   "definitions": {
     "day": {
-      "description": "The time slots of one day, in order; [] if closed (the same as leaving the day out); null if no source gives this day.",
+      "description": "The time slots of one day, in order; [] if closed; null if no source gives this day.",
       "type": ["array", "null"],
       "items": { "$ref": "#/definitions/slot" }
     },

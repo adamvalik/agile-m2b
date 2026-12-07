@@ -125,22 +125,29 @@ As for steps, facts come first: check the address and opening hours against an o
 Opening hours:
 
 - `appointment`: `required` (by appointment only), `possible` (walk in, but booking saves time), `none` (just walk in) or `unknown`.
-- `days`: the days of the week, `mon` to `sun`. Each day is a list of time slots in order, or `null` if no source gives that day. Leave out a day the place is closed (writing `[]` means the same). A slot has `from` and `to` in 24-hour time, such as `"08:30"`. Add `"by": ["phone"]` to a slot that is by phone only, or `"by": ["phone", "video"]` for phone or video call; leave `by` out for in person.
+- `days`: all seven days of the week, `mon` to `sun`. Each day is a list of time slots in order, `[]` if the place is closed that day, or `null` if no source gives that day. A day left out fails the check, so the app never shows a day as closed unless a source says so. A slot has `from` and `to` in 24-hour time, such as `"08:30"`. Add `"by": ["phone"]` to a slot that is by phone only, or `"by": ["phone", "video"]` for phone or video call; leave `by` out for in person.
 - `notes`: what the days cannot say, one short line each, such as "Closed on public holidays." or summer hours.
 
-For example, an office that is open on Wednesday morning and afternoon, on Thursday only by phone or video call, and closed on the days left out:
+For example, an office that is open on Monday and Tuesday morning, on Wednesday morning and afternoon, on Thursday only by phone or video call, closed at the weekend, and whose Friday hours no source gives:
 
 ```json
-"wed": [
-  { "from": "08:00", "to": "13:00" },
-  { "from": "13:30", "to": "15:00" }
-],
-"thu": [{ "from": "08:30", "to": "13:00", "by": ["phone", "video"] }],
+"days": {
+  "mon": [{ "from": "08:30", "to": "13:00" }],
+  "tue": [{ "from": "08:30", "to": "13:00" }],
+  "wed": [
+    { "from": "08:00", "to": "13:00" },
+    { "from": "13:30", "to": "15:00" }
+  ],
+  "thu": [{ "from": "08:30", "to": "13:00", "by": ["phone", "video"] }],
+  "fri": null,
+  "sat": [],
+  "sun": []
+}
 ```
 
 The full rules are in [`content/place.schema.json`](content/place.schema.json).
 
-To add a place, copy [`content/templates/place.template.json`](content/templates/place.template.json) to `content/places/<id>.json` (or into any folder inside `content/places/`), replace every `<...>` placeholder, set `steps` and the days the place is open, and set `lastChecked` to the day you checked the sources. Then open a pull request as for a step (steps 3 and 4 above), with a commit message such as `feat(content): add agenzia-entrate-bolzano place`. CI checks every place file too: a missing field, a misspelt day, a file name used twice, a step id with no step file, coordinates outside South Tyrol (often `lat` and `lon` the wrong way round), or a time slot that closes before it opens or overlaps the one before it.
+To add a place, copy [`content/templates/place.template.json`](content/templates/place.template.json) to `content/places/<id>.json` (or into any folder inside `content/places/`), replace every `<...>` placeholder, set `steps` and all seven days, and set `lastChecked` to the day you checked the sources. Then open a pull request as for a step (steps 3 and 4 above), with a commit message such as `feat(content): add agenzia-entrate-bolzano place`. CI checks every place file too: a missing field, a missing or misspelt day, a file name used twice, a step id with no step file, coordinates outside South Tyrol (often `lat` and `lon` the wrong way round), or a time slot that closes before it opens or overlaps the one before it.
 
 ## How we work
 

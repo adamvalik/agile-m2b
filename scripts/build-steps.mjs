@@ -10,8 +10,8 @@
 // stops and writes nothing, so a broken file can never reach the app.
 // Otherwise it writes src/core/steps.generated.ts and src/core/places.generated.ts:
 // every step or place with its id, sorted by id, typed as Step or Place so the
-// TypeScript build checks it once more. A day left out of a place's opening hours
-// is written as [] (closed), so the app always gets all seven days.
+// TypeScript build checks it once more. The days of a place's opening hours are
+// written Monday first.
 
 import { writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -62,7 +62,7 @@ export function buildSteps({
   }
 
   const stepData = toData(steps);
-  const placeData = toData(places).map(withEveryDay);
+  const placeData = toData(places).map(withDaysInOrder);
   writeFileSync(outFile, renderModule(stepData, 'steps'));
   writeFileSync(placesOutFile, renderModule(placeData, 'places'));
   return {
@@ -87,14 +87,14 @@ function toData(byId) {
 const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
 /**
- * A place file may leave out the days the place is closed. The app always gets all seven
- * days, Monday first: a day left out becomes [] (closed), and null (unknown) stays null.
+ * The seven days of a place's opening hours, Monday first, whatever their order in the file.
+ * The content check has already made sure that all seven are there.
  */
-export function withEveryDay(place) {
+export function withDaysInOrder(place) {
   if (!place.openingHours) return place;
   const { days } = place.openingHours;
-  const everyDay = Object.fromEntries(WEEKDAYS.map((day) => [day, day in days ? days[day] : []]));
-  return { ...place, openingHours: { ...place.openingHours, days: everyDay } };
+  const inOrder = Object.fromEntries(WEEKDAYS.map((day) => [day, days[day]]));
+  return { ...place, openingHours: { ...place.openingHours, days: inOrder } };
 }
 
 /** The generated TypeScript module for the given steps (or places, with kind "places"). */

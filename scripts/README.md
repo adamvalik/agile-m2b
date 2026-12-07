@@ -37,7 +37,8 @@ What it checks in place files (#130), on top of the same checks for required fie
 | Check | Example message |
 | --- | --- |
 | Every field is there, also when its value is unknown (`null`) | `content/places/agenzia-entrate-bolzano.json: missing required field "coordinates"` |
-| Days are `mon` to `sun`, so a misspelt day fails instead of meaning closed (a day left out means closed) | `content/places/agenzia-entrate-bolzano.json: unknown field "openingHours.days.sta" (check the spelling against content/place.schema.json)` |
+| All seven days `mon` to `sun` are there, `[]` if closed and `null` if unknown, so a closed day is never just assumed | `content/places/agenzia-entrate-bolzano.json: missing required field "openingHours.days.sat" (write [] if the place is closed that day, or null if no source gives it)` |
+| A misspelt day fails | `content/places/agenzia-entrate-bolzano.json: unknown field "openingHours.days.sta" (check the spelling against content/place.schema.json)` |
 | A file name is used only once, also across folders, since it is the place's id | `content/places/bressanone/agenzia-entrate.json: file name "agenzia-entrate.json" is also used by content/places/bolzano/agenzia-entrate.json: the file name is the place id, so it must be unique across all folders` |
 | Everyday places list no steps, so they are never shown as official steps | `content/places/a-shop.json: "steps" must be [] for a "shopping" place: only "office" places belong to steps` |
 | Every step in `steps` has its own file | `content/places/agenzia-entrate-bolzano.json: "steps[0]" is "tax-cod", but there is no file content/steps/tax-cod.json` |
@@ -61,7 +62,7 @@ npm run build:steps     # check the files, then write src/core/steps.generated.t
 It runs the content check first and writes nothing if any step or place file is wrong. Otherwise it writes:
 
 - `src/core/steps.generated.ts`: every step with its `id` (the file name), sorted by id, without the `$schema` line, typed as `Step` from [src/core/step.ts](../src/core/step.ts) so the TypeScript build checks the data once more
-- `src/core/places.generated.ts`: the same for every place, from all folders inside `content/places/`, typed as `Place` from [src/core/place.ts](../src/core/place.ts); an empty list if there are no place files. Opening hours always get all seven days, Monday first: a day left out of the file is written as `[]` (closed), and `null` (unknown) stays `null`
+- `src/core/places.generated.ts`: the same for every place, from all folders inside `content/places/`, typed as `Place` from [src/core/place.ts](../src/core/place.ts); an empty list if there are no place files. The days of the opening hours are written Monday first, whatever their order in the file
 
 It runs automatically before `npm start`, `npm test`, `npm run watch` and `npm run build` (npm `pre` scripts), so Vercel and CI always build from the current files. The generated files are not committed (they are in `.gitignore`). `ng serve` does not watch `content/`: after editing a step or place file, restart `npm start` to see the change.
 

@@ -408,16 +408,24 @@ for (const field of [
   });
 }
 
-test('a place that leaves out the days it is closed passes', () => {
+test('fails on a day left out, so a closed day is never just assumed', () => {
   const place = validPlace();
-  const days = without(without(place.openingHours.days, 'sat'), 'sun');
+  const days = without(place.openingHours.days, 'sat');
   const result = runPlaces({
     'agenzia-entrate-bolzano.json': validPlace({ openingHours: { ...place.openingHours, days } }),
   });
+  assertError(
+    result,
+    'missing required field "openingHours.days.sat" (write [] if the place is closed that day, or null if no source gives it)',
+  );
+});
+
+test('a day that no source gives passes as null', () => {
+  const result = runPlaces({ 'agenzia-entrate-bolzano.json': withDays({ fri: null }) });
   assert.deepEqual(result.errors, []);
 });
 
-test('fails on a misspelt day, so a typo does not quietly mean closed', () => {
+test('fails on a misspelt day', () => {
   const result = runPlaces({ 'agenzia-entrate-bolzano.json': withDays({ sta: [] }) });
   assertError(result, 'unknown field "openingHours.days.sta"');
 });

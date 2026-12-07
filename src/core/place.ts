@@ -34,7 +34,7 @@ export interface OpeningHours {
   readonly appointment: Appointment;
   /**
    * Every day of the week: its time slots in order, [] if closed, null if no source gives that
-   * day. A place file may leave out closed days; the build writes them as [].
+   * day. The content check makes sure a place file lists all seven.
    */
   readonly days: Readonly<Record<Weekday, readonly TimeSlot[] | null>>;
   /** Anything the days cannot say, one line each. */
