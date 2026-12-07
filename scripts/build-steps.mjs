@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Builds the app's step data from the step files in content/steps/ (#44).
+// Builds the app's step data from the step files in content/steps/ (#44), and its
+// place data from the place files in content/places/ (#130).
 //
 // Run it with `npm run build:steps`. It also runs automatically before
-// `npm start`, `npm test` and `npm run build`, so editing and merging a step
-// file updates the deployed app with no code change.
+// `npm start`, `npm test` and `npm run build`, so editing and merging a step or
+// place file updates the deployed app with no code change.
 //
-// It first runs the step content check (#45). If any step file is wrong it
-// stops and writes nothing, so a broken step can never reach the app.
-// Otherwise it writes src/core/steps.generated.ts: every step with its id,
-// sorted by id, typed as Step so the TypeScript build checks it once more.
+// It first runs the content check (#45). If any step or place file is wrong it
+// stops and writes nothing, so a broken file can never reach the app.
+// Otherwise it writes src/core/steps.generated.ts and src/core/places.generated.ts:
+// every step or place with its id, sorted by id, typed as Step or Place so the
+// TypeScript build checks it once more. The days of a place's opening hours are
+// written Monday first.
 
 import { writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -17,56 +20,107 @@ import { checkContent } from './check-content.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
+/** What each generated module holds. */
+const MODULES = {
+  steps: {
+    folder: 'content/steps/',
+    files: 'step files',
+    type: 'Step',
+    from: './step',
+    name: 'stepData',
+  },
+  places: {
+    folder: 'content/places/',
+    files: 'place files',
+    type: 'Place',
+    from: './place',
+    name: 'placeData',
+  },
+};
+
 /**
- * Checks the step files and writes the generated step data.
+ * Checks the step and place files and writes the generated data.
  *
  * @param {object} [options]
- * @param {string} [options.contentDir] Folder that holds step.schema.json and steps/.
- * @param {string} [options.outFile] Where to write the generated TypeScript file.
+ * @param {string} [options.contentDir] Folder that holds the schemas, steps/ and places/.
+ * @param {string} [options.outFile] Where to write the generated step module.
+ * @param {string} [options.placesOutFile] Where to write the generated place module.
  * @param {Date} [options.today] Passed on to the content check.
- * @returns {{ ids: string[], errors: string[], warnings: string[] }}
- *   `ids` lists the steps written. When `errors` is not empty, nothing was written.
+ * @returns {{ ids: string[], placeIds: string[], errors: string[], warnings: string[] }}
+ *   `ids` and `placeIds` list the steps and places written. When `errors` is not empty,
+ *   nothing was written.
  */
 export function buildSteps({
   contentDir = resolve(root, 'content'),
   outFile = resolve(root, 'src', 'core', 'steps.generated.ts'),
+  placesOutFile = resolve(root, 'src', 'core', 'places.generated.ts'),
   today = new Date(),
 } = {}) {
-  const { steps, errors, warnings } = checkContent({ contentDir, today });
+  const { steps, places, errors, warnings } = checkContent({ contentDir, today });
   if (errors.length > 0) {
-    return { ids: [], errors, warnings };
+    return { ids: [], placeIds: [], errors, warnings };
   }
 
-  const ids = Object.keys(steps).sort();
-  const data = ids.map((id) => {
-    const { $schema, ...fields } = steps[id];
-    return { id, ...fields };
-  });
-  writeFileSync(outFile, renderModule(data));
-  return { ids, errors, warnings };
+  const stepData = toData(steps);
+  const placeData = toData(places).map(withDaysInOrder);
+  writeFileSync(outFile, renderModule(stepData, 'steps'));
+  writeFileSync(placesOutFile, renderModule(placeData, 'places'));
+  return {
+    ids: stepData.map((step) => step.id),
+    placeIds: placeData.map((place) => place.id),
+    errors,
+    warnings,
+  };
 }
 
-/** The generated TypeScript module for the given steps. */
-export function renderModule(data) {
+/** Every file's data with its id first and without the $schema line, sorted by id. */
+function toData(byId) {
+  return Object.keys(byId)
+    .sort()
+    .map((id) => {
+      const { $schema, ...fields } = byId[id];
+      return { id, ...fields };
+    });
+}
+
+/** The days of the week, in the order of WEEKDAYS in src/core/place.ts. */
+const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+/**
+ * The seven days of a place's opening hours, Monday first, whatever their order in the file.
+ * The content check has already made sure that all seven are there.
+ */
+export function withDaysInOrder(place) {
+  if (!place.openingHours) return place;
+  const { days } = place.openingHours;
+  const inOrder = Object.fromEntries(WEEKDAYS.map((day) => [day, days[day]]));
+  return { ...place, openingHours: { ...place.openingHours, days: inOrder } };
+}
+
+/** The generated TypeScript module for the given steps (or places, with kind "places"). */
+export function renderModule(data, kind = 'steps') {
+  const { folder, files, type, from, name } = MODULES[kind];
   return [
-    '// Generated by scripts/build-steps.mjs from content/steps/. Do not edit:',
-    '// change the step files instead, and this file is rebuilt before start, test and build.',
+    `// Generated by scripts/build-steps.mjs from ${folder}. Do not edit:`,
+    `// change the ${files} instead, and this file is rebuilt before start, test and build.`,
     '',
-    "import type { Step } from './step';",
+    `import type { ${type} } from '${from}';`,
     '',
-    `export const stepData: readonly Step[] = ${JSON.stringify(data, null, 2)};`,
+    `export const ${name}: readonly ${type}[] = ${JSON.stringify(data, null, 2)};`,
     '',
   ].join('\n');
 }
 
 // Run as a command: print the result and exit with 1 if anything is wrong.
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { ids, errors, warnings } = buildSteps();
+  const { ids, placeIds, errors, warnings } = buildSteps();
   for (const warning of warnings) console.warn(`Warning: ${warning}`);
   if (errors.length > 0) {
-    console.error(`Step data not built, the content check found ${errors.length} problem(s):`);
+    console.error(`Data not built, the content check found ${errors.length} problem(s):`);
     for (const error of errors) console.error(`  - ${error}`);
     process.exit(1);
   }
-  console.log(`Step data built: ${ids.length} step(s) written to src/core/steps.generated.ts.`);
+  console.log(
+    `Data built: ${ids.length} step(s) written to src/core/steps.generated.ts, ${placeIds.length} place(s) to src/core/places.generated.ts.`,
+  );
 }

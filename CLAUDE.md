@@ -24,7 +24,7 @@ Adam (lead, PM), Laurel (backend, QA), Tom (UI/UX), Richard (backend). Coordinat
 - `sprints/meeting-log.md`: notes from every team meeting (attendees, decisions, next steps), newest first
 - `definition-of-done.md`: team Definition of Done, with a change log updated at retrospectives
 
-- `src/app/`: Angular 22 app (UI), `src/core/`: plain TypeScript logic, `scripts/`: build-time scripts, `content/`: step files
+- `src/app/`: Angular 22 app (UI), `src/core/`: plain TypeScript logic, `scripts/`: build-time scripts, `content/`: step and place files
 - `libs/ui/`: spartan/ui components (imported as `@spartan-ng/helm/<name>`); `design/`: link to the Figma file and exported screens
 - `docs/angular-best-practices.md`: Angular conventions
 

@@ -1,0 +1,153 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Place",
+  "description": "One place on the map: an office, such as one where a step is done, or an everyday place such as a unibz building, a shop or a place to get a bike. The file name without .json is the place's id: lowercase words joined by hyphens, for example agenzia-entrate-bolzano.json. A fact that is not confirmed by a source is null (or \"unknown\"), and the app shows it as unknown.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "category",
+    "steps",
+    "address",
+    "coordinates",
+    "openingHours",
+    "sources",
+    "lastChecked"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Path to this schema, so editors get autocomplete and error highlighting. Use \"../place.schema.json\".",
+      "type": "string"
+    },
+    "name": {
+      "description": "Name shown on the map and in the list, as close to the official name as possible, for example \"Agenzia delle Entrate, Bolzano office\".",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "category": {
+      "description": "\"office\" for an office, such as one where a step is done; it can list those steps. The other categories are everyday places on their own map layer; they must have \"steps\": [], so they are never shown as official steps. \"unibz\": university buildings and services. \"housing\": student residences. \"groceries\": supermarkets and food markets. \"shopping\": other shops students need, for example for household things. \"health\": pharmacies, hospitals, doctors. \"transport\": train and bus stations, the airport bus. \"bike\": places to rent, buy or repair a bike.",
+      "enum": ["office", "unibz", "housing", "groceries", "shopping", "health", "transport", "bike"]
+    },
+    "steps": {
+      "description": "Ids of the steps done at this place (step file names without .json), for example [\"tax-code\"]. The guide of each step links to the place. Use [] for an office where no step is done, and always for everyday places.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
+    "address": {
+      "description": "Street address with postcode and town, for example \"Piazza Giorgio Ambrosoli 24, 39100 Bolzano\". null if no source confirms it.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "coordinates": {
+      "description": "Where the pin goes, in decimal degrees (for example from openstreetmap.org: right-click the place, then \"Show address\"). The content check makes sure the point is in South Tyrol, which catches lat and lon written the wrong way round.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {
+          "description": "Latitude, for example 46.4983.",
+          "type": "number"
+        },
+        "lon": {
+          "description": "Longitude, for example 11.3548.",
+          "type": "number"
+        }
+      }
+    },
+    "openingHours": {
+      "description": "When the place is open, or null if no source gives the hours.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["appointment", "days"],
+      "properties": {
+        "appointment": {
+          "description": "\"required\": by appointment only. \"possible\": walk in, but booking saves time. \"none\": just walk in. \"unknown\": no source says.",
+          "enum": ["required", "possible", "none", "unknown"]
+        },
+        "days": {
+          "description": "All seven days of the week (mon to sun), each with its time slots in order, [] if the place is closed that day, or null if no source gives that day. A day left out fails the content check, so a closed day is never just assumed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+          "properties": {
+            "mon": { "$ref": "#/definitions/day" },
+            "tue": { "$ref": "#/definitions/day" },
+            "wed": { "$ref": "#/definitions/day" },
+            "thu": { "$ref": "#/definitions/day" },
+            "fri": { "$ref": "#/definitions/day" },
+            "sat": { "$ref": "#/definitions/day" },
+            "sun": { "$ref": "#/definitions/day" }
+          }
+        },
+        "notes": {
+          "description": "Anything the days cannot say, one short line each, for example \"Closed on public holidays.\" Leave it out if there is nothing to add.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "sources": {
+      "description": "Official sources for the address and opening hours. The first one is shown as the main source.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url"],
+        "properties": {
+          "title": {
+            "description": "Name of the source page as shown to students.",
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "description": "Full https link to the source page.",
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    },
+    "lastChecked": {
+      "description": "Date the facts were last checked against the sources, as YYYY-MM-DD.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "definitions": {
+    "day": {
+      "description": "The time slots of one day, in order; [] if closed; null if no source gives this day.",
+      "type": ["array", "null"],
+      "items": { "$ref": "#/definitions/slot" }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": {
+          "description": "Opening time, as HH:MM in 24-hour time, for example \"08:30\".",
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "to": {
+          "description": "Closing time, as HH:MM in 24-hour time, for example \"13:00\". Must be later than \"from\".",
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "by": {
+          "description": "Only if this slot is not in person: [\"phone\"] for by phone only, [\"phone\", \"video\"] for by phone or video call. Leave it out for in person.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["phone", "video"] }
+        }
+      }
+    }
+  }
+}

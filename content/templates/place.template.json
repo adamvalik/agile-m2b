@@ -1,0 +1,31 @@
+{
+  "$schema": "../place.schema.json",
+  "name": "<Official name, for example: Agenzia delle Entrate, Bolzano office>",
+  "category": "office",
+  "steps": ["id-of-a-step-done-here"],
+  "address": "<Street and number, postcode and town, for example: Piazza Giorgio Ambrosoli 24, 39100 Bolzano>",
+  "coordinates": { "lat": 46.4983, "lon": 11.3548 },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": [{ "from": "08:30", "to": "13:00" }],
+      "tue": [{ "from": "08:30", "to": "13:00" }],
+      "wed": [
+        { "from": "08:30", "to": "13:00" },
+        { "from": "14:00", "to": "16:00" }
+      ],
+      "thu": [{ "from": "08:30", "to": "13:00", "by": ["phone", "video"] }],
+      "fri": null,
+      "sat": [],
+      "sun": []
+    },
+    "notes": ["<Anything the days cannot say, for example: Closed on public holidays.>"]
+  },
+  "sources": [
+    {
+      "title": "<Name of the official page with the address and opening hours>",
+      "url": "https://<link to that page>"
+    }
+  ],
+  "lastChecked": "2000-01-01"
+}
