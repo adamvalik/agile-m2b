@@ -26,7 +26,7 @@ const arrival = new Date(2027, 2, 1);
 const now = new Date(Date.UTC(2026, 11, 5, 14, 30, 0));
 
 const description = [
-  'Last day: Wed 10 March 2027 after 8 working days, counting Saturdays and public holidays, but not Sundays.',
+  'Last day: Wed 10 March 2027 after 8 working days, counting Saturdays but not Sundays. Public holidays are not skipped, so the official last day may be later.',
   '',
   'Follow the official source, which comes first:',
   'Polizia di Stato: Il rilascio del permesso di soggiorno (Italian)',
@@ -109,7 +109,7 @@ describe('googleCalendarLink', () => {
   });
 
   it('ends an all-day event on the last day of the year in the new year', () => {
-    // Tue 22 December 2026 plus 8 working days is Thu 31 December.
+    // Tue 22 December 2026 plus 8 days, skipping only Sundays, is Thu 31 December.
     const url = new URL(googleCalendarLink(eventFor(permit, new Date(2026, 11, 22))));
 
     expect(url.searchParams.get('dates')).toBe('20261231/20270101');
@@ -165,7 +165,7 @@ describe('calendarFile', () => {
     });
 
     expect(property(file, 'SUMMARY')).toBe('Deadline: Tax code\\; ID\\, form \\\\ AA4');
-    expect(property(file, 'DESCRIPTION')).toContain('Sundays.\\n\\nFollow');
+    expect(property(file, 'DESCRIPTION')).toContain('may be later.\\n\\nFollow');
   });
 
   it('with reminders, reminds at 9:00 three days and one day before', () => {

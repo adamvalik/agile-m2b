@@ -39,9 +39,10 @@ export function deadlineEvent(step: CalendarStep, arrival: Date | null): Deadlin
     stepId: step.id,
     title: `Deadline: ${step.title}`,
     date,
-    // "counting Saturdays and public holidays, but not Sundays" is how addWorkingDays() counts.
+    // addWorkingDays() skips only Sundays. Public holidays do not count either (Ministry of the
+    // Interior), so around a holiday the date is a few days early, never late.
     description: [
-      `Last day: ${formatArrivalDate(date)} after ${step.deadline.workingDays} working days, counting Saturdays and public holidays, but not Sundays.`,
+      `Last day: ${formatArrivalDate(date)} after ${step.deadline.workingDays} working days, counting Saturdays but not Sundays. Public holidays are not skipped, so the official last day may be later.`,
       '',
       'Follow the official source, which comes first:',
       source.title,
