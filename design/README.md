@@ -28,6 +28,7 @@
 | 12 Timeline, after arrival     | [mobile/12-timeline-after-arrival.png](mobile/12-timeline-after-arrival.png)   | [desktop/12-timeline-after-arrival.png](desktop/12-timeline-after-arrival.png)   |
 | 13 Guide: transport pass       | [mobile/13-guide-transport-pass.png](mobile/13-guide-transport-pass.png)       | [desktop/13-guide-transport-pass.png](desktop/13-guide-transport-pass.png)       |
 | 14 Map: places for your steps  | [mobile/14-map.png](mobile/14-map.png)                                         | [desktop/14-map.png](desktop/14-map.png)                                         |
+| 15 Place card: every case      | [mobile/15-place-card-cases.png](mobile/15-place-card-cases.png)               | [desktop/15-place-card-cases.png](desktop/15-place-card-cases.png)               |
 
 ### Screens 08 to 12 (#77, #82)
 
@@ -50,9 +51,18 @@ The example is an EU student with places for the tax code and the transport pass
 
 - **Map:** OpenStreetMap street images with Leaflet's zoom buttons and the credit line "© OpenStreetMap contributors". Each place is a numbered pin ("M2B/Map marker"); the same number is on its card and in the list, so a pin is never told apart by colour alone. The selected pin (the place whose card is open) is larger and reversed: white with a black border and number. The map never asks where the student is; the note under it says what the map service sees.
 - **Filter:** "Show places for" is a Select with "All your steps" and each step that has a place, by its full title. It shows only when two or more steps have places.
-- **Place card:** the selected place (the first one at the start): its name and number, the student's steps done there as links to their guides, whether to book, the address, the opening hours for all seven days, and its source with the last-checked date. A fact no source gives says "Unknown" (a day) or "Address unknown". The footer links to directions in Google Maps (only the coordinates go into the link).
+- **Place card:** the selected place (the first one at the start): its name and number, the student's steps done there as links to their guides, whether to book, the address, the opening hours for all seven days, and its source with the last-checked date. The Agenzia office in Bolzano is open Monday to Friday, so its weekend says "Closed". The footer links to directions in Google Maps (only the coordinates go into the link). Every other case of the card is on screen 15.
 - **List:** all places, with the same number, name and steps, for keyboard and screen reader users. Picking a place shows its card and moves the focus to its name. The selected row is `muted` at 50 %, like the selected table row.
 - **Desktop:** from 1280 px the page is 1040 px wide: the map (640 px) and its note on the left, the card and the list (360 px) on the right. Narrower screens stack them: filter, map, note, card, list.
+
+### Screen 15 (#129)
+
+Every case of the place card, with places from our step facts: the Agenzia delle Entrate office in Bressanone, the südtirolmobil Infopoint at the Bolzano bus station and the Agenzia branch in Brunico.
+
+- **Opening hours, one line per day:** a slot as "08:30–13:00". Several slots on a day, one per line ("08:00–13:00", then "13:30–15:00"). A slot not in person says "by phone" or "by phone or video call" (`by` in the place file), like the Bressanone office on Thursdays. A day without slots (`[]`) is "Closed". A day no source gives (`null`) is "Unknown", in the muted colour, so it reads as a gap and not as an answer.
+- **Notes:** each line of `notes` goes under the days, for example "Public holidays: 08:00–13:40, as on Sundays."
+- **No opening hours at all** (`openingHours: null`): "Opening hours" says "Unknown". Without an address the card says "Address unknown".
+- **Booking badge,** always shown: "By appointment only" (`required`), "Walk in, or book to save time" (`possible`), "Walk in, no booking needed" (`none`) and "Booking: unknown" (`unknown`, and also when a place has no opening hours).
 
 ## Design system
 
