@@ -36,10 +36,10 @@ export class PlaceCard {
   protected readonly steps = computed(() => this.entry().steps);
   protected readonly titleId = computed(() => `place-${this.place().id}`);
 
-  protected readonly appointment = computed(() => {
-    const hours = this.place().openingHours;
-    return hours ? appointmentLabel(hours.appointment) : null;
-  });
+  /** Always shown: a place without opening hours says "Booking: unknown". */
+  protected readonly appointment = computed(() =>
+    appointmentLabel(this.place().openingHours?.appointment),
+  );
   protected readonly days = computed(() => {
     const hours = this.place().openingHours;
     return hours ? openingHoursByDay(hours) : null;

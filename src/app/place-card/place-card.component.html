@@ -18,9 +18,7 @@
   </div>
 
   <div hlmCardContent class="grid gap-3">
-    @if (appointment(); as appointment) {
-      <span hlmBadge variant="secondary" class="w-fit">{{ appointment }}</span>
-    }
+    <span hlmBadge variant="secondary" class="w-fit">{{ appointment() }}</span>
 
     <div class="flex gap-2">
       <ng-icon name="lucideMapPin" class="mt-0.5 shrink-0" aria-hidden="true" />
@@ -42,7 +40,11 @@
           <dl class="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-1">
             @for (day of days; track day.day) {
               <dt class="text-muted-foreground">{{ day.name }}</dt>
-              <dd [class.text-muted-foreground]="!day.known">{{ day.hours }}</dd>
+              <dd [class.text-muted-foreground]="!day.known">
+                @for (line of day.lines; track $index) {
+                  <span class="block">{{ line }}</span>
+                }
+              </dd>
             }
           </dl>
           @for (note of place().openingHours?.notes ?? []; track $index) {

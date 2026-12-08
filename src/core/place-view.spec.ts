@@ -50,28 +50,44 @@ describe('openingHoursByDay', () => {
     expect(days.map((d) => d.day)).toEqual(Object.keys(WEEKDAY_NAMES));
   });
 
-  it('joins several slots on one day', () => {
+  it('gives several slots on one day one line each', () => {
     const wed = openingHoursByDay(hours({ wed: [morning, { from: '14:00', to: '16:00' }] }))[2];
 
     expect(wed).toEqual({
       day: 'wed',
       name: 'Wed',
-      hours: '08:30–13:00, 14:00–16:00',
+      lines: ['08:30–13:00', '14:00–16:00'],
       known: true,
     });
+  });
+
+  it('says on each line when the slots are by phone or video call', () => {
+    const thu = openingHoursByDay(
+      hours({
+        thu: [
+          { ...morning, by: ['phone', 'video'] },
+          { from: '13:30', to: '15:00', by: ['phone', 'video'] },
+        ],
+      }),
+    )[3];
+
+    expect(thu.lines).toEqual([
+      '08:30–13:00 by phone or video call',
+      '13:30–15:00 by phone or video call',
+    ]);
   });
 
   it('says "Closed" for a day without slots', () => {
     const sun = openingHoursByDay(hours())[6];
 
-    expect(sun).toEqual({ day: 'sun', name: 'Sun', hours: 'Closed', known: true });
+    expect(sun).toEqual({ day: 'sun', name: 'Sun', lines: ['Closed'], known: true });
   });
 
   it('says "Unknown" for a day no source gives, never "Closed"', () => {
     const days = openingHoursByDay(hours({ sat: null, sun: null }));
 
-    expect(days[5]).toEqual({ day: 'sat', name: 'Sat', hours: 'Unknown', known: false });
-    expect(days[6].hours).toBe('Unknown');
+    expect(days[5]).toEqual({ day: 'sat', name: 'Sat', lines: ['Unknown'], known: false });
+    expect(days[6].lines).toEqual(['Unknown']);
     expect(days.slice(0, 5).every((d) => d.known)).toBe(true);
   });
 });
@@ -82,6 +98,10 @@ describe('appointmentLabel', () => {
     expect(appointmentLabel('possible')).toBe('Walk in, or book to save time');
     expect(appointmentLabel('none')).toBe('Walk in, no booking needed');
     expect(appointmentLabel('unknown')).toBe('Booking: unknown');
+  });
+
+  it('says "Booking: unknown" for a place without opening hours', () => {
+    expect(appointmentLabel(undefined)).toBe('Booking: unknown');
   });
 });
 

@@ -19,8 +19,11 @@ const agenzia: Place = {
     days: {
       mon: morning,
       tue: morning,
-      wed: morning,
-      thu: morning,
+      wed: [
+        { from: '08:00', to: '13:00' },
+        { from: '13:30', to: '15:00' },
+      ],
+      thu: [{ from: '08:30', to: '13:00', by: ['phone', 'video'] }],
       fri: morning,
       sat: null,
       sun: [],
@@ -64,20 +67,23 @@ describe('PlaceCard', () => {
     expect(text(fixture)).toContain('Piazza Giorgio Ambrosoli 24, 39100 Bolzano');
     const rows = Array.from(
       fixture.nativeElement.querySelectorAll('dt') as NodeListOf<Element>,
-    ).map((dt) => `${dt.textContent?.trim()} ${dt.nextElementSibling?.textContent?.trim()}`);
+    ).map((dt) => {
+      const lines = Array.from(dt.nextElementSibling?.querySelectorAll('span') ?? []);
+      return `${dt.textContent?.trim()} ${lines.map((line) => line.textContent?.trim()).join(' / ')}`;
+    });
     expect(rows).toEqual([
-      'Mon 08:30–13:00',
-      'Tue 08:30–13:00',
-      'Wed 08:30–13:00',
-      'Thu 08:30–13:00',
-      'Fri 08:30–13:00',
+      'Mon 08:30\u201313:00',
+      'Tue 08:30\u201313:00',
+      'Wed 08:00\u201313:00 / 13:30\u201315:00',
+      'Thu 08:30\u201313:00 by phone or video call',
+      'Fri 08:30\u201313:00',
       'Sat Unknown',
       'Sun Closed',
     ]);
     expect(text(fixture)).toContain('Closed on public holidays.');
   });
 
-  it('says that the address and the opening hours are unknown when no source gives them', () => {
+  it('says that the address, the opening hours and booking are unknown when no source gives them', () => {
     const fixture = open({
       place: { ...agenzia, address: null, openingHours: null },
       steps: [taxCode],
@@ -85,7 +91,9 @@ describe('PlaceCard', () => {
 
     expect(text(fixture)).toContain('Address unknown');
     expect(fixture.nativeElement.querySelector('h3 + p')?.textContent?.trim()).toBe('Unknown');
-    expect(fixture.nativeElement.querySelector('[hlmBadge]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[hlmBadge]')?.textContent?.trim()).toBe(
+      'Booking: unknown',
+    );
   });
 
   it('links the source with the last-checked date', () => {
