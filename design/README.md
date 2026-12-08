@@ -27,6 +27,7 @@
 | 11 Timeline, before arrival    | [mobile/11-timeline-before-arrival.png](mobile/11-timeline-before-arrival.png) | [desktop/11-timeline-before-arrival.png](desktop/11-timeline-before-arrival.png) |
 | 12 Timeline, after arrival     | [mobile/12-timeline-after-arrival.png](mobile/12-timeline-after-arrival.png)   | [desktop/12-timeline-after-arrival.png](desktop/12-timeline-after-arrival.png)   |
 | 13 Guide: transport pass       | [mobile/13-guide-transport-pass.png](mobile/13-guide-transport-pass.png)       | [desktop/13-guide-transport-pass.png](desktop/13-guide-transport-pass.png)       |
+| 14 Map: places for your steps  | [mobile/14-map.png](mobile/14-map.png)                                         | [desktop/14-map.png](desktop/14-map.png)                                         |
 
 ### Screens 08 to 12 (#77, #82)
 
@@ -43,14 +44,26 @@ The example is an EU student staying one semester, under 26.
 
 - **Passes and prices:** a table under "What it is", one row per pass in the order of the step file: name, how long it is valid and who can get it on the left, the price on the right. The passes that fit the student's answers get the row's selected background and a "Fits you" badge, so the mark is never colour alone. When a pass depends on something the app does not ask, a note says so under it (for example "If you are under 28."). A line above the table names the answers and links back to the questions; without answers it links to the questions only.
 
+### Screen 14 (#129)
+
+The example is an EU student with places for the tax code and the transport pass. The map in Figma is a drawn stand-in for the OpenStreetMap street images.
+
+- **Map:** OpenStreetMap street images with Leaflet's zoom buttons and the credit line "© OpenStreetMap contributors". Each place is a numbered pin ("M2B/Map marker"); the same number is on its card and in the list, so a pin is never told apart by colour alone. The selected pin (the place whose card is open) is larger and reversed: white with a black border and number. The map never asks where the student is; the note under it says what the map service sees.
+- **Filter:** "Show places for" is a Select with "All your steps" and each step that has a place, by its full title. It shows only when two or more steps have places.
+- **Place card:** the selected place (the first one at the start): its name and number, the student's steps done there as links to their guides, whether to book, the address, the opening hours for all seven days, and its source with the last-checked date. A fact no source gives says "Unknown" (a day) or "Address unknown". The footer links to directions in Google Maps (only the coordinates go into the link).
+- **List:** all places, with the same number, name and steps, for keyboard and screen reader users. Picking a place shows its card and moves the focus to its name. The selected row is `muted` at 50 %, like the selected table row.
+- **Desktop:** from 1280 px the page is 1040 px wide: the map (640 px) and its note on the left, the card and the list (360 px) on the right. Narrower screens stack them: filter, map, note, card, list.
+
 ## Design system
 
-- **Kit:** [spartan/ui for Figma](https://www.figma.com/community/file/1691576794328156128/spartan-ui-for-figma-a-1-1-design-kit-of-spartan-ng), a 1:1 kit of the spartan/ui Angular components. Every screen is built from its components (Button, Item, Badge, Alert, Checkbox, Field Set, Field, Radio Group, Date Picker, Progress, Card, Separator, Table), text styles and variables, so Figma's Dev Mode shows the matching Angular code.
+- **Kit:** [spartan/ui for Figma](https://www.figma.com/community/file/1691576794328156128/spartan-ui-for-figma-a-1-1-design-kit-of-spartan-ng), a 1:1 kit of the spartan/ui Angular components. Every screen is built from its components (Button, Item, Badge, Alert, Checkbox, Field Set, Field, Radio Group, Date Picker, Progress, Card, Separator, Table, Select), text styles and variables, so Figma's Dev Mode shows the matching Angular code.
 - **Theme:** neutral main colour (Accent "Default"), Style "Nova", light mode. The colour palette is decided later; changing it is one variable mode.
 - **Status colours:** the 700 shades of the kit's Tailwind palette, only on the status badges and icons, so small text on them passes WCAG AA (4.5:1): "Done" green-700 (about 5:1), "Due" amber-700 (about 5:1), "Overdue" text red-700 on its light red badge (about 5.4:1). In code: `bg-green-700`, `bg-amber-700` (already used for "Due"), `text-red-700`.
 - **Font:** Geist, the kit's font. The app loads it from the `@fontsource-variable/geist` package, so no font request goes to another server.
 - **M2B changes to the kit:** listed on the "Design system" page of the Figma file and matched in the code.
   - **Checkbox:** the empty box has a darker border, `muted-foreground` at 80 % instead of `input`, about 3.2:1 against white (the outline of a control needs 3:1, WCAG 1.4.11). Figma: the "M2B/Checkbox" component. Code: `libs/ui/checkbox` (`border-muted-foreground/80`). Where it is used, the tap area around the 16 px box is at least 24 px (WCAG 2.5.8), with a wrapping label or padding.
   - **Alert with a button:** the text keeps room on the right, so it never runs under the button: 72 px for "Open" (`pe-18` in the code) and 96 px for "Undo" (`pe-24`).
+  - **Map marker:** "M2B/Map marker", a numbered circle in `primary` with a 2 px border in `primary-foreground`, 28 px. Selected: 36 px and reversed, `background` with a 2 px border and the number in `primary`. Code: `src/app/place-marker.ts`, used by the map pins (a Leaflet `divIcon`), the place card and the list.
+  - **Card with a footer:** no padding under the footer, so its `muted` band reaches the bottom edge of the card. The kit's Card keeps 12 px there; the code has none (`has-data-[slot=card-footer]:pb-0` in `libs/ui/card`). Figma: padding bottom 0 on the place card on screen 14.
   - **Table row:** a selected row (a pass that fits the student) is `muted` at 50 % instead of `muted`, so the grey text in it keeps 4.5:1 (WCAG 1.4.3); on full `muted` it was about 4.3:1. No hover colour, since the rows cannot be clicked. Figma: the fill of the selected Table Row on screen 13. Code: `libs/ui/table` (`data-[state=selected]:bg-muted/50`).
 - **Desktop layout:** one centred column of 640 px; the intake form sits in a card of 560 px; the step states are a two-column grid; the guide moves the official source, facts and sources into a side column. Tablet widths use the same centred column.
