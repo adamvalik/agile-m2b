@@ -6,16 +6,21 @@ import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
 import { formatLongDate, fromIsoDate } from '../../core/arrival-date';
+import { CATEGORY_LABELS, isEveryday } from '../../core/everyday-places';
 import { appointmentLabel, directionsLink, openingHoursByDay } from '../../core/place-view';
 import type { Step } from '../../core/step';
 import type { PlaceForSteps } from '../../core/step-places';
-import { MARKER_CLASS } from '../place-marker';
+import { markerClass } from '../place-marker';
 
 /**
  * The selected place on the map page (#133, sketch 14): its number, the student's steps done
  * there (each linked to its guide), whether to book, the address, the opening hours day by day,
  * its sources with the last-checked date, and a link for directions. A fact no source gives
  * says "unknown".
+ *
+ * An everyday place (#143) has a square, lettered marker and names its category, such as
+ * "Groceries", in place of the steps; it says whether to book only when a source says booking
+ * is needed or saves time.
  */
 @Component({
   selector: 'app-place-card',
@@ -25,16 +30,25 @@ import { MARKER_CLASS } from '../place-marker';
 })
 export class PlaceCard {
   readonly entry = input.required<PlaceForSteps<Step>>();
-  /** The place's number on the map and in the list. */
-  readonly number = input.required<number>();
-
-  protected readonly markerClass = MARKER_CLASS;
+  /** The place's number (or letter, for an everyday place) on the map and in the list. */
+  readonly label = input.required<string>();
 
   private readonly title = viewChild.required<ElementRef<HTMLElement>>('title');
 
   protected readonly place = computed(() => this.entry().place);
   protected readonly steps = computed(() => this.entry().steps);
   protected readonly titleId = computed(() => `place-${this.place().id}`);
+  protected readonly everyday = computed(() => isEveryday(this.place()));
+  protected readonly markerClass = computed(() => markerClass(this.everyday()));
+  protected readonly category = computed(() => {
+    const place = this.place();
+    return isEveryday(place) ? CATEGORY_LABELS[place.category] : null;
+  });
+  /** An everyday place shows the booking badge only when booking matters. */
+  protected readonly showAppointment = computed(() => {
+    const appointment = this.place().openingHours?.appointment;
+    return !this.everyday() || appointment === 'required' || appointment === 'possible';
+  });
 
   /** Always shown: a place without opening hours says "Booking: unknown". */
   protected readonly appointment = computed(() =>

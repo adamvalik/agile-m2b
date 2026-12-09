@@ -3,22 +3,28 @@
     <h2 #title hlmCardTitle tabindex="-1" [id]="titleId()" class="outline-none">
       {{ place().name }}
     </h2>
-    <p hlmCardDescription>
-      For your {{ steps().length === 1 ? 'step' : 'steps' }}:
-      @for (step of steps(); track step.id; let last = $last) {
-        <a
-          [routerLink]="['/steps', step.id]"
-          class="underline underline-offset-2 hover:text-foreground"
-          >{{ step.title }}</a>{{ last ? '' : ', ' }}
-      }
-    </p>
+    @if (category(); as category) {
+      <p hlmCardDescription>Everyday place: {{ category }}</p>
+    } @else {
+      <p hlmCardDescription>
+        For your {{ steps().length === 1 ? 'step' : 'steps' }}:
+        @for (step of steps(); track step.id; let last = $last) {
+          <a
+            [routerLink]="['/steps', step.id]"
+            class="underline underline-offset-2 hover:text-foreground"
+            >{{ step.title }}</a>{{ last ? '' : ', ' }}
+        }
+      </p>
+    }
     <div hlmCardAction>
-      <span [class]="markerClass" aria-hidden="true">{{ number() }}</span>
+      <span [class]="markerClass()" aria-hidden="true">{{ label() }}</span>
     </div>
   </div>
 
   <div hlmCardContent class="grid gap-3">
-    <span hlmBadge variant="secondary" class="w-fit">{{ appointment() }}</span>
+    @if (showAppointment()) {
+      <span hlmBadge variant="secondary" class="w-fit">{{ appointment() }}</span>
+    }
 
     <div class="flex gap-2">
       <ng-icon name="lucideMapPin" class="mt-0.5 shrink-0" aria-hidden="true" />

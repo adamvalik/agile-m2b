@@ -13,21 +13,29 @@ import {
 } from '@angular/core';
 import type * as Leaflet from 'leaflet';
 import type { Coordinates } from '../../core/place';
-import { MARKER_CLASS, SELECTED_MARKER_CLASS } from '../place-marker';
+import { markerClass } from '../place-marker';
 
-/** A place as a numbered pin on the map. */
+/** A place as a pin on the map. */
 export interface MapPin {
   readonly id: string;
-  /** The number shown on the pin, the same as in the list. */
-  readonly number: number;
+  /**
+   * The number or letter shown on the pin, the same as on its card and in the list: a number
+   * for an office for the student's steps, a letter for an everyday place.
+   */
+  readonly label: string;
   readonly name: string;
   readonly coordinates: Coordinates;
+  /** True for an everyday place: a square pin on the everyday layer (#143). */
+  readonly everyday?: boolean;
 }
 
 interface LoadedMap {
   readonly L: typeof Leaflet;
   readonly map: Leaflet.Map;
-  readonly pins: Leaflet.LayerGroup;
+  /** The offices for the student's steps. */
+  readonly steps: Leaflet.LayerGroup;
+  /** The everyday places (#143), a layer of their own. */
+  readonly everyday: Leaflet.LayerGroup;
 }
 
 /** Where the map opens when there are no places to show. */
@@ -37,8 +45,9 @@ const CREDIT =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 /**
- * The map of the places (#133, sketch 14), with OpenStreetMap street images and a numbered pin
- * for each place. Leaflet and the street images load only when this component is shown, so
+ * The map of the places (#133, sketch 14), with OpenStreetMap street images and a pin for each
+ * place: round and numbered for the offices for the student's steps, square and lettered for
+ * everyday places, which sit on a layer of their own (#143). Leaflet and the street images load only when this component is shown, so
  * the other pages make no request to OpenStreetMap. The map never asks for the student's
  * location.
  *
@@ -78,7 +87,12 @@ export class PlaceMap {
         const map = L.map(this.container().nativeElement, { scrollWheelZoom: false });
         map.attributionControl.setPrefix(false);
         L.tileLayer(TILES, { maxZoom: 19, attribution: CREDIT }).addTo(map);
-        this.loaded.set({ L, map, pins: L.layerGroup().addTo(map) });
+        this.loaded.set({
+          L,
+          map,
+          steps: L.layerGroup().addTo(map),
+          everyday: L.layerGroup().addTo(map),
+        });
       } catch {
         this.failed.set(true);
       }
@@ -99,8 +113,9 @@ export class PlaceMap {
     });
   }
 
-  private draw({ L, map, pins: layer }: LoadedMap, pins: readonly MapPin[]): void {
-    layer.clearLayers();
+  private draw({ L, map, steps, everyday }: LoadedMap, pins: readonly MapPin[]): void {
+    steps.clearLayers();
+    everyday.clearLayers();
     this.markers.clear();
     const selected = this.selected();
 
@@ -112,7 +127,7 @@ export class PlaceMap {
         zIndexOffset: isSelected ? 1000 : 0,
       });
       marker.on('click', () => this.selected.set(pin.id));
-      marker.addTo(layer);
+      marker.addTo(pin.everyday ? everyday : steps);
       describeMarker(marker, pin, isSelected);
       this.markers.set(pin.id, { marker, pin });
     }
@@ -158,8 +173,8 @@ export function leafletFrom(module: typeof Leaflet): typeof Leaflet {
  * span centres the marker, since Leaflet's own styles make the pin element a block.
  */
 function markerHtml(pin: MapPin, selected: boolean): string {
-  const marker = selected ? SELECTED_MARKER_CLASS : MARKER_CLASS;
-  return `<span class="flex size-9 items-center justify-center"><span class="${marker}">${pin.number}</span></span>`;
+  const marker = markerClass(!!pin.everyday, selected);
+  return `<span class="flex size-9 items-center justify-center"><span class="${marker}">${escapeHtml(pin.label)}</span></span>`;
 }
 
 function markerIcon(L: typeof Leaflet, pin: MapPin, selected: boolean): Leaflet.DivIcon {
@@ -175,6 +190,11 @@ function markerIcon(L: typeof Leaflet, pin: MapPin, selected: boolean): Leaflet.
 /** Leaflet makes a pin a focusable button; give it the place's name and its state. */
 function describeMarker(marker: Leaflet.Marker, pin: MapPin, selected: boolean): void {
   const element = marker.getElement();
-  element?.setAttribute('aria-label', `${pin.number}. ${pin.name}`);
+  element?.setAttribute('aria-label', `${pin.label}. ${pin.name}`);
   element?.setAttribute('aria-pressed', String(selected));
+}
+
+/** The label goes into the pin's HTML, so it is escaped even though it is only a number or letter. */
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }

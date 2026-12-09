@@ -6,21 +6,29 @@ import {
   Injector,
   input,
   linkedSignal,
+  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronLeft } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
 import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { loadAnswers } from '../../../core/answers';
 import { buildChecklist } from '../../../core/checklist';
+import {
+  CATEGORY_LABELS,
+  type EverydayCategory,
+  everydayLabel,
+  everydayPlaces,
+} from '../../../core/everyday-places';
 import type { Step } from '../../../core/step';
 import { type PlaceForSteps, placesForSteps } from '../../../core/step-places';
 import { PlaceCard } from '../../place-card/place-card.component';
 import { type MapPin, PlaceMap } from '../../place-map/place-map.component';
-import { MARKER_CLASS } from '../../place-marker';
+import { markerClass } from '../../place-marker';
 import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
 
@@ -33,6 +41,11 @@ const ALL_STEPS = 'all';
  * screen reader users. The places can be filtered by step, and a link like /map?step=tax-code
  * (#161) starts the filter at that step. Each place has the same number on the map, on its card
  * and in the list.
+ *
+ * Everyday places (#143, part of #123), such as unibz buildings, shops and places to get a bike,
+ * are a layer of their own that the student switches on and off. They have square, lettered pins
+ * and their own part of the list, so they are never mistaken for official steps. The layer starts
+ * off, unless no step on the checklist has a place, so the map is never empty.
  */
 @Component({
   selector: 'app-map-page',
@@ -40,6 +53,7 @@ const ALL_STEPS = 'all';
     RouterLink,
     NgIcon,
     HlmButtonImports,
+    HlmCheckboxImports,
     HlmLabelImports,
     HlmSelectImports,
     PlaceCard,
@@ -57,13 +71,20 @@ export class MapPage {
     : [];
 
   protected readonly allSteps = ALL_STEPS;
-  protected readonly markerClass = MARKER_CLASS;
+  protected readonly stepMarkerClass = markerClass(false);
+  protected readonly everydayMarkerClass = markerClass(true);
 
   /** The steps on the checklist that have at least one place, in checklist order. */
   protected readonly filterSteps = withPlaces(
     this.checklist,
     placesForSteps(this.places, this.checklist),
   );
+  /** The everyday places, by category; the same whatever the student's answers. */
+  protected readonly everyday = everydayPlaces(this.places);
+
+  /** Whether the everyday layer is on: off at the start, unless no step has a place. */
+  protected readonly showEveryday = signal(this.filterSteps.length === 0);
+
   /** The step from the link /map?step=<id>, set by the router (withComponentInputBinding). */
   readonly step = input<string>();
 
@@ -85,33 +106,62 @@ export class MapPage {
     return placesForSteps(this.places, this.checklist, filter === ALL_STEPS ? undefined : [filter]);
   });
 
-  protected readonly pins = computed<MapPin[]>(() =>
+  /** The pins of the offices for the student's steps, numbered from 1. */
+  protected readonly stepPins = computed<MapPin[]>(() =>
     this.entries().map(({ place }, index) => ({
       id: place.id,
-      number: index + 1,
+      label: String(index + 1),
       name: place.name,
       coordinates: place.coordinates,
     })),
+  );
+
+  /** The pins of the everyday places, lettered from A, with their category for the list. */
+  protected readonly everydayPins: readonly (MapPin & { category: string })[] = this.everyday.map(
+    (place, index) => ({
+      id: place.id,
+      label: everydayLabel(index),
+      name: place.name,
+      coordinates: place.coordinates,
+      everyday: true,
+      category: CATEGORY_LABELS[place.category as EverydayCategory],
+    }),
+  );
+
+  /** Every pin on the map: the offices, and the everyday places when their layer is on. */
+  protected readonly pins = computed<readonly MapPin[]>(() =>
+    this.showEveryday() ? [...this.stepPins(), ...this.everydayPins] : this.stepPins(),
   );
 
   /**
    * The selected place: the first one at the start and after a change of filter, unless the
    * place selected before is still shown.
    */
-  protected readonly selectedId = linkedSignal<readonly PlaceForSteps<Step>[], string | null>({
-    source: this.entries,
-    computation: (entries, previous) => {
+  protected readonly selectedId = linkedSignal<readonly MapPin[], string | null>({
+    source: this.pins,
+    computation: (pins, previous) => {
       const kept = previous?.value;
-      if (kept && entries.some(({ place }) => place.id === kept)) return kept;
-      return entries[0]?.place.id ?? null;
+      if (kept && pins.some((pin) => pin.id === kept)) return kept;
+      return pins[0]?.id ?? null;
     },
   });
 
-  protected readonly selected = computed(() => {
-    const entries = this.entries();
-    const index = entries.findIndex(({ place }) => place.id === this.selectedId());
-    return index === -1 ? null : { entry: entries[index], number: index + 1 };
-  });
+  /** The selected place for its card, with its number or letter. */
+  protected readonly selected = computed<{ entry: PlaceForSteps<Step>; label: string } | null>(
+    () => {
+      const id = this.selectedId();
+      const entries = this.entries();
+      const index = entries.findIndex(({ place }) => place.id === id);
+      if (index !== -1) return { entry: entries[index], label: String(index + 1) };
+
+      const everydayIndex = this.everyday.findIndex((place) => place.id === id);
+      if (everydayIndex === -1 || !this.showEveryday()) return null;
+      return {
+        entry: { place: this.everyday[everydayIndex], steps: [] },
+        label: everydayLabel(everydayIndex),
+      };
+    },
+  );
 
   private readonly card = viewChild(PlaceCard);
 

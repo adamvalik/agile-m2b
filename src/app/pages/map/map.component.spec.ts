@@ -57,7 +57,9 @@ const places: Place[] = [
   ),
   place('infopoint-renon', 'südtirolmobil Infopoint, Renon cable car', ['transport-pass'], 46.496),
   place('questura-bolzano', 'Questura, Bolzano', ['residence-permit'], 46.495),
-  place('unibz-main-building', 'unibz main building', [], 46.499),
+  { ...place('unibz-main-building', 'unibz main building', [], 46.499), category: 'unibz' },
+  { ...place('a-bike-shop', 'A bike shop', [], 46.494), category: 'bike' },
+  { ...place('a-supermarket', 'A supermarket', [], 46.493), category: 'groceries' },
 ];
 
 const answers: Answers = { status: 'eu', arrivalDate: '2027-03-01', stay: 'semester' };
@@ -96,9 +98,19 @@ async function openAt(url: string): Promise<RouterTestingHarness> {
 
 function listButtons(fixture: ComponentFixture<unknown>): HTMLButtonElement[] {
   return Array.from(
-    fixture.nativeElement.querySelectorAll('section[aria-labelledby="all-places"] button'),
+    fixture.nativeElement.querySelectorAll('section[aria-labelledby="step-places"] button'),
   );
 }
+
+function everydayButtons(fixture: ComponentFixture<unknown>): HTMLButtonElement[] {
+  return Array.from(
+    fixture.nativeElement.querySelectorAll('section[aria-labelledby="everyday-list"] button'),
+  );
+}
+
+/** The "Show everyday places" checkbox. */
+const everydaySwitch = (fixture: ComponentFixture<unknown>): HTMLButtonElement =>
+  fixture.nativeElement.querySelector('#everyday-places');
 
 /** A list row as "number name steps". */
 function rowText(button: HTMLButtonElement): string {
@@ -123,7 +135,7 @@ describe('MapPage', () => {
       '2 südtirolmobil Infopoint, Bolzano bus station Get your transport pass',
       '3 südtirolmobil Infopoint, Renon cable car Get your transport pass',
     ]);
-    expect(fixture.nativeElement.textContent).toContain('All places (3)');
+    expect(fixture.nativeElement.textContent).toContain('Places for your steps (3)');
   });
 
   it('gives a non-EU student the residence permit place first', async () => {
@@ -230,5 +242,106 @@ describe('MapPage', () => {
       'We have not added the places for your steps yet.',
     );
     expect(fixture.nativeElement.querySelector('app-place-map')).toBeNull();
+    expect(everydaySwitch(fixture)).toBeNull();
+  });
+
+  describe('everyday places layer (#143)', () => {
+    it('starts with the layer off, so only the places for the steps show', async () => {
+      const fixture = await open();
+
+      expect(everydaySwitch(fixture).getAttribute('aria-checked')).toBe('false');
+      expect(everydayButtons(fixture)).toHaveLength(0);
+      expect(fixture.componentInstance['pins']()).toHaveLength(3);
+    });
+
+    it('shows the everyday places by category, lettered, in their own list when switched on', async () => {
+      const fixture = await open();
+
+      everydaySwitch(fixture).click();
+      await fixture.whenStable();
+
+      expect(everydayButtons(fixture).map(rowText)).toEqual([
+        'A unibz main building unibz',
+        'B A supermarket Groceries',
+        'C A bike shop Bike',
+      ]);
+      expect(fixture.nativeElement.textContent).toContain('Everyday places (3)');
+      // The places for the steps keep their numbers and their own list.
+      expect(listButtons(fixture)).toHaveLength(3);
+      const pins = fixture.componentInstance['pins']();
+      expect(pins.map((pin) => pin.label)).toEqual(['1', '2', '3', 'A', 'B', 'C']);
+      expect(pins.filter((pin) => pin.everyday)).toHaveLength(3);
+    });
+
+    it('never shows an everyday place as a place for a step', async () => {
+      const fixture = await open();
+      everydaySwitch(fixture).click();
+      await fixture.whenStable();
+
+      const stepRows = listButtons(fixture).map(rowText).join(' ');
+      expect(stepRows).not.toContain('unibz main building');
+      expect(stepRows).not.toContain('A bike shop');
+    });
+
+    it('shows the card of an everyday place picked in the list, with its category', async () => {
+      const fixture = await open();
+      everydaySwitch(fixture).click();
+      await fixture.whenStable();
+
+      everydayButtons(fixture)[2].click();
+      await fixture.whenStable();
+
+      expect(cardTitle(fixture)).toBe('A bike shop');
+      const card = fixture.nativeElement.querySelector('app-place-card');
+      expect(card.textContent).toContain('Everyday place: Bike');
+      expect(card.querySelector('[hlmCardAction] span').textContent).toBe('C');
+      expect(everydayButtons(fixture)[2].getAttribute('aria-pressed')).toBe('true');
+    });
+
+    it('goes back to the first place for a step when the layer is switched off with an everyday place open', async () => {
+      const fixture = await open();
+      everydaySwitch(fixture).click();
+      await fixture.whenStable();
+      everydayButtons(fixture)[0].click();
+      await fixture.whenStable();
+
+      everydaySwitch(fixture).click();
+      await fixture.whenStable();
+
+      expect(everydayButtons(fixture)).toHaveLength(0);
+      expect(cardTitle(fixture)).toBe('Agenzia delle Entrate, Bolzano office');
+    });
+
+    it('keeps the step filter for the offices only', async () => {
+      const fixture = await open();
+      everydaySwitch(fixture).click();
+      fixture.componentInstance['filter'].set('tax-code');
+      await fixture.whenStable();
+
+      expect(listButtons(fixture)).toHaveLength(1);
+      expect(everydayButtons(fixture)).toHaveLength(3);
+    });
+
+    it('starts with the layer on when no step has a place, so the map is not empty', async () => {
+      const everydayOnly = places.filter((p) => p.category !== 'office');
+      const fixture = await open({ places: everydayOnly });
+
+      expect(fixture.nativeElement.textContent).toContain(
+        'We have not added the places for your steps yet.',
+      );
+      expect(everydaySwitch(fixture).getAttribute('aria-checked')).toBe('true');
+      expect(fixture.nativeElement.querySelector('app-place-map')).not.toBeNull();
+      expect(everydayButtons(fixture)).toHaveLength(3);
+      expect(cardTitle(fixture)).toBe('unibz main building');
+    });
+
+    it('describes the switch and says everyday places are not steps', async () => {
+      const fixture = await open();
+
+      expect(everydaySwitch(fixture).getAttribute('aria-describedby')).toBe('everyday-places-hint');
+      expect(fixture.nativeElement.querySelector('#everyday-places-hint').textContent).toContain(
+        'they are not steps on your checklist',
+      );
+    });
   });
 });
