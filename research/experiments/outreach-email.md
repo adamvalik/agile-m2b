@@ -1,6 +1,6 @@
 # Outreach email
 
-The email for the experiment in [partner-outreach.md](partner-outreach.md), sent on Monday 7 December 2026 to the International Relations Office and the exchange student association, with a reminder on Friday 11 December to those who have not answered.
+The email for the experiment in [partner-outreach.md](partner-outreach.md), sent on Tuesday 8 December 2026 (a public holiday, so read from 9 December) to the International Relations Office and the exchange student association. There is no reminder: we wait for replies until Wednesday 16 December, 12:00.
 
 ## Email
 
@@ -21,14 +21,3 @@ The email for the experiment in [partner-outreach.md](partner-outreach.md), sent
 > Thank you,
 > [Name], on behalf of the M2B team
 > [study programme], Free University of Bozen-Bolzano
-
-## Reminder (Friday 11 December, only if there is no reply)
-
-**Subject:** Re: Would you share a first-weeks app with incoming exchange students?
-
-> Dear [International Relations Office team / ESU team],
->
-> A short follow-up on our message from Monday. Once the app is ready, would you share it with incoming exchange students, and what would it need? We are not asking you to share it now. A one-line answer helps us a lot, by Wednesday 16 December if possible.
->
-> Thank you,
-> [Name], on behalf of the M2B team
