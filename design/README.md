@@ -65,6 +65,14 @@ Every case of the place card, with places from our step facts: the Agenzia delle
 - **No opening hours at all** (`openingHours: null`): "Opening hours" says "Unknown". Without an address the card says "Address unknown".
 - **Booking badge,** always shown: "By appointment only" (`required`), "Walk in, or book to save time" (`possible`), "Walk in, no booking needed" (`none`) and "Booking: unknown" (`unknown`, and also when a place has no opening hours).
 
+### Links to the map (#134)
+
+How a student gets to the map (screen 14). The code is in #161.
+
+- **Checklist (screens 08, 11 and 12):** under the progress summary, an outline button "Where to go: your offices on a map" with the map pin icon, as wide as the column. It shows only when the map has a place for at least one step on the student's checklist. Screens 04 to 06 show the checklist from before the progress summary and stay as they are.
+- **Guide (screens 07, 09, 10 and 13):** a "Where to go" section after "After you arrive". Each place for the step has the map pin icon, its name and its address (or "Address unknown"). Under them, an outline "Show on the map" button opens the map with the filter on that step (`/map?step=<id>`); it shows only when the step is on the student's checklist. Screen readers hear which step it is for, for example "Show on the map: places for Get your tax code (codice fiscale)".
+- **Example places:** the same Bolzano places as on screen 14. The place files also have offices in Bressanone and Brunico (#158), and for now every student sees those too.
+
 ### Fixes from the user tests (#147)
 
 - **Intake (screens 02 and 03):** now the same as the built intake, with the stay question and the age question. The age question is optional and has two answers, "Yes, under 26" and "No, 26 or older": "Prefer not to say" is gone, since skipping the question already does that (problem 7). Screen 03 shows the error for a missing stay ("Choose one semester or a full year.").
