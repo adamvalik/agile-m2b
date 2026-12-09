@@ -1,0 +1,59 @@
+<!-- Built like the place card (screen 14): a small Card, the actions in its muted footer. -->
+<section hlmCard size="sm" aria-labelledby="calendar-title">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle id="calendar-title">Add the deadline to your calendar</h2>
+    <p hlmCardDescription>
+      An all-day entry on {{ due() }}, with how the date is counted and the official source. Your
+      calendar reminds you; the app never needs your email.
+    </p>
+    <div hlmCardAction>
+      <ng-icon name="lucideCalendarPlus" class="text-muted-foreground" aria-hidden="true" />
+    </div>
+  </div>
+
+  <div hlmCardContent class="grid gap-2">
+    <p id="calendar-google-note" class="text-muted-foreground">
+      Google Calendar opens in a new tab and then gets the step and the date. It adds your usual
+      reminders.
+    </p>
+    <p id="calendar-file-note" class="text-muted-foreground">
+      The calendar file is made on this device, for Apple Calendar, Outlook and others.
+    </p>
+    <!-- The padding gives the 16 px box a tap area of at least 24 px (WCAG 2.5.8). -->
+    <label class="flex w-fit cursor-pointer items-center gap-2 py-1">
+      <hlm-checkbox
+        inputId="calendar-reminders"
+        [checked]="reminders()"
+        (checkedChange)="reminders.set($event)"
+      />
+      Reminders in the file: 3 days and 1 day before, at 9:00
+    </label>
+  </div>
+
+  <div hlmCardFooter class="flex-wrap gap-2">
+    <a
+      hlmBtn
+      variant="outline"
+      size="sm"
+      [href]="googleLink()"
+      target="_blank"
+      rel="noopener"
+      aria-describedby="calendar-google-note"
+    >
+      Add to Google Calendar
+      <ng-icon name="lucideExternalLink" aria-hidden="true" />
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <a
+      hlmBtn
+      variant="outline"
+      size="sm"
+      [href]="fileUrl()"
+      [attr.download]="fileName()"
+      aria-describedby="calendar-file-note"
+    >
+      Other calendars (.ics)
+      <ng-icon name="lucideDownload" aria-hidden="true" />
+    </a>
+  </div>
+</section>

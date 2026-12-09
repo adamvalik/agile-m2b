@@ -154,6 +154,37 @@ describe('Guide', () => {
     expect(headings(page)).not.toContain('From home');
   });
 
+  describe('calendar (#136)', () => {
+    it('offers to add the deadline to a calendar when the step has a due date', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('residence-permit');
+
+      expect(headings(page)).toContain('Add the deadline to your calendar');
+      expect(page.querySelector('a[download="residence-permit-deadline.ics"]')).not.toBeNull();
+    });
+
+    it('offers no calendar without an arrival date', async () => {
+      const page = await render('residence-permit');
+
+      expect(headings(page)).not.toContain('Add the deadline to your calendar');
+    });
+
+    it('offers no calendar for a step without a deadline', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('tax-code');
+
+      expect(headings(page)).not.toContain('Add the deadline to your calendar');
+    });
+
+    it('hides the calendar once the step is done', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      saveDone(new Set(['residence-permit']));
+      const page = await render('residence-permit');
+
+      expect(headings(page)).not.toContain('Add the deadline to your calendar');
+    });
+  });
+
   it('says so when the step does not exist', async () => {
     const page = await render('no-such-step');
 

@@ -78,6 +78,10 @@
       <ng-icon name="lucideCheck" aria-hidden="true" />
       Mark as done
     </button>
+
+    @if (deadline(); as deadline) {
+      <app-add-to-calendar class="mt-6 block" [event]="deadline" />
+    }
   }
 
   <section class="mt-8 border-t pt-6">
