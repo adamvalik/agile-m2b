@@ -155,25 +155,29 @@ describe('Guide', () => {
   });
 
   describe('calendar (#136)', () => {
-    it('offers to add the deadline to a calendar when the step has a due date', async () => {
+    const calendarButton = (page: HTMLElement) =>
+      [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Add to calendar'));
+
+    it('offers to add the deadline to a calendar next to the due chip', async () => {
       saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
       const page = await render('residence-permit');
+      const button = calendarButton(page);
 
-      expect(headings(page)).toContain('Add the deadline to your calendar');
-      expect(page.querySelector('a[download="residence-permit-deadline.ics"]')).not.toBeNull();
+      expect(button).toBeDefined();
+      expect(button?.closest('li')?.textContent).toContain('Due ');
     });
 
     it('offers no calendar without an arrival date', async () => {
       const page = await render('residence-permit');
 
-      expect(headings(page)).not.toContain('Add the deadline to your calendar');
+      expect(calendarButton(page)).toBeUndefined();
     });
 
     it('offers no calendar for a step without a deadline', async () => {
       saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
       const page = await render('tax-code');
 
-      expect(headings(page)).not.toContain('Add the deadline to your calendar');
+      expect(calendarButton(page)).toBeUndefined();
     });
 
     it('hides the calendar once the step is done', async () => {
@@ -181,7 +185,7 @@ describe('Guide', () => {
       saveDone(new Set(['residence-permit']));
       const page = await render('residence-permit');
 
-      expect(headings(page)).not.toContain('Add the deadline to your calendar');
+      expect(calendarButton(page)).toBeUndefined();
     });
   });
 

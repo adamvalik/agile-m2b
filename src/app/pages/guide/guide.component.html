@@ -35,8 +35,11 @@
       </li>
     }
     @if (due(); as due) {
-      <li>
+      <li class="flex items-center gap-1.5">
         <span hlmBadge class="bg-amber-700 text-white">Due {{ due }}</span>
+        @if (!done() && deadline(); as deadline) {
+          <app-add-to-calendar [event]="deadline" />
+        }
       </li>
     }
   </ul>
@@ -78,10 +81,6 @@
       <ng-icon name="lucideCheck" aria-hidden="true" />
       Mark as done
     </button>
-
-    @if (deadline(); as deadline) {
-      <app-add-to-calendar class="mt-6 block" [event]="deadline" />
-    }
   }
 
   <section class="mt-8 border-t pt-6">

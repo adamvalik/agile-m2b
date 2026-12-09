@@ -2,8 +2,8 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideCalendarPlus, lucideDownload, lucideExternalLink } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
+import { HlmPopoverImports } from '@spartan-ng/helm/popover';
 import { formatDueDate } from '../../core/arrival-date';
 import {
   calendarFile,
@@ -16,12 +16,12 @@ import { TODAY } from '../today';
 /**
  * Puts a step's deadline in the student's own calendar (#127, #136): a link that opens a new
  * event in Google Calendar, and a calendar file (.ics) for other calendars, made on the device.
- * The reminders 3 days and 1 day before are only in the file; Google Calendar adds its own.
- * Laid out like the place card (screen 14): a small Card with the actions in its footer.
+ * A small button next to the due chip opens both in a popover. The reminders 3 days and 1 day
+ * before are only in the file; Google Calendar adds its own.
  */
 @Component({
   selector: 'app-add-to-calendar',
-  imports: [NgIcon, HlmButtonImports, HlmCardImports, HlmCheckboxImports],
+  imports: [NgIcon, HlmButtonImports, HlmCheckboxImports, HlmPopoverImports],
   providers: [provideIcons({ lucideCalendarPlus, lucideDownload, lucideExternalLink })],
   templateUrl: './add-to-calendar.component.html',
 })

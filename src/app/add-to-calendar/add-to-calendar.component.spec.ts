@@ -21,9 +21,21 @@ async function open(): Promise<ComponentFixture<AddToCalendar>> {
   return fixture;
 }
 
-async function render(): Promise<HTMLElement> {
-  return (await open()).nativeElement as HTMLElement;
+/** Opens the popover; its content is rendered in an overlay at the end of the page. */
+async function openPopover(fixture: ComponentFixture<AddToCalendar>): Promise<HTMLElement> {
+  trigger(fixture.nativeElement as HTMLElement)?.click();
+  await fixture.whenStable();
+  const content = document.querySelector<HTMLElement>('[data-slot="popover-content"]');
+  if (!content) throw new Error('The popover did not open');
+  return content;
 }
+
+async function render(): Promise<HTMLElement> {
+  return openPopover(await open());
+}
+
+const trigger = (page: HTMLElement) =>
+  [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Add to calendar'));
 
 const linkNamed = (page: HTMLElement, text: string) =>
   [...page.querySelectorAll('a')].find((a) => a.textContent?.includes(text));
@@ -35,6 +47,15 @@ const fileText = (page: HTMLElement) => {
 };
 
 describe('AddToCalendar', () => {
+  it('shows only a small button until the student opens it', async () => {
+    const fixture = await open();
+    const page = fixture.nativeElement as HTMLElement;
+
+    expect(trigger(page)?.textContent).toContain('the deadline on Wed 10 March');
+    expect(trigger(page)?.getAttribute('aria-expanded')).toBe('false');
+    expect(document.querySelector('[data-slot="popover-content"]')).toBeNull();
+  });
+
   it('opens a new Google Calendar event in a new tab and says so', async () => {
     const page = await render();
     const link = linkNamed(page, 'Add to Google Calendar');
@@ -43,8 +64,8 @@ describe('AddToCalendar', () => {
     expect(link?.getAttribute('href')).toContain('dates=20270310%2F20270311');
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(link?.textContent).toContain('opens in a new tab');
-    const note = page.querySelector(`#${link?.getAttribute('aria-describedby')}`);
-    expect(note?.textContent).toContain('Google Calendar opens in a new tab');
+    const note = document.getElementById(link?.getAttribute('aria-describedby') ?? '');
+    expect(note?.textContent).toContain('Opens Google Calendar in a new tab');
   });
 
   it('offers the calendar file as a download made on the device', async () => {
@@ -56,11 +77,12 @@ describe('AddToCalendar', () => {
     expect(link?.getAttribute('target')).toBeNull();
     expect(fileText(page)).toContain('DTSTART;VALUE=DATE:20270310');
     expect(fileText(page)).toContain('DTSTAMP:20270220T120000Z');
+    expect(page.textContent).toContain('Made on this device');
   });
 
   it('adds the reminders to the file unless the student turns them off', async () => {
     const fixture = await open();
-    const page = fixture.nativeElement as HTMLElement;
+    const page = await openPopover(fixture);
     expect(fileText(page).match(/BEGIN:VALARM/g)).toHaveLength(2);
 
     const box = page.querySelector<HTMLButtonElement>('[role="checkbox"]');
@@ -77,13 +99,12 @@ describe('AddToCalendar', () => {
     const label = page.querySelector('label');
 
     expect(label?.querySelector('[role="checkbox"]')).not.toBeNull();
-    expect(label?.textContent).toContain('Reminders in the file: 3 days and 1 day before, at 9:00');
+    expect(label?.textContent).toContain('Remind me 3 days and 1 day before');
   });
 
   it('says the due date', async () => {
     const page = await render();
 
-    expect(page.querySelector('h2')?.textContent).toContain('Add the deadline to your calendar');
-    expect(page.textContent).toContain('An all-day entry on Wed 10 March');
+    expect(page.textContent).toContain('Add the deadline on Wed 10 March');
   });
 });

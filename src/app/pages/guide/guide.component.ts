@@ -25,8 +25,8 @@ import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { loadAnswers } from '../../../core/answers';
-import { deadlineEvent } from '../../../core/calendar';
 import { formatDueDate, formatLongDate, fromIsoDate } from '../../../core/arrival-date';
+import { deadlineEvent } from '../../../core/calendar';
 import { dueDate, stepShortName, stepsNeeding } from '../../../core/checklist-items';
 import { fittingPasses, type PassAnswers, passNote } from '../../../core/passes';
 import { findStep, mainSource } from '../../../core/steps';
@@ -38,8 +38,8 @@ import { STEPS } from '../../steps';
  * The guide for one step (sketch 07), read from its file in content/steps/. Under the facts the
  * student marks the step done, or undoes the mark (#79, sketches 09 and 10). A step with passes
  * (the transport pass) shows them as a price table and marks the ones that fit the student (#89,
- * sketch 13). A step with a due date offers to put the deadline in the student's calendar until
- * it is done (#136).
+ * sketch 13). A step with a due date offers, next to its due chip, to put the deadline in the
+ * student's calendar until it is done (#136).
  */
 @Component({
   selector: 'app-guide',
