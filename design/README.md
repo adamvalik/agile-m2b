@@ -30,6 +30,7 @@
 | 14 Map: places for your steps  | [mobile/14-map.png](mobile/14-map.png)                                         | [desktop/14-map.png](desktop/14-map.png)                                         |
 | 15 Place card: every case      | [mobile/15-place-card-cases.png](mobile/15-place-card-cases.png)               | [desktop/15-place-card-cases.png](desktop/15-place-card-cases.png)               |
 | 16 First page: data cleared    | [mobile/16-first-page-data-cleared.png](mobile/16-first-page-data-cleared.png) | [desktop/16-first-page-data-cleared.png](desktop/16-first-page-data-cleared.png) |
+| 17 Map: everyday places on     | [mobile/17-map-everyday-places.png](mobile/17-map-everyday-places.png)         | [desktop/17-map-everyday-places.png](desktop/17-map-everyday-places.png)         |
 
 ### Screens 08 to 12 (#77, #82)
 
@@ -52,8 +53,9 @@ The example is an EU student with places for the tax code and the transport pass
 
 - **Map:** OpenStreetMap street images with Leaflet's zoom buttons and the credit line "© OpenStreetMap contributors". Each place is a numbered pin ("M2B/Map marker"); the same number is on its card and in the list, so a pin is never told apart by colour alone. The selected pin (the place whose card is open) is larger and reversed: white with a black border and number. The map never asks where the student is; the note under it says what the map service sees.
 - **Filter:** "Show places for" is a Select with "All your steps" and each step that has a place, by its full title. It shows only when two or more steps have places.
+- **Everyday places switch (#143):** a Checkbox "Show everyday places" under the filter on phones and beside it from 640 px, with a hint under both that says what the layer holds and that these places are not steps. It is off here; screen 17 shows it on.
 - **Place card:** the selected place (the first one at the start): its name and number, the student's steps done there as links to their guides, whether to book, the address, the opening hours for all seven days, and its source with the last-checked date. The Agenzia office in Bolzano is open Monday to Friday, so its weekend says "Closed". The footer links to directions in Google Maps (only the coordinates go into the link). Every other case of the card is on screen 15.
-- **List:** all places, with the same number, name and steps, for keyboard and screen reader users. Picking a place shows its card and moves the focus to its name. The selected row is `muted` at 50 %, like the selected table row.
+- **List:** "Places for your steps", with the same number, name and steps, for keyboard and screen reader users. Picking a place shows its card and moves the focus to its name. The selected row is `muted` at 50 %, like the selected table row.
 - **Desktop:** from 1280 px the page is 1040 px wide: the map (640 px) and its note on the left, the card and the list (360 px) on the right. Narrower screens stack them: filter, map, note, card, list.
 
 ### Screen 15 (#129)
@@ -71,6 +73,16 @@ Every case of the place card, with places from our step facts: the Agenzia delle
 - **Data cleared (screen 16):** after "Clear my data" the first page says "Your data was removed." at the top, once (problem 5). The message takes the focus, since the button that was pressed is gone.
 - **Timeline (screens 11 and 12):** the arrival day is a band (problem 6), see above.
 
+### Screen 17 (#143)
+
+The everyday places layer switched on, with the unibz campus selected. The supermarket and the bike repair shop are examples until the real places are checked and added (#123).
+
+- **Pins:** each everyday place is a rounded square with a letter ("M2B/Map marker", Kind=Everyday): white with a black border, and reversed (black, 36 px) when selected. So it is told apart from the round, numbered offices by its shape and its letter, never by colour alone. Letters go A to Z, then AA, AB.
+- **Order:** by category (unibz, student housing, groceries, shopping, health, transport, bike), then in the order of the place files.
+- **Place card:** "Everyday place:" and the category in place of the steps. The booking badge shows only when booking is needed or saves time.
+- **List:** "Everyday places" under "Places for your steps", with the letter, the name and the category. The step filter changes only the offices.
+- **Start:** the layer is off at the start. It starts on when no step on the checklist has a place yet, so the map is never empty.
+
 ## Design system
 
 - **Kit:** [spartan/ui for Figma](https://www.figma.com/community/file/1691576794328156128/spartan-ui-for-figma-a-1-1-design-kit-of-spartan-ng), a 1:1 kit of the spartan/ui Angular components. Every screen is built from its components (Button, Item, Badge, Alert, Checkbox, Field Set, Field, Radio Group, Date Picker, Progress, Card, Separator, Table, Select), text styles and variables, so Figma's Dev Mode shows the matching Angular code.
@@ -80,7 +92,7 @@ Every case of the place card, with places from our step facts: the Agenzia delle
 - **M2B changes to the kit:** listed on the "Design system" page of the Figma file and matched in the code.
   - **Checkbox:** the empty box has a darker border, `muted-foreground` at 80 % instead of `input`, about 3.2:1 against white (the outline of a control needs 3:1, WCAG 1.4.11). Figma: the "M2B/Checkbox" component. Code: `libs/ui/checkbox` (`border-muted-foreground/80`). Where it is used, the tap area around the 16 px box is at least 24 px (WCAG 2.5.8), with a wrapping label or padding.
   - **Alert with a button:** the text keeps room on the right, so it never runs under the button: 72 px for "Open" (`pe-18` in the code) and 96 px for "Undo" (`pe-24`).
-  - **Map marker:** "M2B/Map marker", a numbered circle in `primary` with a 2 px border in `primary-foreground`, 28 px. Selected: 36 px and reversed, `background` with a 2 px border and the number in `primary`. Code: `src/app/place-marker.ts`, used by the map pins (a Leaflet `divIcon`), the place card and the list.
+  - **Map marker:** "M2B/Map marker", with the properties Kind, Selected and Label. Kind=Step: a numbered circle in `primary` with a 2 px border in `primary-foreground`, 28 px; selected: 36 px and reversed, `background` with a 2 px border and the number in `primary`. Kind=Everyday (#143): a lettered rounded square (6 px radius), `background` with a 2 px `primary` border and the letter in `primary`; selected: 36 px (8 px radius) and reversed, `primary` with a `primary-foreground` border. Code: `src/app/place-marker.ts` (`markerClass`), used by the map pins (a Leaflet `divIcon`), the place card and the list.
   - **Card with a footer:** no padding under the footer, so its `muted` band reaches the bottom edge of the card. The kit's Card keeps 12 px there; the code has none (`has-data-[slot=card-footer]:pb-0` in `libs/ui/card`). Figma: padding bottom 0 on the place card on screen 14.
   - **Table row:** a selected row (a pass that fits the student) is `muted` at 50 % instead of `muted`, so the grey text in it keeps 4.5:1 (WCAG 1.4.3); on full `muted` it was about 4.3:1. No hover colour, since the rows cannot be clicked. Figma: the fill of the selected Table Row on screen 13. Code: `libs/ui/table` (`data-[state=selected]:bg-muted/50`).
 - **Desktop layout:** one centred column of 640 px; the intake form sits in a card of 560 px; the step states are a two-column grid; the guide moves the official source, facts and sources into a side column. Tablet widths use the same centred column.
