@@ -6,7 +6,7 @@
 | Issue | #37 (part of #2); booking walkthrough #144 (part of #15) |
 | Last checked | 2026-11-17; booking walkthrough 2026-12-05 |
 | Researched by | Laurel; booking walkthrough Richard |
-| Reviewed by | Richard (2026-11-17, #42); booking walkthrough _pending_ |
+| Reviewed by | Richard (2026-11-17, #42); booking walkthrough Adam (2026-12-09, #144) |
 
 ## Summary for the guide
 
