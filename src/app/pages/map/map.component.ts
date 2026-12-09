@@ -4,8 +4,8 @@ import {
   computed,
   inject,
   Injector,
+  input,
   linkedSignal,
-  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -30,8 +30,9 @@ const ALL_STEPS = 'all';
 /**
  * Where to go (#133, part of #23; sketch 14): the offices for the steps on the student's
  * checklist on a map, the selected place's card and the same places as a list for keyboard and
- * screen reader users. The places can be filtered by step. Each place has the same number on the
- * map, on its card and in the list.
+ * screen reader users. The places can be filtered by step, and a link like /map?step=tax-code
+ * (#161) starts the filter at that step. Each place has the same number on the map, on its card
+ * and in the list.
  */
 @Component({
   selector: 'app-map-page',
@@ -63,8 +64,17 @@ export class MapPage {
     this.checklist,
     placesForSteps(this.places, this.checklist),
   );
-  /** A step id, or ALL_STEPS. */
-  protected readonly filter = signal(ALL_STEPS);
+  /** The step from the link /map?step=<id>, set by the router (withComponentInputBinding). */
+  readonly step = input<string>();
+
+  /**
+   * A step id, or ALL_STEPS. It starts at the linked step when that step has places for this
+   * student, and at all steps otherwise; the student can change it.
+   */
+  protected readonly filter = linkedSignal(() => {
+    const step = this.step();
+    return step && this.filterSteps.some(({ id }) => id === step) ? step : ALL_STEPS;
+  });
   protected readonly filterLabel = (value: string): string =>
     value === ALL_STEPS
       ? 'All your steps'

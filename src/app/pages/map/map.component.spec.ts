@@ -1,5 +1,6 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { type Answers, saveAnswers } from '../../../core/answers';
 import type { Place } from '../../../core/place';
 import type { Step } from '../../../core/step';
@@ -77,7 +78,23 @@ async function open(
   return fixture;
 }
 
-function listButtons(fixture: ComponentFixture<MapPage>): HTMLButtonElement[] {
+/** Opens the page through the router, like the links from the checklist and the guides (#161). */
+async function openAt(url: string): Promise<RouterTestingHarness> {
+  saveAnswers(answers);
+  TestBed.configureTestingModule({
+    providers: [
+      provideRouter([{ path: 'map', component: MapPage }], withComponentInputBinding()),
+      { provide: STEPS, useValue: steps },
+      { provide: PLACES, useValue: places },
+    ],
+  });
+  const harness = await RouterTestingHarness.create();
+  await harness.navigateByUrl(url, MapPage);
+  await harness.fixture.whenStable();
+  return harness;
+}
+
+function listButtons(fixture: ComponentFixture<unknown>): HTMLButtonElement[] {
   return Array.from(
     fixture.nativeElement.querySelectorAll('section[aria-labelledby="all-places"] button'),
   );
@@ -150,6 +167,40 @@ describe('MapPage', () => {
       '2 südtirolmobil Infopoint, Renon cable car Get your transport pass',
     ]);
     expect(cardTitle(fixture)).toBe('südtirolmobil Infopoint, Bolzano bus station');
+  });
+
+  it('starts the filter at the step from a link like /map?step=transport-pass', async () => {
+    const harness = await openAt('/map?step=transport-pass');
+
+    expect(listButtons(harness.fixture).map(rowText)).toEqual([
+      '1 südtirolmobil Infopoint, Bolzano bus station Get your transport pass',
+      '2 südtirolmobil Infopoint, Renon cable car Get your transport pass',
+    ]);
+    expect(harness.routeNativeElement?.querySelector('#place-filter')?.textContent).toContain(
+      'Get your transport pass',
+    );
+  });
+
+  it('lets the student show all the steps again after a link to one step', async () => {
+    const harness = await openAt('/map?step=transport-pass');
+
+    harness.routeDebugElement?.componentInstance['filter'].set('all');
+    await harness.fixture.whenStable();
+
+    expect(listButtons(harness.fixture)).toHaveLength(3);
+  });
+
+  it('shows all the student steps when the linked step has no places for them', async () => {
+    // Not on the checklist of an EU student.
+    const harness = await openAt('/map?step=residence-permit');
+    expect(listButtons(harness.fixture)).toHaveLength(3);
+    expect(harness.routeNativeElement?.querySelector('#place-filter')?.textContent).toContain(
+      'All your steps',
+    );
+
+    await harness.navigateByUrl('/map?step=no-such-step');
+    await harness.fixture.whenStable();
+    expect(listButtons(harness.fixture)).toHaveLength(3);
   });
 
   it('offers only the steps that have places in the filter, labelled with the step title', async () => {
