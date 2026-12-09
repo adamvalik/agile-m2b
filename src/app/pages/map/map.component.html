@@ -1,0 +1,76 @@
+<!-- From 1280 px wide the page widens to 1040 px (sketch 14, desktop): the map and its note on
+     the left, the place card and the list on the right. -->
+<div class="xl:-mx-50">
+  <a hlmBtn variant="ghost" size="sm" routerLink="/checklist" class="-ms-2.5">
+    <ng-icon name="lucideChevronLeft" aria-hidden="true" />
+    Checklist
+  </a>
+
+  <h1 class="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">Where to go</h1>
+  <p class="mt-2 max-w-160 text-sm text-muted-foreground">
+    The offices for the steps on your checklist. Tap a number on the map or a place in the list to
+    see its address and opening hours.
+  </p>
+
+  @if (filterSteps.length === 0) {
+    <p class="mt-6">
+      We have not added the places for your steps yet. The guides on your checklist say where to go.
+    </p>
+  } @else {
+    @if (filterSteps.length > 1) {
+      <div class="mt-6 grid max-w-90 gap-2">
+        <label hlmLabel for="place-filter">Show places for</label>
+        <hlm-select [(value)]="filter" [itemToString]="filterLabel">
+          <hlm-select-trigger buttonId="place-filter" class="w-full">
+            <hlm-select-value />
+          </hlm-select-trigger>
+          <hlm-select-content *hlmSelectPortal>
+            <hlm-select-item [value]="allSteps">All your steps</hlm-select-item>
+            @for (step of filterSteps; track step.id) {
+              <hlm-select-item [value]="step.id">{{ step.title }}</hlm-select-item>
+            }
+          </hlm-select-content>
+        </hlm-select>
+      </div>
+    }
+
+    <div class="mt-6 grid gap-6 xl:grid-cols-[40rem_22.5rem] xl:gap-10">
+      <div class="grid content-start gap-4">
+        <app-place-map [pins]="pins()" [(selected)]="selectedId" />
+        <p class="text-sm text-muted-foreground">
+          The map pictures come from OpenStreetMap. Their server sees your IP address and the part
+          of the map you look at, but not your answers or your progress. The app never asks where
+          you are.
+        </p>
+      </div>
+
+      <div class="grid content-start gap-6">
+        @if (selected(); as selected) {
+          <app-place-card [entry]="selected.entry" [number]="selected.number" />
+        }
+
+        <section aria-labelledby="all-places">
+          <h2 id="all-places" class="text-lg font-semibold">All places ({{ pins().length }})</h2>
+          <ul class="mt-3 grid gap-3">
+            @for (pin of pins(); track pin.id; let index = $index) {
+              <li>
+                <button
+                  type="button"
+                  class="flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-start text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-transparent aria-pressed:bg-muted/50"
+                  [attr.aria-pressed]="pin.id === selectedId()"
+                  (click)="choose(pin.id)"
+                >
+                  <span [class]="markerClass" aria-hidden="true">{{ pin.number }}</span>
+                  <span class="grid gap-0.5">
+                    <span class="font-medium">{{ pin.name }}</span>
+                    <span class="text-muted-foreground">{{ stepTitles(index) }}</span>
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    </div>
+  }
+</div>

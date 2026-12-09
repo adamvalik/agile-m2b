@@ -19,6 +19,13 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/checklist/checklist.component').then((m) => m.Checklist),
   },
   {
+    // The map loads Leaflet and the OpenStreetMap images only here (#133).
+    path: 'map',
+    title: 'Where to go | First weeks in Bolzano',
+    canActivate: [hasAnswers],
+    loadComponent: () => import('./pages/map/map.component').then((m) => m.MapPage),
+  },
+  {
     path: 'steps',
     title: 'All steps | First weeks in Bolzano',
     loadComponent: () => import('./pages/steps/steps.component').then((m) => m.Steps),
