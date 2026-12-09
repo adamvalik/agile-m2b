@@ -73,6 +73,14 @@ How a student gets to the map (screen 14). The code is in #161.
 - **Guide (screens 07, 09, 10 and 13):** a "Where to go" section after "After you arrive". Each place for the step has the map pin icon, its name and its address (or "Address unknown"). Under them, an outline "Show on the map" button opens the map with the filter on that step (`/map?step=<id>`); it shows only when the step is on the student's checklist. Screen readers hear which step it is for, for example "Show on the map: places for Get your tax code (codice fiscale)".
 - **Example places:** the same Bolzano places as on screen 14. The place files also have offices in Bressanone and Brunico (#158), and for now every student sees those too.
 
+### Booking walkthrough (#146)
+
+Screens 07, 09 and 10. The code is in #160.
+
+- **Book online, field by field:** a section after "From home": the two lines from the step file, "Booking site last checked on 5 December 2026." in the muted colour, an outline "Open the booking site" button (it opens in a new tab) and a card with one field of the Italian booking site at a time.
+- **Card:** the page of the booking site ("Page 1 of 10: ..."), the Italian label as the title, "Means: ..." and what to do. A field with a tip adds a line with a lightbulb and "Tip:"; a field we could not check adds an outline "Unknown" badge and what is not known. The footer has Back, the position ("1 of 19") and Next. Back is disabled on the first field, and on the last field Next becomes "Start again". Like the place card, the card has no padding under its footer.
+- **Examples:** screens 07 and 09 show the first field, screen 10 the 18th, which has a tip and an "Unknown".
+
 ### Fixes from the user tests (#147)
 
 - **Intake (screens 02 and 03):** now the same as the built intake, with the stay question and the age question. The age question is optional and has two answers, "Yes, under 26" and "No, 26 or older": "Prefer not to say" is gone, since skipping the question already does that (problem 7). Screen 03 shows the error for a missing stay ("Choose one semester or a full year.").
