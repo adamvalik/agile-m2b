@@ -1,5 +1,6 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
-import { type MapPin, PlaceMap } from './place-map.component';
+import type * as Leaflet from 'leaflet';
+import { leafletFrom, type MapPin, PlaceMap } from './place-map.component';
 
 const pins: MapPin[] = [
   {
@@ -80,5 +81,17 @@ describe('PlaceMap', () => {
     expect(credit?.querySelector('a')?.getAttribute('href')).toBe(
       'https://www.openstreetmap.org/copyright',
     );
+  });
+});
+
+describe('leafletFrom', () => {
+  const leaflet = { map: () => null } as unknown as typeof Leaflet;
+
+  it('takes Leaflet from "default", as the production build gives it', () => {
+    expect(leafletFrom({ default: leaflet } as unknown as typeof Leaflet)).toBe(leaflet);
+  });
+
+  it('takes Leaflet as it is, as the tests get it', () => {
+    expect(leafletFrom(leaflet)).toBe(leaflet);
   });
 });

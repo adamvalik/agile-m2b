@@ -69,19 +69,19 @@ export class PlaceMap {
       this.loaded()?.map.remove();
     });
 
+    // Loading Leaflet and setting up the map both sit in the try, so any failure shows the
+    // "could not load" message instead of an empty box.
     afterNextRender(async () => {
-      let L: typeof Leaflet;
       try {
-        L = await import('leaflet');
+        const L = leafletFrom(await import('leaflet'));
+        if (destroyed) return;
+        const map = L.map(this.container().nativeElement, { scrollWheelZoom: false });
+        map.attributionControl.setPrefix(false);
+        L.tileLayer(TILES, { maxZoom: 19, attribution: CREDIT }).addTo(map);
+        this.loaded.set({ L, map, pins: L.layerGroup().addTo(map) });
       } catch {
         this.failed.set(true);
-        return;
       }
-      if (destroyed) return;
-      const map = L.map(this.container().nativeElement, { scrollWheelZoom: false });
-      map.attributionControl.setPrefix(false);
-      L.tileLayer(TILES, { maxZoom: 19, attribution: CREDIT }).addTo(map);
-      this.loaded.set({ L, map, pins: L.layerGroup().addTo(map) });
     });
 
     // New places (the filter changed): draw the pins again and fit the map to them.
@@ -143,6 +143,14 @@ export class PlaceMap {
       map.panTo(chosen.marker.getLatLng());
     }
   }
+}
+
+/**
+ * Leaflet 1.9 is a UMD bundle: in the production build `import('leaflet')` gives it under
+ * `default`, while the tests get its exports directly. Take whichever is there.
+ */
+export function leafletFrom(module: typeof Leaflet): typeof Leaflet {
+  return (module as { default?: typeof Leaflet }).default ?? module;
 }
 
 /**
