@@ -1,0 +1,23 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Poste Italiane, Bolzano Centro post office",
+  "category": "office",
+  "steps": ["residence-permit"],
+  "address": "Piazza della Parrocchia 13, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49767,
+    "lon": 11.35318
+  },
+  "openingHours": null,
+  "sources": [
+    {
+      "title": "Poste Italiane: Rete Sportello Amico, list of post offices (PDF, Italian)",
+      "url": "https://www.media.poste.it/874e8567-8617-4e1a-85f5-804f51d91a57/file/RETE-SPORTELLO-AMICO"
+    },
+    {
+      "title": "Poste Italiane: Permessi di soggiorno (Italian)",
+      "url": "https://www.poste.it/prodotti/guida-rilascio-e-rinnovo-permesso-di-soggiorno.html"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}
