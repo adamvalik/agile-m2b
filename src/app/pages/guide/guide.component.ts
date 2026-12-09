@@ -17,6 +17,8 @@ import {
   lucideChevronLeft,
   lucideCircleCheck,
   lucideCircleX,
+  lucideMap,
+  lucideMapPin,
   lucideShieldCheck,
   lucideUndo2,
 } from '@ng-icons/lucide';
@@ -28,15 +30,18 @@ import { loadAnswers } from '../../../core/answers';
 import { formatDueDate, formatLongDate, fromIsoDate } from '../../../core/arrival-date';
 import { dueDate, stepShortName, stepsNeeding } from '../../../core/checklist-items';
 import { fittingPasses, type PassAnswers, passNote } from '../../../core/passes';
+import { placesForSteps } from '../../../core/step-places';
 import { findStep, mainSource } from '../../../core/steps';
 import { DoneMarks } from '../../done-marks';
+import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
 
 /**
  * The guide for one step (sketch 07), read from its file in content/steps/. Under the facts the
  * student marks the step done, or undoes the mark (#79, sketches 09 and 10). A step with passes
  * (the transport pass) shows them as a price table and marks the ones that fit the student (#89,
- * sketch 13).
+ * sketch 13). A step with places lists them under "Where to go" and links to them on the map
+ * (#134).
  */
 @Component({
   selector: 'app-guide',
@@ -54,6 +59,8 @@ import { STEPS } from '../../steps';
       lucideChevronLeft,
       lucideCircleCheck,
       lucideCircleX,
+      lucideMap,
+      lucideMapPin,
       lucideShieldCheck,
       lucideUndo2,
     }),
@@ -65,6 +72,7 @@ export class Guide {
   readonly id = input.required<string>();
 
   private readonly steps = inject(STEPS);
+  private readonly places = inject(PLACES);
   private readonly answers = loadAnswers();
   private readonly marks = inject(DoneMarks);
   private readonly injector = inject(Injector);
@@ -83,6 +91,22 @@ export class Guide {
   protected readonly lastChecked = computed(() => {
     const date = fromIsoDate(this.step()?.lastChecked ?? '');
     return date ? formatLongDate(date) : '';
+  });
+
+  /** The places where this step is done (#134), in the order of the place files. */
+  protected readonly stepPlaces = computed(() => {
+    const step = this.step();
+    return step ? placesForSteps(this.places, [step]).map(({ place }) => place) : [];
+  });
+
+  /**
+   * Whether the map shows this step: it shows only the places for the steps on the student's
+   * checklist, so a guide opened without answers, or for a step of the other status, does not
+   * link there.
+   */
+  protected readonly onMap = computed(() => {
+    const status = this.answers?.status;
+    return !!status && !!this.step()?.appliesTo.includes(status);
   });
 
   /** Steps on this student's checklist that wait for this one. */
