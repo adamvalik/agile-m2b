@@ -115,11 +115,11 @@
 | Questura di Bolzano, Immigration Office | Largo Giovanni Palatucci 1, 39100 Bolzano | Mon–Fri 8:30–13:00, mornings only for people with an appointment (information and appointment requests 11:00–13:00); Tue–Thu 15:00–17:00 only to collect permits that are ready | +39 0471 947 611 | [11] |
 | Police station Bressanone, Immigration Office (for Bressanone and Brunico) | Via Alpini 13, 39042 Bressanone | Mon–Thu 8:30–12:30; Thu also 14:00–17:00; Friday not listed; by appointment only | +39 0472 271 611 | [12] |
 | unibz International Relations Office | Piazza Università 1, 39100 Bolzano | no hours given: book online, call, or arrange a meeting | +39 0471 012500 | [13] |
-| Post offices with Sportello Amico | Bolzano Centro, Piazza della Parrocchia 13, 39100 Bolzano; Bressanone, Via San Cassiano 4, 39042 Bressanone; Brunico, Via Europa 22, 39031 Brunico | **unknown**: the Poste office finder could not be read | Poste: 800.200.309 | [2][14] |
+| Post offices with Sportello Amico | Bolzano Centro, Piazza della Parrocchia 13, 39100 Bolzano; Bressanone, Via San Cassiano 4, 39042 Bressanone; Brunico, Via Europa 22, 39031 Brunico | **unknown**; a counter slot can be booked online (Prenota turno a sportello) | Bolzano Centro 0471 322260, Bressanone 0472 272011, Brunico 0474 533911; Poste: 800.200.309 | [2][14][15] |
 
 - Rechecked on 2026-12-09 against the Questura's own office pages. [11][12] They replace the older hours in the unibz guide (Mon–Fri 8:30–12:00) and its Bressanone address (Via Vittorio Veneto 13). [3]
 - Poste's Sportello Amico list (PDF, checked 2026-12-09; the file shows no date) names nine post offices in the town of Bolzano: Bolzano Centro (Piazza della Parrocchia 13), Bolzano 2 (Piazzetta del Bersaglio 7), Bolzano 3 (Via Brennero 7/A), Bolzano 4 (Via Fago 27), Bolzano 5 (Viale Amedeo Duca d'Aosta 104), Bolzano 6 (Via Resia 20/E), Bolzano 8 (Via Sorrento 12), Bolzano 9 (Piazza Fiera 1) and Bolzano 10 (Via Resia 190). [14] Only Bolzano Centro, the one in the centre near the university, is on the map, with the Bressanone and Brunico offices.
-- The opening hours of these post offices are **unknown**: the Poste office finder showed no results in a browser on 2026-12-09, so the place files have no hours. Ask at the office or call 800.200.309.
+- The office details in the Poste finder (saved as PDFs on 2026-12-09) confirm for each of the three offices the address, "Servizi Sportello Amico" and "Prenota turno a sportello" (book a counter slot). [15] They give no opening hours, so the hours stay **unknown**. Ask at the office or call 800.200.309.
 
 ## Dependencies
 
@@ -173,5 +173,6 @@
 12. Questura di Bolzano – Commissariati, Bressanone (IT), checked 2026-12-09: https://questure.poliziadistato.it/servizio/commissariati/5730dc9d689b9214027569
 13. unibz – Incoming exchange students, checked 2026-12-09: https://www.unibz.it/en/applicants/international/incoming-exchange-students
 14. Poste Italiane – Rete Sportello Amico, list of post offices (PDF, IT, no date shown), checked 2026-12-09: https://www.media.poste.it/874e8567-8617-4e1a-85f5-804f51d91a57/file/RETE-SPORTELLO-AMICO
+15. Poste Italiane – Cerca Ufficio Postale, office details for Bolzano Centro, Bressanone and Brunico (IT), checked 2026-12-09: https://www.poste.it/cerca/index.html#/vieni-in-poste
 
 Team research rows (W numbers) are in [online-research-coding-sheet.md](../online-research-coding-sheet.md); interview notes are in [interviews/](../interviews/).

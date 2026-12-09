@@ -8,8 +8,26 @@
     "lat": 46.49767,
     "lon": 11.35318
   },
-  "openingHours": null,
+  "openingHours": {
+    "appointment": "possible",
+    "days": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": null,
+      "fri": null,
+      "sat": null,
+      "sun": null
+    },
+    "notes": [
+      "You can book a counter slot online (Prenota turno a sportello). The opening hours are not confirmed yet."
+    ]
+  },
   "sources": [
+    {
+      "title": "Poste Italiane: Cerca Ufficio Postale, office details (Italian)",
+      "url": "https://www.poste.it/cerca/index.html#/vieni-in-poste"
+    },
     {
       "title": "Poste Italiane: Rete Sportello Amico, list of post offices (PDF, Italian)",
       "url": "https://www.media.poste.it/874e8567-8617-4e1a-85f5-804f51d91a57/file/RETE-SPORTELLO-AMICO"
