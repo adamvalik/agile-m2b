@@ -114,7 +114,7 @@
 |---|---|---|---|---|
 | Questura di Bolzano, Immigration Office | Largo Giovanni Palatucci 1, 39100 Bolzano | Mon–Fri 8:30–13:00, mornings only for people with an appointment (information and appointment requests 11:00–13:00); Tue–Thu 15:00–17:00 only to collect permits that are ready | +39 0471 947 611 | [11] |
 | Police station Bressanone, Immigration Office (for Bressanone and Brunico) | Via Alpini 13, 39042 Bressanone | Mon–Thu 8:30–12:30; Thu also 14:00–17:00; closed Fri to Sun (empty in the hours table); by appointment only | +39 0472 271 611 | [12] |
-| unibz International Relations Office | Piazza Università 1, 39100 Bolzano | no hours given: book online, call, or arrange a meeting | +39 0471 012500 | [13] |
+| unibz International Relations Office | Piazza Università 1, 39100 Bolzano | by appointment only: the page's "Opening Hours" section gives no walk-in hours, only calling during the week, booking online or arranging a meeting in person | +39 0471 012500 | [13] |
 | Post offices with Sportello Amico | Bolzano Centro, Piazza della Parrocchia 13, 39100 Bolzano; Bressanone, Via San Cassiano 4, 39042 Bressanone; Brunico, Via Europa 22, 39031 Brunico | Bolzano Centro and Bressanone: Mon–Fri 8:20–19:05, Sat 8:20–12:35, closed Sun, varies in holiday weeks; Brunico: Mon–Fri 8:20–13:35, Sat 8:20–12:35, closed Sun; a counter slot can be booked online (Prenota turno a sportello) | Bolzano Centro 0471 322260, Bressanone 0472 272011, Brunico 0474 533911; Poste: 800.200.309 | [2][14][15] |
 
 - Rechecked on 2026-12-09 against the Questura's own office pages. [11][12] They replace the older hours in the unibz guide (Mon–Fri 8:30–12:00) and its Bressanone address (Via Vittorio Veneto 13). [3]
