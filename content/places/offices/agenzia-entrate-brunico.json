@@ -1,0 +1,56 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Agenzia delle Entrate, Brunico branch",
+  "category": "office",
+  "steps": ["tax-code"],
+  "address": "Via Bastioni 7, 39031 Brunico",
+  "coordinates": {
+    "lat": 46.79592,
+    "lon": 11.9361
+  },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "sat": [],
+      "sun": []
+    },
+    "notes": ["On Thursday, also 08:00–08:30 remote only; the page does not say by phone or video."]
+  },
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate: Sede di Brunico (Italian)",
+      "url": "https://www.agenziaentrate.gov.it/portale/uffici3?p_p_id=uffici_INSTANCE_Mljr3bhvPsDQ&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_uffici_INSTANCE_Mljr3bhvPsDQ_mvcPath=%2Fdettaglioufficio.jsp&_uffici_INSTANCE_Mljr3bhvPsDQ_idUff=TBEC"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "südtirolmobil Infopoint, Renon cable car valley station",
+  "category": "office",
+  "steps": ["transport-pass"],
+  "address": "Via Renon 12, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.4999,
+    "lon": 11.364
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ],
+      "sat": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ],
+      "sun": [
+        {
+          "from": "07:45",
+          "to": "18:00"
+        }
+      ]
+    },
+    "notes": ["Hours may vary on public holidays."]
+  },
+  "sources": [
+    {
+      "title": "südtirolmobil: Ticket offices",
+      "url": "https://www.suedtirolmobil.info/en/tickets/where-to-buy-tickets/suedtirolmobil-ticket-offices"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "südtirolmobil Infopoint, Brunico train station",
+  "category": "office",
+  "steps": ["transport-pass"],
+  "address": "Via Europa 1, 39031 Brunico",
+  "coordinates": {
+    "lat": 46.79452,
+    "lon": 11.93007
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "07:00",
+          "to": "19:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "07:00",
+          "to": "19:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "07:00",
+          "to": "19:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "07:00",
+          "to": "19:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "07:00",
+          "to": "19:00"
+        }
+      ],
+      "sat": [
+        {
+          "from": "07:00",
+          "to": "12:30"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "Closed on public holidays.",
+      "Not confirmed that new cards can be picked up here; ask before you go."
+    ]
+  },
+  "sources": [
+    {
+      "title": "südtirolmobil: Ticket offices",
+      "url": "https://www.suedtirolmobil.info/en/tickets/where-to-buy-tickets/suedtirolmobil-ticket-offices"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

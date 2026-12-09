@@ -1,0 +1,55 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Police station Bressanone, Immigration Office",
+  "category": "office",
+  "steps": ["residence-permit"],
+  "address": "Via Alpini 13, 39042 Bressanone",
+  "coordinates": {
+    "lat": 46.71193,
+    "lon": 11.65246
+  },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": [
+        {
+          "from": "08:30",
+          "to": "12:30"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:30",
+          "to": "12:30"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:30",
+          "to": "12:30"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:30",
+          "to": "12:30"
+        },
+        {
+          "from": "14:00",
+          "to": "17:00"
+        }
+      ],
+      "fri": [],
+      "sat": [],
+      "sun": []
+    },
+    "notes": ["For students in Bressanone and Brunico."]
+  },
+  "sources": [
+    {
+      "title": "Polizia di Stato: Commissariati della Questura di Bolzano (Italian)",
+      "url": "https://questure.poliziadistato.it/servizio/commissariati/5730dc9d689b9214027569"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}
