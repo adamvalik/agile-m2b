@@ -1,3 +1,11 @@
+@if (cleared) {
+  <div #notice hlmAlert role="status" tabindex="-1" class="mb-6 outline-none">
+    <ng-icon name="lucideCircleCheck" aria-hidden="true" />
+    <p hlmAlertTitle>Your data was removed.</p>
+    <p hlmAlertDescription>Your answers and progress are no longer saved in this browser.</p>
+  </div>
+}
+
 <p class="text-sm text-muted-foreground">First weeks in Bolzano</p>
 <h1 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
   Settle into your first weeks in Bolzano.
