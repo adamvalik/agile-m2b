@@ -72,9 +72,9 @@ Severity as in the test script: blocker (couldn't continue), serious (got throug
 | 2 | Residence permit guide | "Keep the envelope open" missed on the first read | T1 | minor | fixed in #95 (PR #122): "Do not seal the envelope" is now its own line in the guide |
 | 3 | Checklist, transport pass row | "May wait for: Italian SIM card (not confirmed yet)." was unclear: do I need an Italian SIM first, and what is not confirmed? | T3 | minor | fixed in #95 (PR #122): the note now reads "You might need your … first; we have not confirmed this." The transport pass no longer links to the residence permit, since T1 got the U26 Pass with only a tax code |
 | 4 | Transport pass guide text | the U26 Pass could be named with its Fix365 and Fix30 variants, as in the price table | T2 | minor | fixed in #95 (PR #122) |
-| 5 | Clear my data | no message that the data was removed | T1, T2 | minor | backlog: #121 |
-| 6 | Timeline | the change from "Before you travel" to "In your first week" is easy to miss | T2 | minor | backlog: #121 |
-| 7 | Intake form | the age question is optional and also has "Prefer not to say", which seems double | T2 | minor | backlog: #121 |
+| 5 | Clear my data | no message that the data was removed | T1, T2 | minor | fixed in #147 (PR #163): the first page now says "Your data was removed." |
+| 6 | Timeline | the change from "Before you travel" to "In your first week" is easy to miss | T2 | minor | fixed in #147 (PR #163): the arrival day is now a band between the steps from home and the first week |
+| 7 | Intake form | the age question is optional and also has "Prefer not to say", which seems double | T2 | minor | fixed in #147 (PR #163): "Prefer not to say" is gone; skipping the optional question is the way not to answer |
 
 No blockers.
 

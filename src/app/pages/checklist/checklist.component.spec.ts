@@ -379,6 +379,15 @@ describe('Checklist', () => {
       expect(rows(page)[0].textContent).toContain('Next');
     });
 
+    it('shows the arrival day as a band between the steps from home and the first week', async () => {
+      const page = await render(nonEu, [], BEFORE_ARRIVAL);
+
+      const band = page.querySelector('[data-arrival]');
+      expect(band?.textContent).toContain('Mon 1 March: you arrive in Bolzano');
+      expect(band?.textContent).toContain('In 11 days');
+      expect(band?.querySelector('p')?.classList).toContain('font-semibold');
+    });
+
     it('gives the permit its latest date, how it is counted and the days left', async () => {
       const page = await render(nonEu, [], BEFORE_ARRIVAL);
       const permit = rows(page)[2];

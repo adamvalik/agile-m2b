@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { ANSWERS_STORAGE_KEY, saveAnswers } from '../../core/answers';
 import { PROGRESS_STORAGE_KEY, saveDone } from '../../core/progress';
+import { DataCleared } from '../data-cleared';
 import { DoneMarks } from '../done-marks';
 import { ClearData } from './clear-data.component';
 
@@ -68,5 +69,23 @@ describe('ClearData', () => {
     expect(localStorage.getItem(PROGRESS_STORAGE_KEY)).toBeNull();
     expect(navigate).toHaveBeenCalledWith('/');
     expect([...marks.ids()]).toEqual([]);
+  });
+
+  it('tells the first page that the data was removed', async () => {
+    const { click } = await render();
+
+    await click('Clear my data');
+    await click('Yes, clear my data');
+
+    expect(TestBed.inject(DataCleared).take()).toBe(true);
+  });
+
+  it('tells nothing when the student cancels', async () => {
+    const { click } = await render();
+
+    await click('Clear my data');
+    await click('Cancel');
+
+    expect(TestBed.inject(DataCleared).take()).toBe(false);
   });
 });

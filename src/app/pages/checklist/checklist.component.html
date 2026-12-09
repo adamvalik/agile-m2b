@@ -69,11 +69,14 @@
   <!-- The timeline (#84, design/mobile/11 and 12): a line joins today, the arrival day and the phases. -->
   <ol class="mt-8" aria-label="Your timeline">
     @for (mark of timelineMarks(); track $index) {
+      <!-- The arrival day is a band (#147), so its point and the line start 12 px lower. -->
       <li
-        class="relative ps-10 pb-8 before:absolute before:start-[11px] before:top-7 before:bottom-1 before:w-0.5 before:rounded-full before:bg-border last:pb-0 last:before:hidden"
+        class="relative ps-10 pb-8 before:absolute before:start-[11px] before:bottom-1 before:w-0.5 before:rounded-full before:bg-border last:pb-0 last:before:hidden"
+        [class]="mark.kind === 'arrival' ? 'before:top-10' : 'before:top-7'"
       >
         <span
-          class="absolute start-0 top-0 flex size-6 items-center justify-center"
+          class="absolute start-0 flex size-6 items-center justify-center"
+          [class]="mark.kind === 'arrival' ? 'top-3' : 'top-0'"
           aria-hidden="true"
         >
           @switch (mark.kind) {
@@ -102,10 +105,14 @@
           }
           @case ('arrival') {
             @let text = arrivalText();
-            <p class="font-medium">{{ text.title }}</p>
-            @if (text.detail) {
-              <p class="text-sm text-muted-foreground">{{ text.detail }}</p>
-            }
+            <!-- A band, so the switch from "Before you travel" to "In your first week" is easy
+                 to notice (#147, sketches 11 and 12). -->
+            <div data-arrival class="rounded-xl bg-muted/50 px-4 py-3">
+              <p class="font-semibold">{{ text.title }}</p>
+              @if (text.detail) {
+                <p class="text-sm text-muted-foreground">{{ text.detail }}</p>
+              }
+            </div>
           }
           @case ('phase') {
             @let text = phaseText(mark.phase);

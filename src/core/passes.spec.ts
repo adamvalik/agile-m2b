@@ -29,7 +29,7 @@ function names(answers: PassAnswers, from: readonly Pass[] = passes): string[] {
 
 const statuses: Audience[] = ['eu', 'non-eu'];
 const stays: Stay[] = ['semester', 'year'];
-const ages: (Under26 | undefined)[] = ['yes', 'no', 'prefer-not-to-say', undefined];
+const ages: (Under26 | undefined)[] = ['yes', 'no', undefined];
 
 describe('fittingPasses', () => {
   // The two tables in the notes for #89 in research/step-facts/stay-and-age.md.
@@ -52,16 +52,6 @@ describe('fittingPasses', () => {
       expect(names({ status, stay, under26 })).toEqual(expected);
     },
   );
-
-  it('treats "prefer not to say" like no age answer', () => {
-    for (const status of statuses) {
-      for (const stay of stays) {
-        expect(names({ status, stay, under26: 'prefer-not-to-say' })).toEqual(
-          names({ status, stay }),
-        );
-      }
-    }
-  });
 
   it('never highlights a pass whose lists are empty, like the Flex', () => {
     for (const status of statuses) {
@@ -120,14 +110,6 @@ describe('passNote', () => {
   ])('labels the passes for a %s student, under 26: %s', (status, under26, expected) => {
     for (const stay of stays) {
       expect(notes({ status, stay, under26 })).toEqual(expected);
-    }
-  });
-
-  it('treats "prefer not to say" like no age answer', () => {
-    for (const status of statuses) {
-      expect(notes({ status, stay: 'year', under26: 'prefer-not-to-say' })).toEqual(
-        notes({ status, stay: 'year' }),
-      );
     }
   });
 
