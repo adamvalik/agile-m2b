@@ -112,11 +112,13 @@
 
 | Office | Address | Hours | Contact | Source |
 |---|---|---|---|---|
-| Questura di Bolzano, Immigration Office | Largo Giovanni Palatucci 1, 39100 Bolzano | Mon–Fri 8:30–12:00; Thu 15:00–17:00 only to collect permits that are ready (unibz guide) | +39 0471 947 611 | [3][5] |
-| Police station Bressanone (for Bressanone and Brunico) | Via Vittorio Veneto 13, 39042 Bressanone | as above (unibz guide) | +39 0472 271 611 | [3] |
+| Questura di Bolzano, Immigration Office | Largo Giovanni Palatucci 1, 39100 Bolzano | Mon–Fri 8:30–13:00, mornings only for people with an appointment (information and appointment requests 11:00–13:00); Tue–Thu 15:00–17:00 only to collect permits that are ready | +39 0471 947 611 | [11] |
+| Police station Bressanone, Immigration Office (for Bressanone and Brunico) | Via Alpini 13, 39042 Bressanone | Mon–Thu 8:30–12:30; Thu also 14:00–17:00; Friday not listed; by appointment only | +39 0472 271 611 | [12] |
+| unibz International Relations Office | Piazza Università 1, 39100 Bolzano | no hours given: book online, call, or arrange a meeting | +39 0471 012500 | [13] |
 | Post office with Sportello Amico | the main post office in Bolzano is at Piazza Parrocchia 13; which offices take permit kits is **unknown** | | Poste: 800.200.309 | [2], W35 |
 
-- The opening hours come only from the unibz guide; the Questura pages checked do not list them. [3][5]
+- Rechecked on 2026-12-09 against the Questura's own office pages. [11][12] They replace the older hours in the unibz guide (Mon–Fri 8:30–12:00) and its Bressanone address (Via Vittorio Veneto 13). [3]
+- Which post offices in Bolzano have a Sportello Amico counter is still **unknown**: the Poste office finder and the Sportello Amico list (PDF) could not be read on 2026-12-09, so no post office is on the map yet.
 
 ## Dependencies
 
@@ -166,5 +168,8 @@
 8. Consulate General of Italy in Buenos Aires – Studenti internazionali: visto e immatricolazione 2026/2027 e 2027/2028 (IT), checked 2026-11-17: https://consbuenosaires.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/studenti-internazionali-nuove-indicazioni-su-visto-e-immatricolazione-per-gli-anni-accademici-2026-2027-e-2027-2028/
 9. Normattiva – D.lgs. 16 April 2026, No. 83 (in force 4 June 2026), amending D.lgs. 286/1998, art. 5 (8-day deadline in para. 2; renewal 90 days before expiry in para. 4; issue within 90 days in para. 9), checked 2026-11-17: https://www.normattiva.it/eli/id/2026/05/20/26G00100/ORIGINAL
 10. Consulate General of Italy in Lagos – Diritti e doveri dello straniero all'atto dell'ingresso in Italia (IT, April 2026), checked 2026-11-17: https://conslagos.esteri.it/wp-content/uploads/2026/04/Diritti-e-doveri-dello-straniero-allatto-dellingresso-in-Italia-D.pdf
+11. Questura di Bolzano – Orari e uffici (IT), checked 2026-12-09: https://questure.poliziadistato.it/servizio/orari/5730dc9d689b9214027569
+12. Questura di Bolzano – Commissariati, Bressanone (IT), checked 2026-12-09: https://questure.poliziadistato.it/servizio/commissariati/5730dc9d689b9214027569
+13. unibz – Incoming exchange students, checked 2026-12-09: https://www.unibz.it/en/applicants/international/incoming-exchange-students
 
 Team research rows (W numbers) are in [online-research-coding-sheet.md](../online-research-coding-sheet.md); interview notes are in [interviews/](../interviews/).

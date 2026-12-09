@@ -1,0 +1,66 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "südtirolmobil Infopoint, Bolzano bus station",
+  "category": "office",
+  "steps": ["transport-pass"],
+  "address": "Via Renon, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49824,
+    "lon": 11.36129
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "07:00",
+          "to": "19:20"
+        }
+      ],
+      "tue": [
+        {
+          "from": "07:00",
+          "to": "19:20"
+        }
+      ],
+      "wed": [
+        {
+          "from": "07:00",
+          "to": "19:20"
+        }
+      ],
+      "thu": [
+        {
+          "from": "07:00",
+          "to": "19:20"
+        }
+      ],
+      "fri": [
+        {
+          "from": "07:00",
+          "to": "19:20"
+        }
+      ],
+      "sat": [
+        {
+          "from": "07:00",
+          "to": "19:20"
+        }
+      ],
+      "sun": [
+        {
+          "from": "08:00",
+          "to": "13:40"
+        }
+      ]
+    },
+    "notes": ["Public holidays 08:00–13:40, like Sundays."]
+  },
+  "sources": [
+    {
+      "title": "südtirolmobil: Ticket offices",
+      "url": "https://www.suedtirolmobil.info/en/tickets/where-to-buy-tickets/suedtirolmobil-ticket-offices"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

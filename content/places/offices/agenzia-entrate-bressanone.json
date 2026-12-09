@@ -1,0 +1,65 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Agenzia delle Entrate, Bressanone office",
+  "category": "office",
+  "steps": ["tax-code"],
+  "address": "Piazza del Duomo 3, 39042 Bressanone",
+  "coordinates": {
+    "lat": 46.71555,
+    "lon": 11.65723
+  },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        },
+        {
+          "from": "13:30",
+          "to": "15:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        },
+        {
+          "from": "13:30",
+          "to": "15:00",
+          "by": ["phone", "video"]
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "sat": [],
+      "sun": []
+    },
+    "notes": ["Closed on 25 May, the patron saint's day."]
+  },
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate: Ufficio Territoriale Bressanone-Brunico (Italian)",
+      "url": "https://www.agenziaentrate.gov.it/portale/uffici3/-/uffici/uffici_INSTANCE_Mljr3bhvPsDQ/dettagliouffT/TBE/cr/TBL/iur/TBE"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

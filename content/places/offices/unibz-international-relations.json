@@ -1,0 +1,33 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "unibz International Relations Office",
+  "category": "office",
+  "steps": ["residence-permit"],
+  "address": "Piazza Università 1, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49829,
+    "lon": 11.35067
+  },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": null,
+      "fri": null,
+      "sat": null,
+      "sun": null
+    },
+    "notes": [
+      "Book a meeting online, call during the week, or arrange to meet in person. The page gives no opening hours."
+    ]
+  },
+  "sources": [
+    {
+      "title": "unibz: Incoming exchange students",
+      "url": "https://www.unibz.it/en/applicants/international/incoming-exchange-students"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}
