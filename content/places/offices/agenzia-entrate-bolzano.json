@@ -1,0 +1,56 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Agenzia delle Entrate, Bolzano office",
+  "category": "office",
+  "steps": ["tax-code"],
+  "address": "Piazza Giorgio Ambrosoli 24, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49598,
+    "lon": 11.33877
+  },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "sat": [],
+      "sun": []
+    },
+    "notes": ["Closed on 13 June, the patron saint's day."]
+  },
+  "sources": [
+    {
+      "title": "Agenzia delle Entrate: Ufficio Territoriale Bolzano (Italian)",
+      "url": "https://www.agenziaentrate.gov.it/portale/uffici3/-/uffici/uffici_INSTANCE_Mljr3bhvPsDQ/dettagliouffT/TBD/cr/TBL/iur/TBD"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

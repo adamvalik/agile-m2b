@@ -87,10 +87,11 @@
 
 | Office | Address | Opening hours | Contact | Source |
 |---|---|---|---|---|
-| Ufficio Territoriale Bolzano | Piazza Giorgio Ambrosoli 24, 39100 Bolzano | Mon–Fri 8:30–13:00, by appointment only | +39 0471 1945111, `dp.bolzano.utbolzano@agenziaentrate.it` | [9] |
-| Ufficio Territoriale Bressanone-Brunico | Piazza del Duomo 3, 39042 Bressanone | Mon, Tue, Fri 8:30–13:00; Wed 8:00–13:00 and 13:30–15:00; Thu 8:30–13:00 and 13:30–15:00 (Thursday by phone or video call); by appointment only | +39 0471 1945111, `dp.bolzano.utbressanonebrunico@agenziaentrate.it` | [16] |
+| Ufficio Territoriale Bolzano | Piazza Giorgio Ambrosoli 24, 39100 Bolzano | Mon–Fri 8:30–13:00, by appointment; closed 13 June | +39 0471 1945111, `dp.bolzano.utbolzano@agenziaentrate.it` | [9] |
+| Ufficio Territoriale Bressanone-Brunico | Piazza del Duomo 3, 39042 Bressanone | Mon, Tue, Fri 8:30–13:00; Wed 8:00–13:00 and 13:30–15:00; Thu 8:30–13:00 and 13:30–15:00 (the page puts "by phone or video call" after both Thursday slots, so all of Thursday is read as by phone or video); by appointment; closed 25 May | +39 0471 1945111, `dp.bolzano.utbressanonebrunico@agenziaentrate.it` | [16] |
+| Brunico branch (Sede di Brunico) | Via Bastioni 7, 39031 Brunico | Mon–Fri 8:30–13:00; Thu also 8:00–8:30 remote only; by appointment | +39 0471 1945111 | [19] |
 
-- The Bressanone office also covers Brunico. Its page lists a Brunico branch but gives no hours for it. [16]
+- The Bressanone office also covers Brunico. Its Brunico branch has its own page with hours (rechecked 2026-12-09). [16][19]
 - The unibz Exchange Students' Guide gives older hours and a different Bressanone address (Via Vittorio Veneto 67). The Agenzia office pages above are newer and should be used. [14]
 
 ## Online booking, field by field
@@ -341,5 +342,6 @@ Wait times vary a lot. The guide should say "book as early as possible" rather t
 16. Agenzia delle Entrate – Ufficio Territoriale Bressanone-Brunico, office page (IT), checked 2026-11-17: https://www.agenziaentrate.gov.it/portale/uffici3/-/uffici/uffici_INSTANCE_Mljr3bhvPsDQ/dettagliouffT/TBE/cr/TBL/iur/TBE
 17. Agenzia delle Entrate – Webticket, services for the Bolzano office (IT), checked 2026-12-05: https://www1.agenziaentrate.gov.it/servizi/ecol/prenotazionionline.htm?CUP_mem_place_id=TBD&wizard_step=2&CUP_mem_service_flag=1&delSesmem_service_code=1
 18. Agenzia delle Entrate – Disdetta appuntamento, cancel an appointment (IT), checked 2026-12-05: https://prenotazioneweb.agenziaentrate.gov.it/PrenotazioneWeb/disdiciAppuntamento.action?languageId=it
+19. Agenzia delle Entrate – Sede di Brunico, office page (IT), checked 2026-12-09: https://www.agenziaentrate.gov.it/portale/uffici3?p_p_id=uffici_INSTANCE_Mljr3bhvPsDQ&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_uffici_INSTANCE_Mljr3bhvPsDQ_mvcPath=%2Fdettaglioufficio.jsp&_uffici_INSTANCE_Mljr3bhvPsDQ_idUff=TBEC
 
 Team research rows (W numbers) are in [online-research-coding-sheet.md](../online-research-coding-sheet.md); interview notes are in [interviews/](../interviews/).

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Poste Italiane, Brunico post office",
+  "category": "office",
+  "steps": ["residence-permit"],
+  "address": "Via Europa 22, 39031 Brunico",
+  "coordinates": {
+    "lat": 46.79648,
+    "lon": 11.93462
+  },
+  "openingHours": {
+    "appointment": "possible",
+    "days": {
+      "mon": [
+        {
+          "from": "08:20",
+          "to": "13:35"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:20",
+          "to": "13:35"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:20",
+          "to": "13:35"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:20",
+          "to": "13:35"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:20",
+          "to": "13:35"
+        }
+      ],
+      "sat": [
+        {
+          "from": "08:20",
+          "to": "12:35"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "Closed on public holidays, and the hours can change in some weeks. Check Poste's office page before you go.",
+      "You can book a counter slot online (Prenota turno a sportello)."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Poste Italiane: Cerca Ufficio Postale, office details (Italian)",
+      "url": "https://www.poste.it/cerca/index.html#/vieni-in-poste"
+    },
+    {
+      "title": "Poste Italiane: Rete Sportello Amico, list of post offices (PDF, Italian)",
+      "url": "https://www.media.poste.it/874e8567-8617-4e1a-85f5-804f51d91a57/file/RETE-SPORTELLO-AMICO"
+    },
+    {
+      "title": "Poste Italiane: Permessi di soggiorno (Italian)",
+      "url": "https://www.poste.it/prodotti/guida-rilascio-e-rinnovo-permesso-di-soggiorno.html"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}
