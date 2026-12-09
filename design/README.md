@@ -29,6 +29,7 @@
 | 13 Guide: transport pass       | [mobile/13-guide-transport-pass.png](mobile/13-guide-transport-pass.png)       | [desktop/13-guide-transport-pass.png](desktop/13-guide-transport-pass.png)       |
 | 14 Map: places for your steps  | [mobile/14-map.png](mobile/14-map.png)                                         | [desktop/14-map.png](desktop/14-map.png)                                         |
 | 15 Place card: every case      | [mobile/15-place-card-cases.png](mobile/15-place-card-cases.png)               | [desktop/15-place-card-cases.png](desktop/15-place-card-cases.png)               |
+| 16 First page: data cleared    | [mobile/16-first-page-data-cleared.png](mobile/16-first-page-data-cleared.png) | [desktop/16-first-page-data-cleared.png](desktop/16-first-page-data-cleared.png) |
 
 ### Screens 08 to 12 (#77, #82)
 
@@ -37,7 +38,7 @@ The example is a non-EU student arriving on Mon 1 March 2027.
 - **Marking a step done:** a checkbox in place of the state icon. Tapping the box marks the step done, tapping the row opens its guide; the badge carries the state. A done step stays in place, collapsed to one line with the "Done" badge.
 - **Progress summary:** a card at the top shows "x of 3 required steps done" with the progress bar, and the next step with a link to its guide.
 - **Guide:** "Mark as done" sits under the facts (in the side column on desktop). Once marked, a "Done" message with "Undo" takes its place.
-- **Timeline:** a line joins the phases "Before you travel", "In your first week" and "Later or when you need it", with today and the arrival day as points on it. Before the arrival date it shows the countdown; after it, the before-arrival part is gone, and after the first week "In your first week" becomes "Since you arrived". A deadline shows its date and the days left; a step past its deadline gets the "Overdue" badge.
+- **Timeline:** a line joins the phases "Before you travel", "In your first week" and "Later or when you need it", with today and the arrival day as points on it. Before the arrival date it shows the countdown; after it, the before-arrival part is gone, and after the first week "In your first week" becomes "Since you arrived". A deadline shows its date and the days left; a step past its deadline gets the "Overdue" badge. The arrival day is a band (`muted` at 50 %, with a 16 px semibold title), so the switch from "Before you travel" to "In your first week" is easy to notice (#147, problem 6 of the user tests).
 
 ### Screen 13 (#89)
 
@@ -63,6 +64,12 @@ Every case of the place card, with places from our step facts: the Agenzia delle
 - **Notes:** each line of `notes` goes under the days, for example "Public holidays: 08:00–13:40, as on Sundays."
 - **No opening hours at all** (`openingHours: null`): "Opening hours" says "Unknown". Without an address the card says "Address unknown".
 - **Booking badge,** always shown: "By appointment only" (`required`), "Walk in, or book to save time" (`possible`), "Walk in, no booking needed" (`none`) and "Booking: unknown" (`unknown`, and also when a place has no opening hours).
+
+### Fixes from the user tests (#147)
+
+- **Intake (screens 02 and 03):** now the same as the built intake, with the stay question and the age question. The age question is optional and has two answers, "Yes, under 26" and "No, 26 or older": "Prefer not to say" is gone, since skipping the question already does that (problem 7). Screen 03 shows the error for a missing stay ("Choose one semester or a full year.").
+- **Data cleared (screen 16):** after "Clear my data" the first page says "Your data was removed." at the top, once (problem 5). The message takes the focus, since the button that was pressed is gone.
+- **Timeline (screens 11 and 12):** the arrival day is a band (problem 6), see above.
 
 ## Design system
 
