@@ -318,6 +318,54 @@ test('fails when no pass is highlighted for a stay', () => {
 
 // Places (#130)
 
+function walkthrough(item = {}) {
+  return {
+    url: 'https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento',
+    before: ['The booking site is in Italian only.'],
+    items: [
+      {
+        page: 'Scelta servizio (choose the service)',
+        label: 'Prima richiesta di codice fiscale',
+        meaning: 'first request for a tax code',
+        do: 'Tick it.',
+        ...item,
+      },
+    ],
+  };
+}
+
+test('a step with a booking walkthrough passes', () => {
+  const result = run({
+    'tax-code.json': validStep({
+      walkthrough: walkthrough({ tip: 'A tip.', unknown: 'Something unknown.' }),
+    }),
+  });
+  assert.deepEqual(result.errors, []);
+});
+
+test('fails when a walkthrough has no fields', () => {
+  const result = run({
+    'tax-code.json': validStep({ walkthrough: { ...walkthrough(), items: [] } }),
+  });
+  assertError(result, '"walkthrough.items" must have at least 1 item');
+});
+
+test('fails when a walkthrough field does not say what to do', () => {
+  const result = run({
+    'tax-code.json': validStep({
+      walkthrough: { ...walkthrough(), items: [without(walkthrough().items[0], 'do')] },
+    }),
+  });
+  assertError(result, 'missing required field "walkthrough.items[0].do"');
+});
+
+test('fails when the walkthrough link is not https', () => {
+  const result = run({
+    'tax-code.json': validStep({ walkthrough: { ...walkthrough(), url: 'http://example.org' } }),
+  });
+  assertError(result, '"walkthrough.url" must be a full link starting with https://');
+});
+
 function slot(from, to, extra = {}) {
   return { from, to, ...extra };
 }
