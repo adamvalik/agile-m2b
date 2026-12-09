@@ -21,6 +21,27 @@ Template for a new entry:
 
 ---
 
+## 2026-12-09, team sync and development (20:45–22:30)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+### Discussed and decided
+
+- The session was spent working together: finishing open tasks, reviewing each other's PRs and merging them.
+- **Merged (9 PRs):** the map and list (#156), the office place files (#158), links from the checklist and guides to the map (#161), the tax code booking walkthrough on the guide (#160), the calendar buttons (#157), the outreach responses and Learning Card (#154), the user test fixes (#163) and the matching design screens (#162, #164).
+- **Closed tasks:** #131, #133, #134, #136, #138, #137, #145, #146, #147.
+- Review fixes made during the session: every new page now opens at the top; the calendar button says what Google Calendar gets, with the file reminders above the .ics button; the Bressanone office's Thursday is marked as phone or video only.
+
+### Next steps
+
+| Who | What | Issue |
+| --- | --- | --- |
+| Tom | Finish the everyday places layer on the map (open PR #165) | #143 |
+| Laurel | Get the Sprint 3 test script reviewed and merged (open PR #159) | |
+| everyone | Run the user tests on 14 December | #141 |
+
+---
+
 ## 2026-12-04, Sprint 3 Planning (13:00–13:30)
 
 **Attended:** Adam, Laurel, Tom, Richard
