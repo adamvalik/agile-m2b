@@ -21,6 +21,7 @@ import {
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
+import { formatLongDate, fromIsoDate } from '../../../core/arrival-date';
 import type { Walkthrough } from '../../../core/step';
 import { walkthroughPosition } from '../../../core/walkthrough';
 
@@ -50,6 +51,12 @@ export class BookingWalkthrough {
   private readonly injector = inject(Injector);
   private readonly index = signal(0);
   private readonly nextButton = viewChild<ElementRef<HTMLElement>>('nextButton');
+
+  /** The walkthrough is checked apart from the rest of the guide, so it shows its own date. */
+  protected readonly lastChecked = computed(() => {
+    const date = fromIsoDate(this.walkthrough().lastChecked);
+    return date ? formatLongDate(date) : '';
+  });
 
   protected readonly position = computed(() =>
     walkthroughPosition(this.walkthrough().items, this.index()),

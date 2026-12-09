@@ -69,6 +69,8 @@ export interface WalkthroughItem {
 export interface Walkthrough {
   /** The page where the booking starts. */
   readonly url: string;
+  /** Date the walkthrough was last checked against the booking site, as YYYY-MM-DD. */
+  readonly lastChecked: string;
   /** What to know before starting. */
   readonly before: readonly string[];
   readonly items: readonly WalkthroughItem[];

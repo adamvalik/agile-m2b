@@ -68,6 +68,7 @@ const withWalkthrough: Step = {
   id: 'booked-online',
   walkthrough: {
     url: 'https://example.org/book',
+    lastChecked: '2026-12-05',
     before: ['The site is in Italian only.'],
     items: [{ page: 'Start', label: 'Prenota', meaning: 'book', do: 'Press it.' }],
   },

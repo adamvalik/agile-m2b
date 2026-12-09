@@ -4,6 +4,7 @@ import { BookingWalkthrough } from './booking-walkthrough.component';
 
 const walkthrough: Walkthrough = {
   url: 'https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento',
+  lastChecked: '2026-12-05',
   before: ['The booking site is in Italian only.'],
   items: [
     {
@@ -53,6 +54,12 @@ describe('BookingWalkthrough', () => {
     const link = page.querySelector('a[target="_blank"]');
     expect(link?.getAttribute('href')).toBe(walkthrough.url);
     expect(link?.textContent).toContain('(opens in a new tab)');
+  });
+
+  it('shows its own last-checked date, apart from the step', async () => {
+    const page = (await open()).nativeElement as HTMLElement;
+
+    expect(page.textContent).toContain('Booking site last checked on 5 December 2026.');
   });
 
   it('shows one field at a time, with its page, meaning and what to do', async () => {

@@ -321,6 +321,7 @@ test('fails when no pass is highlighted for a stay', () => {
 function walkthrough(item = {}) {
   return {
     url: 'https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento',
+    lastChecked: '2026-11-17',
     before: ['The booking site is in Italian only.'],
     items: [
       {
@@ -357,6 +358,27 @@ test('fails when a walkthrough field does not say what to do', () => {
     }),
   });
   assertError(result, 'missing required field "walkthrough.items[0].do"');
+});
+
+test('fails when a walkthrough has no last-checked date', () => {
+  const result = run({
+    'tax-code.json': validStep({ walkthrough: without(walkthrough(), 'lastChecked') }),
+  });
+  assertError(result, 'missing required field "walkthrough.lastChecked"');
+});
+
+test('fails when the walkthrough last-checked date is not YYYY-MM-DD', () => {
+  const result = run({
+    'tax-code.json': validStep({ walkthrough: { ...walkthrough(), lastChecked: '5.12.2026' } }),
+  });
+  assertError(result, '"walkthrough.lastChecked" must be a date written as YYYY-MM-DD');
+});
+
+test('fails when the walkthrough last-checked date is in the future', () => {
+  const result = run({
+    'tax-code.json': validStep({ walkthrough: { ...walkthrough(), lastChecked: '2027-01-01' } }),
+  });
+  assertError(result, '"walkthrough.lastChecked" is "2027-01-01", which is in the future');
 });
 
 test('fails when the walkthrough link is not https', () => {

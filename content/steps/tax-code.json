@@ -29,7 +29,7 @@
       "url": "https://www.esteri.it/en/servizi-opportunita/italiani-all-estero/codice_fiscale/"
     }
   ],
-  "lastChecked": "2026-12-05",
+  "lastChecked": "2026-11-17",
   "guide": {
     "whatItIs": [
       "The tax code (codice fiscale) is a 16-character code that identifies you to Italian offices. Only the code issued by the Agenzia delle Entrate (Italian Revenue Agency) is valid.",
@@ -68,8 +68,9 @@
   },
   "walkthrough": {
     "url": "https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento",
+    "lastChecked": "2026-12-05",
     "before": [
-      "The booking site is in Italian only. Here is every field and choice, in order, with what to do.",
+      "The booking site is in Italian only. Here is every field you need, in order, with what to do.",
       "Have your email ready, and keep the ticket number and the identifier you get at the end."
     ],
     "items": [
@@ -89,7 +90,8 @@
         "page": "Prenota un appuntamento (book an appointment)",
         "label": "Appuntamento per i prossimi giorni",
         "meaning": "appointment in the coming days",
-        "do": "Press \"Prenota\" (book) under it. Skip \"Webticket valido per oggi\" (same-day ticket): first requests need an appointment."
+        "do": "Press \"Prenota\" (book) under it. Skip \"Webticket valido per oggi\" (same-day ticket): the Agenzia asks for an appointment for a first request.",
+        "unknown": "The Bolzano office lists the tax code service for the same-day ticket, but whether it serves a first request that way has not been checked."
       },
       {
         "page": "Scelta servizio (choose the service)",
@@ -133,7 +135,7 @@
         "label": "Prenota prima data disponibile: in presenza",
         "meaning": "book the first free date: in person",
         "do": "Use the link \"in presenza\" under your office, or \"Visualizza calendario completo\" (see the full calendar) to pick another day.",
-        "tip": "The list goes by distance, so it also shows offices in Trentino. Phone and video call show \"Canale non attivato\" (not offered) for this service."
+        "tip": "The list goes by distance, so it also shows offices in Trentino. At Bolzano, Merano and Bressanone, phone and video call show \"Canale non attivato\" (not offered) for this service."
       },
       {
         "page": "Scelta data/ora (choose date and time)",
@@ -182,17 +184,18 @@
         "tip": "The identifier looks like a tax code, but it is not your tax code."
       },
       {
-        "page": "Prenotazione avvenuta con successo (booking done)",
+        "page": "Email \"Prenotazione CUP\" (confirmation email)",
         "label": "Numero di prenotazione",
         "meaning": "booking number",
         "do": "On the day, bring the email or the PDF. When you arrive, check in at the information desk and take a ticket from the queue machine (\"eliminacode\").",
-        "unknown": "The email says the officer asks for the booking number, but not whether that is the ticket or the identifier. The email and the PDF show both."
+        "tip": "This phrase is only in the email text; the confirmation page and the PDF do not use it.",
+        "unknown": "The email says the officer asks for the booking number, but not which number that is. Most likely it is the ticket number, since the identifier is only for cancelling. The email and the PDF show both."
       },
       {
         "page": "Disdetta appuntamento (cancel an appointment)",
         "label": "Numero ticket, Codice fiscale prenotante",
         "meaning": "ticket number, tax code of the person who booked",
-        "do": "To cancel, use \"Disdici appuntamento\" on the booking site. Enter the ticket number, and the appointment identifier in place of the tax code."
+        "do": "To cancel, use \"Disdici appuntamento\" on the booking site. Enter the ticket number, and the appointment identifier in place of the tax code. Press \"Avanti\", check the summary and press \"Conferma Disdetta\" (confirm the cancellation). No security code is asked for."
       }
     ]
   }

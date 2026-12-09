@@ -31,7 +31,7 @@ What it checks in step files:
 | Each pass in `passes` has a name, price, period, age limit, the stays to highlight it for (EU and non-EU) and who can get it | `content/steps/transport-pass.json: missing required field "passes[0].ageLimit"` |
 | Pass names are not used twice | `content/steps/transport-pass.json: "passes[1].name" is "Flex Pass", which an earlier pass already uses` |
 | Every stay has at least one highlighted pass for EU and for non-EU students, so the price table always highlights something | `content/steps/transport-pass.json: "passes": no pass has "semester" in "highlight.non-eu", so nothing would be highlighted for that stay` |
-| The booking `walkthrough` has a link, what to know before starting, and at least one field, each with its page, label, meaning and what to do | `content/steps/tax-code.json: missing required field "walkthrough.items[0].do"` |
+| The booking `walkthrough` has a link, its own last-checked date (a real date, not in the future), what to know before starting, and at least one field, each with its page, label, meaning and what to do | `content/steps/tax-code.json: missing required field "walkthrough.items[0].do"` |
 
 What it checks in place files (#130), on top of the same checks for required fields, formats, `lastChecked`, unknown fields and the file name:
 

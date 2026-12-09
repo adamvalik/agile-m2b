@@ -8,7 +8,7 @@
 //
 // On top of the schemas it checks what a schema cannot:
 // - the file name is a valid step or place id
-// - lastChecked is a real date and not in the future
+// - lastChecked (and a walkthrough's lastChecked) is a real date and not in the future
 // - every step in `requires` exists and is not the step itself
 // - `requires` has no cycles (a step cannot wait for itself through others)
 // - `passes` (#87): each name only once, and every stay has at least one highlighted pass
@@ -184,6 +184,11 @@ function readContentFiles({
       const problem = checkDate(data.lastChecked, today);
       if (problem) fileErrors.push(`"lastChecked" ${problem}`);
     }
+    const walkthroughChecked = data?.walkthrough?.lastChecked;
+    if (typeof walkthroughChecked === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(walkthroughChecked)) {
+      const problem = checkDate(walkthroughChecked, today);
+      if (problem) fileErrors.push(`"walkthrough.lastChecked" ${problem}`);
+    }
 
     if (fileErrors.length > 0) {
       errors.push(...unique(fileErrors).map((message) => `${where}: ${message}`));
@@ -262,7 +267,9 @@ function fieldName(instancePath) {
 }
 
 function patternHint(field) {
-  if (field === 'lastChecked') return 'must be a date written as YYYY-MM-DD';
+  if (field === 'lastChecked' || field.endsWith('.lastChecked')) {
+    return 'must be a date written as YYYY-MM-DD';
+  }
   if (field.endsWith('.url')) return 'must be a full link starting with https://';
   if (field.endsWith('.step') || /^steps\[\d+\]$/.test(field)) {
     return 'must be a step id: lowercase words joined by hyphens';
