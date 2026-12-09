@@ -1,0 +1,81 @@
+<section hlmCard size="sm" [attr.aria-labelledby]="titleId()">
+  <div hlmCardHeader>
+    <h2 #title hlmCardTitle tabindex="-1" [id]="titleId()" class="outline-none">
+      {{ place().name }}
+    </h2>
+    <p hlmCardDescription>
+      For your {{ steps().length === 1 ? 'step' : 'steps' }}:
+      @for (step of steps(); track step.id; let last = $last) {
+        <a
+          [routerLink]="['/steps', step.id]"
+          class="underline underline-offset-2 hover:text-foreground"
+          >{{ step.title }}</a>{{ last ? '' : ', ' }}
+      }
+    </p>
+    <div hlmCardAction>
+      <span [class]="markerClass" aria-hidden="true">{{ number() }}</span>
+    </div>
+  </div>
+
+  <div hlmCardContent class="grid gap-3">
+    <span hlmBadge variant="secondary" class="w-fit">{{ appointment() }}</span>
+
+    <div class="flex gap-2">
+      <ng-icon name="lucideMapPin" class="mt-0.5 shrink-0" aria-hidden="true" />
+      <p>
+        <span class="sr-only">Address: </span>
+        @if (place().address; as address) {
+          {{ address }}
+        } @else {
+          <span class="text-muted-foreground">Address unknown</span>
+        }
+      </p>
+    </div>
+
+    <div class="flex gap-2">
+      <ng-icon name="lucideClock" class="mt-0.5 shrink-0" aria-hidden="true" />
+      <div class="grid gap-1">
+        <h3 class="font-medium">Opening hours</h3>
+        @if (days(); as days) {
+          <dl class="grid grid-cols-[2.5rem_1fr] gap-x-2 gap-y-1">
+            @for (day of days; track day.day) {
+              <dt class="text-muted-foreground">{{ day.name }}</dt>
+              <dd [class.text-muted-foreground]="!day.known">
+                @for (line of day.lines; track $index) {
+                  <span class="block">{{ line }}</span>
+                }
+              </dd>
+            }
+          </dl>
+          @for (note of place().openingHours?.notes ?? []; track $index) {
+            <p class="text-muted-foreground">{{ note }}</p>
+          }
+        } @else {
+          <p class="text-muted-foreground">Unknown</p>
+        }
+      </div>
+    </div>
+
+    <p class="text-muted-foreground">
+      {{ place().sources.length === 1 ? 'Source' : 'Sources' }}:
+      @for (source of place().sources; track source.url; let last = $last) {
+        <a
+          [href]="source.url"
+          target="_blank"
+          rel="noopener"
+          class="underline underline-offset-2 hover:text-foreground"
+          >{{ source.title }}<span class="sr-only"> (opens in a new tab)</span></a
+        >{{ last ? '.' : ', ' }}
+      }
+      Last checked {{ lastChecked() }}.
+    </p>
+  </div>
+
+  <div hlmCardFooter>
+    <a hlmBtn variant="outline" size="sm" [href]="directions()" target="_blank" rel="noopener">
+      Directions in Google Maps
+      <ng-icon name="lucideExternalLink" aria-hidden="true" />
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </div>
+</section>

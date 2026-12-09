@@ -35,13 +35,15 @@ import { findStep, mainSource } from '../../../core/steps';
 import { DoneMarks } from '../../done-marks';
 import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
+import { BookingWalkthrough } from './booking-walkthrough.component';
 
 /**
  * The guide for one step (sketch 07), read from its file in content/steps/. Under the facts the
  * student marks the step done, or undoes the mark (#79, sketches 09 and 10). A step with passes
  * (the transport pass) shows them as a price table and marks the ones that fit the student (#89,
- * sketch 13). A step with places lists them under "Where to go" and links to them on the map
- * (#134).
+ * sketch 13). A step booked on an Italian-only site (the tax code) walks through the booking
+ * field by field (#146). A step with places lists them under "Where to go" and links to them on
+ * the map (#134).
  */
 @Component({
   selector: 'app-guide',
@@ -52,6 +54,7 @@ import { STEPS } from '../../steps';
     HlmBadgeImports,
     HlmButtonImports,
     HlmTableImports,
+    BookingWalkthrough,
   ],
   providers: [
     provideIcons({

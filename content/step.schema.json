@@ -137,6 +137,34 @@
         }
       }
     },
+    "walkthrough": {
+      "description": "Only for a step booked on a site in another language, like the tax code (#15): every field and choice of the booking, in order. The guide shows them one at a time. It has its own lastChecked date, because the booking site is checked apart from the rest of the guide.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "lastChecked", "before", "items"],
+      "properties": {
+        "url": {
+          "description": "Full https link to the page where the booking starts.",
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "lastChecked": {
+          "description": "Date the walkthrough was last checked against the booking site, as YYYY-MM-DD.",
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "before": {
+          "description": "What to know before starting, shown above the first field. Keep it to one or two short items.",
+          "$ref": "#/definitions/textList"
+        },
+        "items": {
+          "description": "The fields and choices, in the order the site shows them.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/walkthroughItem" }
+        }
+      }
+    },
     "passes": {
       "description": "Only for the transport pass: the passes shown in the price table, in the order to show them. The app highlights the ones that fit the student's EU or non-EU status, stay and, if given, age.",
       "type": "array",
@@ -176,6 +204,43 @@
             "description": "true if only some students need this item. Leave it out for items everyone must bring.",
             "type": "boolean"
           }
+        }
+      }
+    },
+    "walkthroughItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["page", "label", "meaning", "do"],
+      "properties": {
+        "page": {
+          "description": "The page of the site the field is on: its Italian name with the meaning in brackets, for example \"Scelta ufficio (choose the office)\". Items on the same page follow each other.",
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "description": "The field or choice exactly as the site writes it, so the student can find it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "meaning": {
+          "description": "What the label means in English.",
+          "type": "string",
+          "minLength": 1
+        },
+        "do": {
+          "description": "What to enter or choose, in one or two short sentences.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tip": {
+          "description": "A short tip that prevents a mistake on this field. Leave it out if there is none.",
+          "type": "string",
+          "minLength": 1
+        },
+        "unknown": {
+          "description": "Something about this field that our sources do not answer. The guide marks it as unknown.",
+          "type": "string",
+          "minLength": 1
         }
       }
     },

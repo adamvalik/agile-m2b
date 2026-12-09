@@ -65,6 +65,17 @@ const transportPass: Step = {
   ],
 };
 
+const withWalkthrough: Step = {
+  ...taxCode,
+  id: 'booked-online',
+  walkthrough: {
+    url: 'https://example.org/book',
+    lastChecked: '2026-12-05',
+    before: ['The site is in Italian only.'],
+    items: [{ page: 'Start', label: 'Prenota', meaning: 'book', do: 'Press it.' }],
+  },
+};
+
 const residencePermit: Step = {
   ...taxCode,
   id: 'residence-permit',
@@ -91,7 +102,7 @@ async function open(id: string, places: Place[] = []): Promise<ComponentFixture<
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
-      { provide: STEPS, useValue: [residencePermit, taxCode, transportPass] },
+      { provide: STEPS, useValue: [residencePermit, taxCode, transportPass, withWalkthrough] },
       { provide: PLACES, useValue: places },
     ],
   });
@@ -124,6 +135,22 @@ const fitting = (page: HTMLElement) =>
 
 describe('Guide', () => {
   beforeEach(() => localStorage.clear());
+
+  it('shows the booking walkthrough after "From home" only on a step that has one', async () => {
+    expect(headings(await render('booked-online'))).toEqual([
+      'Official source',
+      'What it is',
+      'From home',
+      'Book online, field by field',
+      'After you arrive',
+      'What to bring',
+      'Common mistakes',
+      'What comes next',
+      'Sources',
+    ]);
+    TestBed.resetTestingModule();
+    expect(headings(await render('tax-code'))).not.toContain('Book online, field by field');
+  });
 
   it('shows the step with its official source and last-checked date', async () => {
     const page = await render('tax-code');

@@ -11,6 +11,9 @@
 
 @import '@spartan-ng/brain/hlm-tailwind-preset.css';
 @import '@fontsource-variable/geist';
+/* Leaflet's own styles for the map page (#133). Unlayered, so Tailwind's preflight cannot
+   squash the map tiles. The map itself and its street images load only on the map page. */
+@import 'leaflet/dist/leaflet.css';
 
 :root {
   color-scheme: light;
@@ -94,4 +97,14 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* The map's zoom buttons and credit line in the app's font, and the credit link underlined
+   like the other links, instead of Leaflet's blue. */
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+.leaflet-container .leaflet-control-attribution a {
+  color: inherit;
+  text-decoration: underline;
 }

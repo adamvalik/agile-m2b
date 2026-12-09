@@ -151,6 +151,10 @@
     </section>
   }
 
+  @if (step.walkthrough; as walkthrough) {
+    <app-booking-walkthrough [walkthrough]="walkthrough" />
+  }
+
   @if (step.guide.afterArrival; as afterArrival) {
     <section class="mt-8 border-t pt-6">
       <h2 class="text-lg font-semibold">After you arrive</h2>

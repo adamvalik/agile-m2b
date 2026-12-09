@@ -1,0 +1,11 @@
+<div
+  #map
+  role="region"
+  aria-label="Map of the places"
+  class="isolate h-72 w-full overflow-hidden rounded-lg border sm:h-96 xl:h-130"
+></div>
+@if (failed()) {
+  <p class="mt-2 text-sm text-muted-foreground">
+    The map could not load. The list has the same places.
+  </p>
+}

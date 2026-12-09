@@ -4,7 +4,12 @@
   "appliesTo": ["eu", "non-eu"],
   "optional": false,
   "startFromHome": true,
-  "requires": [{ "step": "residence-permit", "status": "unknown" }],
+  "requires": [
+    {
+      "step": "residence-permit",
+      "status": "unknown"
+    }
+  ],
   "deadline": null,
   "sources": [
     {
@@ -31,7 +36,9 @@
       "Do it first: the transport pass and a bank account both need it."
     ],
     "bring": [
-      { "text": "A valid passport or ID card" },
+      {
+        "text": "A valid passport or ID card"
+      },
       {
         "text": "Form AA4/8, filled in and signed (the English version is on the Agenzia delle Entrate site)"
       },
@@ -57,6 +64,139 @@
     "whatComesNext": [
       "Order your transport pass, which needs the tax code.",
       "If you want an Italian bank account, the bank will ask for it too."
+    ]
+  },
+  "walkthrough": {
+    "url": "https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento",
+    "lastChecked": "2026-12-05",
+    "before": [
+      "The booking site is in Italian only. Here is every field you need, in order, with what to do.",
+      "Have your email ready, and keep the ticket number and the identifier you get at the end."
+    ],
+    "items": [
+      {
+        "page": "Prenota un appuntamento (book an appointment)",
+        "label": "Assistenza fiscale",
+        "meaning": "tax assistance",
+        "do": "Choose it under \"Di cosa hai bisogno?\" (what do you need?)."
+      },
+      {
+        "page": "Prenota un appuntamento (book an appointment)",
+        "label": "Identificativi fiscali, abilitazioni, consegna documenti e istanze",
+        "meaning": "tax identifiers, access to online services, handing in documents and requests",
+        "do": "Choose this card. Its description does not mention a first tax code, but first requests are booked here."
+      },
+      {
+        "page": "Prenota un appuntamento (book an appointment)",
+        "label": "Appuntamento per i prossimi giorni",
+        "meaning": "appointment in the coming days",
+        "do": "Press \"Prenota\" (book) under it. Skip \"Webticket valido per oggi\" (same-day ticket): the Agenzia asks for an appointment for a first request.",
+        "unknown": "The Bolzano office lists the tax code service for the same-day ticket, but whether it serves a first request that way has not been checked."
+      },
+      {
+        "page": "Scelta servizio (choose the service)",
+        "label": "per te stesso",
+        "meaning": "for yourself",
+        "do": "Leave it selected."
+      },
+      {
+        "page": "Scelta servizio (choose the service)",
+        "label": "Prima richiesta di codice fiscale",
+        "meaning": "first request for a tax code",
+        "do": "Tick it. The field \"Codice fiscale utente\" (your tax code) is then disabled, so you can book without a code."
+      },
+      {
+        "page": "Scelta servizio (choose the service)",
+        "label": "Ho letto l'informativa",
+        "meaning": "I have read the privacy notice",
+        "do": "Tick it, then press \"Avanti\" (next)."
+      },
+      {
+        "page": "Inserimento dati anagrafici e di contatto (name and contact details)",
+        "label": "Cognome, Nome",
+        "meaning": "surname, first name",
+        "do": "Write them as in your passport or ID card."
+      },
+      {
+        "page": "Inserimento dati anagrafici e di contatto (name and contact details)",
+        "label": "Telefono, Cellulare, E-mail",
+        "meaning": "landline, mobile, email",
+        "do": "Give your email: the confirmation comes only by email. For the mobile, use digits and a \"+\" for the country code only, with no spaces or dashes.",
+        "tip": "Your name and contacts are sent to the Agenzia as soon as you press \"Avanti\", even if you do not finish the booking."
+      },
+      {
+        "page": "Scelta ufficio (choose the office)",
+        "label": "Indirizzo di partenza, città",
+        "meaning": "starting address, city",
+        "do": "Type \"Bolzano\" (or \"Bressanone\") and pick it from the suggestions."
+      },
+      {
+        "page": "Scelta ufficio (choose the office)",
+        "label": "Prenota prima data disponibile: in presenza",
+        "meaning": "book the first free date: in person",
+        "do": "Use the link \"in presenza\" under your office, or \"Visualizza calendario completo\" (see the full calendar) to pick another day.",
+        "tip": "The list goes by distance, so it also shows offices in Trentino. At Bolzano, Merano and Bressanone, phone and video call show \"Canale non attivato\" (not offered) for this service."
+      },
+      {
+        "page": "Scelta data/ora (choose date and time)",
+        "label": "Scegli la data",
+        "meaning": "choose the date",
+        "do": "Pick a day marked \"Giorno con disponibilità\" (day with free times), then press \"Scegli l'ora\" (choose the time) to see the times.",
+        "tip": "The \"Scegli l'ora\" button is easy to miss."
+      },
+      {
+        "page": "Scelta data/ora (choose date and time)",
+        "label": "Orari disponibili",
+        "meaning": "free times",
+        "do": "Click a time (15-minute slots). This goes straight to the next page.",
+        "tip": "From now on you have 8 minutes to finish. A countdown shows the time left."
+      },
+      {
+        "page": "Recapito utente (contact details)",
+        "label": "Motivo di richiesta appuntamento",
+        "meaning": "reason for the appointment",
+        "do": "Write: Prima attribuzione del codice fiscale, studente straniero (first tax code, foreign student).",
+        "tip": "Use plain letters only: the form would not continue with a \"+\" in this field."
+      },
+      {
+        "page": "Recapito utente (contact details)",
+        "label": "Telefono, Cellulare, E-mail",
+        "meaning": "landline, mobile, email",
+        "do": "Check that your email is there, then press \"Avanti\"."
+      },
+      {
+        "page": "Riepilogo dati (summary)",
+        "label": "Codice di sicurezza",
+        "meaning": "security code",
+        "do": "Type the characters you see. \"Altra immagine\" gives another image, \"Audio\" reads them out."
+      },
+      {
+        "page": "Riepilogo dati (summary)",
+        "label": "Conferma prenotazione",
+        "meaning": "confirm the booking",
+        "do": "Check the date, time and office, then press it. Only this button books the appointment."
+      },
+      {
+        "page": "Prenotazione avvenuta con successo (booking done)",
+        "label": "Identificativo appuntamento, Ticket",
+        "meaning": "appointment identifier, ticket number",
+        "do": "Press \"Stampa - pdf\" to save the page, and keep the email from noreply@agenziaentrate.it. You need both numbers to cancel.",
+        "tip": "The identifier looks like a tax code, but it is not your tax code."
+      },
+      {
+        "page": "Email \"Prenotazione CUP\" (confirmation email)",
+        "label": "Numero di prenotazione",
+        "meaning": "booking number",
+        "do": "On the day, bring the email or the PDF. When you arrive, check in at the information desk and take a ticket from the queue machine (\"eliminacode\").",
+        "tip": "This phrase is only in the email text; the confirmation page and the PDF do not use it.",
+        "unknown": "The email says the officer asks for the booking number, but not which number that is. Most likely it is the ticket number, since the identifier is only for cancelling. The email and the PDF show both."
+      },
+      {
+        "page": "Disdetta appuntamento (cancel an appointment)",
+        "label": "Numero ticket, Codice fiscale prenotante",
+        "meaning": "ticket number, tax code of the person who booked",
+        "do": "To cancel, use \"Disdici appuntamento\" on the booking site. Enter the ticket number, and the appointment identifier in place of the tax code. Press \"Avanti\", check the summary and press \"Conferma Disdetta\" (confirm the cancellation). No security code is asked for."
+      }
     ]
   }
 }
