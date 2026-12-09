@@ -65,7 +65,9 @@ describe('AddToCalendar', () => {
     expect(link?.getAttribute('target')).toBe('_blank');
     expect(link?.textContent).toContain('opens in a new tab');
     const note = document.getElementById(link?.getAttribute('aria-describedby') ?? '');
-    expect(note?.textContent).toContain('Opens Google Calendar in a new tab');
+    expect(note?.textContent).toContain(
+      'Opens Google Calendar in a new tab and sends it the step and the date',
+    );
   });
 
   it('offers the calendar file as a download made on the device', async () => {
@@ -99,7 +101,7 @@ describe('AddToCalendar', () => {
     const label = page.querySelector('label');
 
     expect(label?.querySelector('[role="checkbox"]')).not.toBeNull();
-    expect(label?.textContent).toContain('Remind me 3 days and 1 day before');
+    expect(label?.textContent).toContain('Reminders in the file: 3 days and 1 day before, at 9:00');
   });
 
   it('says the due date', async () => {

@@ -26,11 +26,20 @@
         <span class="sr-only"> (opens in a new tab)</span>
       </a>
       <p id="calendar-google-note" class="text-xs text-muted-foreground">
-        Opens Google Calendar in a new tab.
+        Opens Google Calendar in a new tab and sends it the step and the date.
       </p>
     </div>
 
     <div class="grid gap-1">
+      <!-- The padding gives the 16 px box a tap area of at least 24 px (WCAG 2.5.8). -->
+      <label class="flex w-fit cursor-pointer items-center gap-2 py-1 text-xs">
+        <hlm-checkbox
+          inputId="calendar-reminders"
+          [checked]="reminders()"
+          (checkedChange)="reminders.set($event)"
+        />
+        Reminders in the file: 3 days and 1 day before, at 9:00
+      </label>
       <a
         hlmBtn
         variant="outline"
@@ -42,15 +51,6 @@
         Other calendars (.ics)
         <ng-icon name="lucideDownload" aria-hidden="true" />
       </a>
-      <!-- The padding gives the 16 px box a tap area of at least 24 px (WCAG 2.5.8). -->
-      <label class="flex w-fit cursor-pointer items-center gap-2 py-1 text-xs">
-        <hlm-checkbox
-          inputId="calendar-reminders"
-          [checked]="reminders()"
-          (checkedChange)="reminders.set($event)"
-        />
-        Remind me 3 days and 1 day before
-      </label>
     </div>
 
     <p class="text-xs text-muted-foreground">
