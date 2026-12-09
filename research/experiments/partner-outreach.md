@@ -44,14 +44,15 @@ We believe that at least one channel that reaches incoming unibz students before
 
 | Channel | Sent | Reply on | Grade | Conditions or reasons |
 | --- | --- | --- | --- | --- |
-| International Relations Office | 8 Dec | | | |
-| Exchange student association | 8 Dec | | | |
+| International Relations Office | 8 Dec | 9 Dec | 2 | Prefers to keep guiding incoming students internally: some steps need more guidance from the office than they first seem to, and the requirements vary per student, mainly for the residence permit and tax code. Most exchange students don't need an Italian bank account, and the SIM card alone would not justify a dedicated app |
+| Exchange student association (ESU) | 8 Dec | 9 Dec | 3 | Thinks a guide is a great idea, but the office and home universities already give students similar checklists, and most arrive knowing how to get the tax code and the abo. What students lack is the practical side of living in Bolzano (free time, the cheapest gym, where to rent a bike). Suggests keeping the bureaucracy short, with links to official sources, and focusing on such tips. Offered more ideas and help. Did not say directly that they would share it |
 
 ## Learning Card
 
 | | |
 | --- | --- |
-| **We believed that** | |
-| **We observed** | |
-| **From that we learned** | |
-| **Therefore, we will** | |
+| **We believed that** | at least one channel that reaches incoming unibz students before arrival would share an app like ours with them |
+| **We observed** |	Both channels replied within a day. The International Relations Office said no (grade 2): it prefers to guide students itself, because the residence permit and tax code depend on each student's situation. The exchange student association liked the idea and offered help, but did not say it would share the app (grade 3, with conditions). Both said the official steps are already covered by existing checklists |
+| **From that we learned** | The hypothesis holds only in a weak form: one channel is open to it, and only under a condition. The value they see is not in repeating official steps but in the practical side of living in Bolzano. This channel is not yet a confirmed way to reach students before arrival, since ESU mainly reaches students once they are here |
+| **Therefore, we will** | keep the official steps short, link to the official sources and point students to the IRO when their case differs. We will give more weight to the everyday places and tips from earlier students, take up ESU's offer of ideas, and look for another channel that reaches students before arrival |
+
