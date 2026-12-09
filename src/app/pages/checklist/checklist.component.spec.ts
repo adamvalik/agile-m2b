@@ -1,8 +1,10 @@
 import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { type Answers, saveAnswers } from '../../../core/answers';
+import type { Place } from '../../../core/place';
 import type { Step } from '../../../core/step';
 import { loadDone, saveDone } from '../../../core/progress';
+import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
 import { TODAY } from '../../today';
 import { Checklist } from './checklist.component';
@@ -63,11 +65,28 @@ const FIRST_WEEK = new Date(2027, 2, 3);
 const BEFORE_ARRIVAL = new Date(2027, 1, 18);
 const AFTER_DUE_DATE = new Date(2027, 2, 11);
 
-async function open(today = FIRST_WEEK): Promise<ComponentFixture<Checklist>> {
+/** An office for the residence permit only, so it is on the map of non-EU students only. */
+const questura: Place = {
+  id: 'questura-bolzano',
+  name: 'Questura di Bolzano',
+  category: 'office',
+  steps: ['residence-permit'],
+  address: null,
+  coordinates: { lat: 46.4983, lon: 11.3548 },
+  openingHours: null,
+  sources: [{ title: 'Official page', url: 'https://example.org/' }],
+  lastChecked: '2026-12-01',
+};
+
+async function open(
+  today = FIRST_WEEK,
+  places: Place[] = [],
+): Promise<ComponentFixture<Checklist>> {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
       { provide: STEPS, useValue: steps },
+      { provide: PLACES, useValue: places },
       { provide: TODAY, useValue: () => today },
     ],
   });
@@ -80,11 +99,12 @@ async function render(
   answers: Answers | null,
   done: string[] = [],
   today = FIRST_WEEK,
+  places: Place[] = [],
 ): Promise<HTMLElement> {
   localStorage.clear();
   if (answers) saveAnswers(answers);
   saveDone(new Set(done));
-  return (await open(today)).nativeElement as HTMLElement;
+  return (await open(today, places)).nativeElement as HTMLElement;
 }
 
 const rows = (page: HTMLElement) =>
@@ -182,6 +202,32 @@ describe('Checklist', () => {
 
     expect(rows(page)).toHaveLength(0);
     expect(page.querySelector('a[href="/intake"]')?.textContent).toContain('Answer the questions');
+  });
+
+  describe('link to the map (#134)', () => {
+    const mapLink = (page: HTMLElement) => page.querySelector('a[href="/map"]');
+
+    it('links to the map when it has a place for one of the steps', async () => {
+      const page = await render(
+        { status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' },
+        [],
+        FIRST_WEEK,
+        [questura],
+      );
+
+      expect(mapLink(page)?.textContent).toContain('Where to go: your offices on a map');
+    });
+
+    it('leaves the link out when no place is for a step on the checklist', async () => {
+      const page = await render(
+        { status: 'eu', arrivalDate: '2027-03-01', stay: 'semester' },
+        [],
+        FIRST_WEEK,
+        [questura],
+      );
+
+      expect(mapLink(page)).toBeNull();
+    });
   });
 
   describe('progress summary', () => {

@@ -59,6 +59,13 @@
     </section>
   }
 
+  @if (hasPlaces) {
+    <a hlmBtn variant="outline" routerLink="/map" class="mt-4 w-full">
+      <ng-icon name="lucideMapPin" aria-hidden="true" />
+      Where to go: your offices on a map
+    </a>
+  }
+
   <!-- The timeline (#84, design/mobile/11 and 12): a line joins today, the arrival day and the phases. -->
   <ol class="mt-8" aria-label="Your timeline">
     @for (mark of timelineMarks(); track $index) {

@@ -2,8 +2,10 @@ import { type ComponentFixture, TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { saveAnswers } from '../../../core/answers';
+import type { Place } from '../../../core/place';
 import { loadDone, saveDone } from '../../../core/progress';
 import type { Step } from '../../../core/step';
+import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
 import { Guide } from './guide.component';
 
@@ -84,11 +86,24 @@ const residencePermit: Step = {
   guide: { ...taxCode.guide, fromHome: undefined },
 };
 
-async function open(id: string): Promise<ComponentFixture<Guide>> {
+const agenzia: Place = {
+  id: 'agenzia-entrate-bolzano',
+  name: 'Agenzia delle Entrate, Bolzano office',
+  category: 'office',
+  steps: ['tax-code', 'residence-permit'],
+  address: 'Piazza Giorgio Ambrosoli 24, 39100 Bolzano',
+  coordinates: { lat: 46.4983, lon: 11.3548 },
+  openingHours: null,
+  sources: [{ title: 'Agenzia delle Entrate', url: 'https://www.agenziaentrate.gov.it/' }],
+  lastChecked: '2026-12-01',
+};
+
+async function open(id: string, places: Place[] = []): Promise<ComponentFixture<Guide>> {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
       { provide: STEPS, useValue: [residencePermit, taxCode, transportPass, withWalkthrough] },
+      { provide: PLACES, useValue: places },
     ],
   });
   const fixture = TestBed.createComponent(Guide);
@@ -97,8 +112,8 @@ async function open(id: string): Promise<ComponentFixture<Guide>> {
   return fixture;
 }
 
-async function render(id: string): Promise<HTMLElement> {
-  return (await open(id)).nativeElement as HTMLElement;
+async function render(id: string, places: Place[] = []): Promise<HTMLElement> {
+  return (await open(id, places)).nativeElement as HTMLElement;
 }
 
 const buttonNamed = (page: HTMLElement, text: string) =>
@@ -186,6 +201,50 @@ describe('Guide', () => {
 
     expect(page.querySelector('h1')?.textContent).toContain('Step not found');
     expect(page.querySelector('a[href="/checklist"]')).not.toBeNull();
+  });
+
+  describe('where to go (#134)', () => {
+    const mapLink = (page: HTMLElement) => page.querySelector('a[href^="/map"]');
+
+    it('lists the places of the step and links to them on the map', async () => {
+      saveAnswers({ status: 'eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('tax-code', [agenzia]);
+
+      expect(headings(page)).toContain('Where to go');
+      expect(page.textContent).toContain('Agenzia delle Entrate, Bolzano office');
+      expect(page.textContent).toContain('Piazza Giorgio Ambrosoli 24, 39100 Bolzano');
+      expect(mapLink(page)?.getAttribute('href')).toBe('/map?step=tax-code');
+      expect(mapLink(page)?.textContent).toContain(
+        'Show on the map: places for Get your tax code (codice fiscale)',
+      );
+    });
+
+    it('says so when a place has no address', async () => {
+      const page = await render('tax-code', [{ ...agenzia, address: null }]);
+
+      expect(page.textContent).toContain('Address unknown');
+    });
+
+    it('lists the places but does not link to the map without answers', async () => {
+      const page = await render('tax-code', [agenzia]);
+
+      expect(headings(page)).toContain('Where to go');
+      expect(mapLink(page)).toBeNull();
+    });
+
+    it('does not link to the map for a step that is not on the checklist', async () => {
+      saveAnswers({ status: 'eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('residence-permit', [agenzia]);
+
+      expect(page.textContent).toContain('Agenzia delle Entrate, Bolzano office');
+      expect(mapLink(page)).toBeNull();
+    });
+
+    it('leaves the section out when no place is for the step', async () => {
+      const page = await render('transport-pass', [agenzia]);
+
+      expect(headings(page)).not.toContain('Where to go');
+    });
   });
 
   describe('price table (#89)', () => {
