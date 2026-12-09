@@ -11,16 +11,47 @@
   "openingHours": {
     "appointment": "possible",
     "days": {
-      "mon": null,
-      "tue": null,
-      "wed": null,
-      "thu": null,
-      "fri": null,
-      "sat": null,
-      "sun": null
+      "mon": [
+        {
+          "from": "08:20",
+          "to": "19:05"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:20",
+          "to": "19:05"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:20",
+          "to": "19:05"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:20",
+          "to": "19:05"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:20",
+          "to": "19:05"
+        }
+      ],
+      "sat": [
+        {
+          "from": "08:20",
+          "to": "12:35"
+        }
+      ],
+      "sun": []
     },
     "notes": [
-      "You can book a counter slot online (Prenota turno a sportello). The opening hours are not confirmed yet."
+      "Closed on public holidays, and the hours can change in some weeks. Check Poste's office page before you go.",
+      "You can book a counter slot online (Prenota turno a sportello)."
     ]
   },
   "sources": [
