@@ -1,0 +1,84 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Infopoint Mobile, Bressanone",
+  "category": "office",
+  "steps": ["transport-pass"],
+  "address": "Via Santa Croce 10, 39042 Bressanone",
+  "coordinates": {
+    "lat": 46.7159,
+    "lon": 11.65284
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        },
+        {
+          "from": "14:00",
+          "to": "18:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        },
+        {
+          "from": "14:00",
+          "to": "18:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        },
+        {
+          "from": "14:00",
+          "to": "18:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        },
+        {
+          "from": "14:00",
+          "to": "18:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        },
+        {
+          "from": "14:00",
+          "to": "18:00"
+        }
+      ],
+      "sat": [
+        {
+          "from": "08:00",
+          "to": "13:00"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "Hours may vary on public holidays.",
+      "Not confirmed that new cards can be picked up here; ask before you go."
+    ]
+  },
+  "sources": [
+    {
+      "title": "südtirolmobil: Ticket offices",
+      "url": "https://www.suedtirolmobil.info/en/tickets/where-to-buy-tickets/suedtirolmobil-ticket-offices"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}

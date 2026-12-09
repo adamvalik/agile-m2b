@@ -45,10 +45,10 @@
 | When | What |
 | --- | --- |
 | Fri 4 Dec | Planning. Start the map sketches, the place file format and the fact checks; draft PRs open |
-| Mon 7 Dec | Sync. **Emails sent.** First version of the map live. Ask 3 students for a session on 14 December |
-| Tue 8 Dec | Public holiday |
+| Mon 7 Dec | Sync. First version of the map live. Ask 3 students for a session on 14 December |
+| Tue 8 Dec | Public holiday. **Emails sent** (a day late, see Decisions) |
 | Wed 9 Dec | Sync. Map for the steps and the calendar buttons live. Test script ready |
-| Fri 11 Dec | Sync. Everyday places and booking walkthrough live. **Reminder email** if no reply |
+| Fri 11 Dec | Sync. Everyday places and booking walkthrough live |
 | Mon 14 Dec | Sync. **Development done** in the morning; test sessions in the afternoon |
 | Tue 15 Dec | Findings and fixes; each story checked by someone who did not build it; rehearse the demo |
 | Wed 16 Dec | 12:00: stop counting replies and complete the Learning Card. Sprint Review and Retrospective |
@@ -81,7 +81,7 @@
 **User story:** As the team, we want to ask channels that already reach incoming students whether they would share an app like ours, so that we learn whether we can reach students before they arrive.
 
 - [ ] The Test Card and the grades are committed before the emails are sent
-- [ ] Both channels get the email on 7 December, and a reminder on 11 December if they have not answered
+- [x] Both channels get the email (sent on 8 December, no reminder, see Decisions)
 - [ ] Each reply is recorded with its grade and any conditions, with no names and no copied emails
 - [ ] A Learning Card is completed by the Sprint Review, also if there is no answer yet
 
@@ -117,7 +117,7 @@ The criteria in the issues stay. The last #15 criterion (someone who does not sp
 | Test Card | |
 | --- | --- |
 | **We believe that** | at least one channel that reaches incoming unibz students before arrival would share an app like ours with them |
-| **To verify that, we will** | email the International Relations Office and the exchange student association on 7 December with a short description, a link to the early version and one question: once it is ready, would you share it with incoming students, and what would it need for that? The email says we are not asking them to share it now. One reminder on 11 December |
+| **To verify that, we will** | email the International Relations Office and the exchange student association on 8 December with a short description, a link to the early version and one question: once it is ready, would you share it with incoming students, and what would it need for that? The email says we are not asking them to share it now. No reminder |
 | **And measure** | the number of replies, the grade of each, and any conditions or reasons for a no |
 | **We are right if** | at least one channel answers by 16 December, 12:00, that it would share an app like this (grade 3 or 4 of 4) |
 
@@ -136,7 +136,7 @@ Tasks become sub-issues of their story, labelled `task`, in Sprint 3. Facts are 
 | #127 | Make the calendar file and the Google Calendar link (`src/core/`, with tests) | Richard |
 | #127 | Add the two calendar buttons and check them on iPhone and Android | Adam |
 | #128 | Record and grade the replies | Laurel |
-| #128 | Send the emails and the reminder; complete the Learning Card | Adam |
+| #128 | Send the emails; complete the Learning Card | Adam |
 | #21 | Write the message | Adam |
 | #22 | Write the test script and the findings summary | Laurel |
 | #22 | Recruit 3 students and run the sessions | everyone |
@@ -153,6 +153,7 @@ Tasks become sub-issues of their story, labelled `task`, in Sprint 3. Facts are 
 | --- | --- |
 | Which kind of hypothesis is the experiment? | Mainly **desirability**: can we reach our users through a channel? It also touches feasibility (the channels as partners) and viability (support for the app over time) |
 | Where does the map come from? | **OpenStreetMap** street images, loaded only on the map page. The service sees the IP address and the map area, but no answers or progress |
+| Outreach sent a day late (8 December) | **No reminder.** The emails are read from 9 December, so a reminder on 11 December would come after two working days. We wait until 16 December, 12:00; the success criterion stays the same |
 
 ## Risks
 

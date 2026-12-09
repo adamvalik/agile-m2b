@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideArrowRight, lucidePlane } from '@ng-icons/lucide';
+import { lucideArrowRight, lucideMapPin, lucidePlane } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
@@ -13,6 +13,7 @@ import {
   checklistProgress,
   toChecklistItems,
 } from '../../../core/checklist-items';
+import { placesForSteps } from '../../../core/step-places';
 import { buildTimeline, type Phase } from '../../../core/timeline';
 import {
   arrivalLine,
@@ -26,6 +27,7 @@ import {
 } from '../../../core/timeline-view';
 import { ClearData } from '../../clear-data/clear-data.component';
 import { DoneMarks } from '../../done-marks';
+import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
 import { TODAY } from '../../today';
 
@@ -35,12 +37,13 @@ import { TODAY } from '../../today';
  * intake first. The summary at the top counts the required steps done and names the next step
  * (#80). The steps sit on a timeline (#84): before you travel, the arrival day, the first week
  * and later, with today marked on it. Each row has a checkbox to mark the step done or undo it
- * (#79); the link opens its guide.
+ * (#79); the link opens its guide. When the map has places for the student's steps, a link
+ * under the summary opens it (#134).
  */
 @Component({
   selector: 'app-checklist',
   imports: [RouterLink, NgIcon, ClearData, HlmBadgeImports, HlmButtonImports, HlmCheckboxImports],
-  providers: [provideIcons({ lucideArrowRight, lucidePlane })],
+  providers: [provideIcons({ lucideArrowRight, lucideMapPin, lucidePlane })],
   templateUrl: './checklist.component.html',
 })
 export class Checklist {
@@ -49,6 +52,9 @@ export class Checklist {
   private readonly ordered = this.answers ? buildChecklist(inject(STEPS), this.answers) : [];
 
   protected readonly marks = inject(DoneMarks);
+
+  /** Whether the map has a place for at least one step on the checklist (#134). */
+  protected readonly hasPlaces = placesForSteps(inject(PLACES), this.ordered).length > 0;
 
   /** Read once, so the next step and the timeline agree on whether the student has arrived. */
   private readonly today = inject(TODAY)();

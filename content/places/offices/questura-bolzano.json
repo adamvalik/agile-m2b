@@ -1,0 +1,71 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Questura di Bolzano, Immigration Office",
+  "category": "office",
+  "steps": ["residence-permit"],
+  "address": "Largo Giovanni Palatucci 1, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49461,
+    "lon": 11.34977
+  },
+  "openingHours": {
+    "appointment": "required",
+    "days": {
+      "mon": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        },
+        {
+          "from": "15:00",
+          "to": "17:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        },
+        {
+          "from": "15:00",
+          "to": "17:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        },
+        {
+          "from": "15:00",
+          "to": "17:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:30",
+          "to": "13:00"
+        }
+      ],
+      "sat": [],
+      "sun": []
+    },
+    "notes": [
+      "Mornings are for people with an appointment; information and appointment requests 11:00–13:00, Monday to Friday.",
+      "Tuesday to Thursday afternoons are only for collecting permits that are ready."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Polizia di Stato: Orari e uffici della Questura di Bolzano (Italian)",
+      "url": "https://questure.poliziadistato.it/servizio/orari/5730dc9d689b9214027569"
+    }
+  ],
+  "lastChecked": "2026-12-09"
+}
