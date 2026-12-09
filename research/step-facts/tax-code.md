@@ -88,7 +88,7 @@
 | Office | Address | Opening hours | Contact | Source |
 |---|---|---|---|---|
 | Ufficio Territoriale Bolzano | Piazza Giorgio Ambrosoli 24, 39100 Bolzano | Mon–Fri 8:30–13:00, by appointment; closed 13 June | +39 0471 1945111, `dp.bolzano.utbolzano@agenziaentrate.it` | [9] |
-| Ufficio Territoriale Bressanone-Brunico | Piazza del Duomo 3, 39042 Bressanone | Mon, Tue, Fri 8:30–13:00; Wed 8:00–13:00 and 13:30–15:00; Thu 8:30–13:00 and 13:30–15:00 (Thursday afternoon by phone or video call); by appointment; closed 25 May | +39 0471 1945111, `dp.bolzano.utbressanonebrunico@agenziaentrate.it` | [16] |
+| Ufficio Territoriale Bressanone-Brunico | Piazza del Duomo 3, 39042 Bressanone | Mon, Tue, Fri 8:30–13:00; Wed 8:00–13:00 and 13:30–15:00; Thu 8:30–13:00 and 13:30–15:00 (the page puts "by phone or video call" after both Thursday slots, so all of Thursday is read as by phone or video); by appointment; closed 25 May | +39 0471 1945111, `dp.bolzano.utbressanonebrunico@agenziaentrate.it` | [16] |
 | Brunico branch (Sede di Brunico) | Via Bastioni 7, 39031 Brunico | Mon–Fri 8:30–13:00; Thu also 8:00–8:30 remote only; by appointment | +39 0471 1945111 | [19] |
 
 - The Bressanone office also covers Brunico. Its Brunico branch has its own page with hours (rechecked 2026-12-09). [16][19]

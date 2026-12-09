@@ -36,7 +36,8 @@
       "thu": [
         {
           "from": "08:30",
-          "to": "13:00"
+          "to": "13:00",
+          "by": ["phone", "video"]
         },
         {
           "from": "13:30",
@@ -53,7 +54,10 @@
       "sat": [],
       "sun": []
     },
-    "notes": ["Closed on 25 May, the patron saint's day."]
+    "notes": [
+      "Thursday is by phone or video call only. For a tax code, the booking site offered in-person appointments only (checked 2026-12-05).",
+      "Closed on 25 May, the patron saint's day."
+    ]
   },
   "sources": [
     {
