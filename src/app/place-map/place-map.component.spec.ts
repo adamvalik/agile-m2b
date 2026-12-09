@@ -5,13 +5,13 @@ import { leafletFrom, type MapPin, PlaceMap } from './place-map.component';
 const pins: MapPin[] = [
   {
     id: 'agenzia-entrate-bolzano',
-    number: 1,
+    label: '1',
     name: 'Agenzia delle Entrate, Bolzano office',
     coordinates: { lat: 46.4983, lon: 11.3548 },
   },
   {
     id: 'infopoint-bus-station',
-    number: 2,
+    label: '2',
     name: 'südtirolmobil Infopoint, Bolzano bus station',
     coordinates: { lat: 46.4965, lon: 11.3585 },
   },
@@ -71,6 +71,26 @@ describe('PlaceMap', () => {
     await fixture.whenStable();
 
     expect(markers(fixture)).toHaveLength(1);
+  });
+
+  it('draws an everyday place as a square, lettered pin', async () => {
+    const fixture = await open();
+    const everyday: MapPin = {
+      id: 'unibz-main-building',
+      label: 'A',
+      name: 'unibz main building',
+      coordinates: { lat: 46.4985, lon: 11.3505 },
+      everyday: true,
+    };
+
+    fixture.componentRef.setInput('pins', [...pins, everyday]);
+    await fixture.whenStable();
+
+    const pin = markers(fixture)[2];
+    expect(pin.textContent?.trim()).toBe('A');
+    expect(pin.getAttribute('aria-label')).toBe('A. unibz main building');
+    expect(pin.querySelector('.rounded-md')).not.toBeNull();
+    expect(markers(fixture)[0].querySelector('.rounded-full')).not.toBeNull();
   });
 
   it('credits OpenStreetMap on the map', async () => {

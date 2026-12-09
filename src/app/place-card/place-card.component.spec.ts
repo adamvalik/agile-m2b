@@ -38,11 +38,11 @@ const step = (id: string, title: string) => ({ id, title }) as Step;
 const taxCode = step('tax-code', 'Get your tax code (codice fiscale)');
 const transportPass = step('transport-pass', 'Get your transport pass');
 
-function open(entry: PlaceForSteps<Step>, number = 1): ComponentFixture<PlaceCard> {
+function open(entry: PlaceForSteps<Step>, label = '1'): ComponentFixture<PlaceCard> {
   TestBed.configureTestingModule({ providers: [provideRouter([])] });
   const fixture = TestBed.createComponent(PlaceCard);
   fixture.componentRef.setInput('entry', entry);
-  fixture.componentRef.setInput('number', number);
+  fixture.componentRef.setInput('label', label);
   fixture.detectChanges();
   return fixture;
 }
@@ -52,7 +52,7 @@ const text = (fixture: ComponentFixture<PlaceCard>): string =>
 
 describe('PlaceCard', () => {
   it('names the place, its number and the student step done there', () => {
-    const fixture = open({ place: agenzia, steps: [taxCode] }, 2);
+    const fixture = open({ place: agenzia, steps: [taxCode] }, '2');
 
     const title = fixture.nativeElement.querySelector('h2');
     expect(title.textContent.trim()).toBe('Agenzia delle Entrate, Bolzano office');
@@ -145,5 +145,32 @@ describe('PlaceCard', () => {
     fixture.componentInstance.focusTitle();
 
     expect(document.activeElement).toBe(fixture.nativeElement.querySelector('h2'));
+  });
+
+  it('names the category of an everyday place in place of steps, with a square, lettered marker', () => {
+    const shop: Place = {
+      ...agenzia,
+      id: 'a-shop',
+      name: 'A shop',
+      category: 'groceries',
+      steps: [],
+      openingHours: { ...agenzia.openingHours!, appointment: 'none' },
+    };
+    const fixture = open({ place: shop, steps: [] }, 'B');
+
+    expect(text(fixture)).toContain('Everyday place: Groceries');
+    expect(text(fixture)).not.toContain('For your');
+    const marker = fixture.nativeElement.querySelector('[hlmCardAction] span');
+    expect(marker.textContent).toBe('B');
+    expect(marker.className).toContain('rounded-md');
+    // A shop needs no booking, so the card leaves that out.
+    expect(text(fixture)).not.toContain('Walk in');
+    expect(fixture.nativeElement.querySelector('[hlmBadge]')).toBeNull();
+  });
+
+  it('still says whether to book at an everyday place when booking matters', () => {
+    const fixture = open({ place: { ...agenzia, category: 'unibz', steps: [] }, steps: [] }, 'A');
+
+    expect(text(fixture)).toContain('By appointment only');
   });
 });
