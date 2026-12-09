@@ -43,10 +43,15 @@ describe('saveAnswers and loadAnswers', () => {
     });
   });
 
-  it('keep the optional age answer, including "Prefer not to say"', () => {
-    for (const under26 of ['yes', 'no', 'prefer-not-to-say'] as const) {
+  it('keep the optional age answer', () => {
+    for (const under26 of ['yes', 'no'] as const) {
       expect(loadAnswers(storageWith({ ...answers, under26 }))).toEqual({ ...answers, under26 });
     }
+  });
+
+  it('drop an old "Prefer not to say" answer, so the age question shows as skipped', () => {
+    const old = { ...answers, under26: 'prefer-not-to-say' } as unknown as Answers;
+    expect(loadAnswers(storageWith(old))).toEqual(answers);
   });
 
   it('leave out the age answer when the student skipped it', () => {

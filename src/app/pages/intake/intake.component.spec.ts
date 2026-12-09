@@ -35,7 +35,7 @@ describe('Intake', () => {
     const { page } = await render();
 
     const inputs = [...page.querySelectorAll('input, select, textarea')];
-    expect(inputs.map((input) => input.getAttribute('type'))).toEqual(Array(7).fill('radio'));
+    expect(inputs.map((input) => input.getAttribute('type'))).toEqual(Array(6).fill('radio'));
     expect(page.querySelector('#arrival-date')?.textContent).toContain('Pick a date');
 
     const questions = [...page.querySelectorAll('legend, label')].map((el) =>
@@ -52,7 +52,6 @@ describe('Intake', () => {
       'Are you under 26 when you arrive? (optional)',
       'Yes, under 26',
       'No, 26 or older',
-      'Prefer not to say',
     ]);
   });
 
@@ -100,14 +99,14 @@ describe('Intake', () => {
     const { fixture, page } = await render();
     radio(page, 'status-non-eu').click();
     radio(page, 'stay-year').click();
-    radio(page, 'under26-prefer-not-to-say').click();
+    radio(page, 'under26-yes').click();
     await submit(fixture);
 
     expect(loadAnswers()).toEqual({
       status: 'non-eu',
       arrivalDate: '2027-03-01',
       stay: 'year',
-      under26: 'prefer-not-to-say',
+      under26: 'yes',
     });
     expect(TestBed.inject(Router).url).toBe('/checklist');
     expect(page.textContent).not.toContain(INTAKE_MESSAGES.summary);

@@ -4,8 +4,11 @@ import type { Audience } from './step';
 /** How long the student stays in Bolzano (#76). Every exchange stays at least one semester. */
 export type Stay = 'semester' | 'year';
 
-/** Whether the student is under 26 on arrival (#76). The question is optional. */
-export type Under26 = 'yes' | 'no' | 'prefer-not-to-say';
+/**
+ * Whether the student is under 26 on arrival (#76). The question is optional, so skipping it is
+ * the way not to say; it has no "Prefer not to say" answer (#147).
+ */
+export type Under26 = 'yes' | 'no';
 
 /**
  * The student's answers to the intake questions. Nothing else is ever stored: no birth date
@@ -33,7 +36,7 @@ export function isStay(value: unknown): value is Stay {
 }
 
 export function isUnder26(value: unknown): value is Under26 {
-  return value === 'yes' || value === 'no' || value === 'prefer-not-to-say';
+  return value === 'yes' || value === 'no';
 }
 
 /**
