@@ -51,6 +51,31 @@ export interface Pass {
   readonly whoCanGetIt: string;
 }
 
+/** One field or choice of a booking site, in the order the site shows them (#15). */
+export interface WalkthroughItem {
+  /** The page of the site, for example "Scelta ufficio (choose the office)". */
+  readonly page: string;
+  /** The field or choice as the site writes it. */
+  readonly label: string;
+  /** What the label means in English. */
+  readonly meaning: string;
+  /** What to enter or choose. */
+  readonly do: string;
+  readonly tip?: string;
+  /** Something our sources do not answer, shown as unknown. */
+  readonly unknown?: string;
+}
+
+export interface Walkthrough {
+  /** The page where the booking starts. */
+  readonly url: string;
+  /** Date the walkthrough was last checked against the booking site, as YYYY-MM-DD. */
+  readonly lastChecked: string;
+  /** What to know before starting. */
+  readonly before: readonly string[];
+  readonly items: readonly WalkthroughItem[];
+}
+
 export interface Step {
   /** The file name without .json, for example "tax-code". */
   readonly id: string;
@@ -67,4 +92,6 @@ export interface Step {
   readonly guide: Guide;
   /** Only on the transport pass, in the order to show them. */
   readonly passes?: readonly Pass[];
+  /** Only on a step booked on a site in another language, like the tax code (#15). */
+  readonly walkthrough?: Walkthrough;
 }

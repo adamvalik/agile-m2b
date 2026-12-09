@@ -30,13 +30,15 @@ import { dueDate, stepShortName, stepsNeeding } from '../../../core/checklist-it
 import { fittingPasses, type PassAnswers, passNote } from '../../../core/passes';
 import { findStep, mainSource } from '../../../core/steps';
 import { DoneMarks } from '../../done-marks';
+import { BookingWalkthrough } from './booking-walkthrough.component';
 import { STEPS } from '../../steps';
 
 /**
  * The guide for one step (sketch 07), read from its file in content/steps/. Under the facts the
  * student marks the step done, or undoes the mark (#79, sketches 09 and 10). A step with passes
  * (the transport pass) shows them as a price table and marks the ones that fit the student (#89,
- * sketch 13).
+ * sketch 13). A step booked on an Italian-only site (the tax code) walks through the booking
+ * field by field (#146).
  */
 @Component({
   selector: 'app-guide',
@@ -47,6 +49,7 @@ import { STEPS } from '../../steps';
     HlmBadgeImports,
     HlmButtonImports,
     HlmTableImports,
+    BookingWalkthrough,
   ],
   providers: [
     provideIcons({
