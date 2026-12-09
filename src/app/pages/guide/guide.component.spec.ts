@@ -196,6 +196,41 @@ describe('Guide', () => {
     expect(headings(page)).not.toContain('From home');
   });
 
+  describe('calendar (#136)', () => {
+    const calendarButton = (page: HTMLElement) =>
+      [...page.querySelectorAll('button')].find((b) => b.textContent?.includes('Add to calendar'));
+
+    it('offers to add the deadline to a calendar next to the due chip', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('residence-permit');
+      const button = calendarButton(page);
+
+      expect(button).toBeDefined();
+      expect(button?.closest('li')?.textContent).toContain('Due ');
+    });
+
+    it('offers no calendar without an arrival date', async () => {
+      const page = await render('residence-permit');
+
+      expect(calendarButton(page)).toBeUndefined();
+    });
+
+    it('offers no calendar for a step without a deadline', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      const page = await render('tax-code');
+
+      expect(calendarButton(page)).toBeUndefined();
+    });
+
+    it('hides the calendar once the step is done', async () => {
+      saveAnswers({ status: 'non-eu', arrivalDate: '2027-03-01', stay: 'semester' });
+      saveDone(new Set(['residence-permit']));
+      const page = await render('residence-permit');
+
+      expect(calendarButton(page)).toBeUndefined();
+    });
+  });
+
   it('says so when the step does not exist', async () => {
     const page = await render('no-such-step');
 

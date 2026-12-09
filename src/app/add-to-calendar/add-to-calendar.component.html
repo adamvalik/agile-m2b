@@ -1,0 +1,60 @@
+<!-- Sits next to the due chip; the two calendar options open in a popover. -->
+<hlm-popover align="start" sideOffset="6">
+  <button hlmBtn hlmPopoverTrigger variant="outline" size="xs" type="button">
+    <ng-icon name="lucideCalendarPlus" aria-hidden="true" />
+    Add to calendar<span class="sr-only">: the deadline on {{ due() }}</span>
+  </button>
+
+  <div hlmPopoverContent class="w-72 gap-3 p-3" *hlmPopoverPortal="let ctx">
+    <div hlmPopoverHeader>
+      <p hlmPopoverTitle>Add the deadline on {{ due() }}</p>
+    </div>
+
+    <div class="grid gap-1">
+      <a
+        hlmBtn
+        variant="outline"
+        size="sm"
+        class="justify-between"
+        [href]="googleLink()"
+        target="_blank"
+        rel="noopener"
+        aria-describedby="calendar-google-note"
+      >
+        Add to Google Calendar
+        <ng-icon name="lucideExternalLink" aria-hidden="true" />
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <p id="calendar-google-note" class="text-xs text-muted-foreground">
+        Opens Google Calendar in a new tab and sends it the step and the date.
+      </p>
+    </div>
+
+    <div class="grid gap-1">
+      <!-- The padding gives the 16 px box a tap area of at least 24 px (WCAG 2.5.8). -->
+      <label class="flex w-fit cursor-pointer items-center gap-2 py-1 text-xs">
+        <hlm-checkbox
+          inputId="calendar-reminders"
+          [checked]="reminders()"
+          (checkedChange)="reminders.set($event)"
+        />
+        Reminders in the file: 3 days and 1 day before, at 9:00
+      </label>
+      <a
+        hlmBtn
+        variant="outline"
+        size="sm"
+        class="justify-between"
+        [href]="fileUrl()"
+        [attr.download]="fileName()"
+      >
+        Other calendars (.ics)
+        <ng-icon name="lucideDownload" aria-hidden="true" />
+      </a>
+    </div>
+
+    <p class="text-xs text-muted-foreground">
+      Made on this device. The app never needs your email.
+    </p>
+  </div>
+</hlm-popover>

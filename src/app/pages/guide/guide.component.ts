@@ -28,10 +28,12 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmTableImports } from '@spartan-ng/helm/table';
 import { loadAnswers } from '../../../core/answers';
 import { formatDueDate, formatLongDate, fromIsoDate } from '../../../core/arrival-date';
+import { deadlineEvent } from '../../../core/calendar';
 import { dueDate, stepShortName, stepsNeeding } from '../../../core/checklist-items';
 import { fittingPasses, type PassAnswers, passNote } from '../../../core/passes';
 import { placesForSteps } from '../../../core/step-places';
 import { findStep, mainSource } from '../../../core/steps';
+import { AddToCalendar } from '../../add-to-calendar/add-to-calendar.component';
 import { DoneMarks } from '../../done-marks';
 import { PLACES } from '../../places';
 import { STEPS } from '../../steps';
@@ -43,13 +45,15 @@ import { BookingWalkthrough } from './booking-walkthrough.component';
  * (the transport pass) shows them as a price table and marks the ones that fit the student (#89,
  * sketch 13). A step booked on an Italian-only site (the tax code) walks through the booking
  * field by field (#146). A step with places lists them under "Where to go" and links to them on
- * the map (#134).
+ * the map (#134). A step with a due date offers, next to its due chip, to put the deadline in the
+ * student's calendar until it is done (#136).
  */
 @Component({
   selector: 'app-guide',
   imports: [
     RouterLink,
     NgIcon,
+    AddToCalendar,
     HlmAlertImports,
     HlmBadgeImports,
     HlmButtonImports,
@@ -121,11 +125,18 @@ export class Guide {
     return stepsNeeding(onChecklist, this.id()).map((step) => stepShortName(step.title));
   });
 
+  private readonly arrival = this.answers ? fromIsoDate(this.answers.arrivalDate) : null;
+
   protected readonly due = computed(() => {
     const step = this.step();
-    const arrival = this.answers ? fromIsoDate(this.answers.arrivalDate) : null;
-    const date = step ? dueDate(step, arrival) : null;
+    const date = step ? dueDate(step, this.arrival) : null;
     return date ? formatDueDate(date) : null;
+  });
+
+  /** The deadline as a calendar entry, or null for a step without a due date. */
+  protected readonly deadline = computed(() => {
+    const step = this.step();
+    return step ? deadlineEvent(step, this.arrival) : null;
   });
 
   /**
