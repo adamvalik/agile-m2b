@@ -8,30 +8,56 @@
 
   <h1 class="mt-6 text-2xl font-semibold tracking-tight sm:text-3xl">Where to go</h1>
   <p class="mt-2 max-w-160 text-sm text-muted-foreground">
-    The offices for the steps on your checklist. Tap a number on the map or a place in the list to
-    see its address and opening hours.
+    The offices for the steps on your checklist. Tap a pin on the map or a place in the list to see
+    its address and opening hours.
   </p>
 
   @if (filterSteps.length === 0) {
     <p class="mt-6">
       We have not added the places for your steps yet. The guides on your checklist say where to go.
     </p>
-  } @else {
-    @if (filterSteps.length > 1) {
-      <div class="mt-6 grid max-w-90 gap-2">
-        <label hlmLabel for="place-filter">Show places for</label>
-        <hlm-select [(value)]="filter" [itemToString]="filterLabel">
-          <hlm-select-trigger buttonId="place-filter" class="w-full">
-            <hlm-select-value />
-          </hlm-select-trigger>
-          <hlm-select-content *hlmSelectPortal>
-            <hlm-select-item [value]="allSteps">All your steps</hlm-select-item>
-            @for (step of filterSteps; track step.id) {
-              <hlm-select-item [value]="step.id">{{ step.title }}</hlm-select-item>
-            }
-          </hlm-select-content>
-        </hlm-select>
-      </div>
+  }
+
+  @if (filterSteps.length > 0 || everyday.length > 0) {
+    <!-- The filter and the everyday switch (#143): side by side from 640 px, stacked below. -->
+    <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-8">
+      @if (filterSteps.length > 1) {
+        <div class="grid w-full max-w-90 gap-2">
+          <label hlmLabel for="place-filter">Show places for</label>
+          <hlm-select [(value)]="filter" [itemToString]="filterLabel">
+            <hlm-select-trigger buttonId="place-filter" class="w-full">
+              <hlm-select-value />
+            </hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-item [value]="allSteps">All your steps</hlm-select-item>
+              @for (step of filterSteps; track step.id) {
+                <hlm-select-item [value]="step.id">{{ step.title }}</hlm-select-item>
+              }
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+      }
+
+      @if (everyday.length > 0) {
+        <div class="flex items-start gap-3 sm:min-h-9 sm:items-center">
+          <!-- The checkbox takes its name from this label (spartan links them through inputId). -->
+          <label class="flex cursor-pointer items-center gap-3 text-sm font-medium">
+            <hlm-checkbox
+              inputId="everyday-places"
+              aria-describedby="everyday-places-hint"
+              [checked]="showEveryday()"
+              (checkedChange)="showEveryday.set($event)"
+            />
+            Show everyday places
+          </label>
+        </div>
+      }
+    </div>
+    @if (everyday.length > 0) {
+      <p id="everyday-places-hint" class="mt-2 max-w-160 text-sm text-muted-foreground">
+        unibz buildings, student housing, shops, pharmacies, stations and places to get a bike. They
+        have square pins with letters, and they are not steps on your checklist.
+      </p>
     }
 
     <div class="mt-6 grid gap-6 xl:grid-cols-[40rem_22.5rem] xl:gap-10">
@@ -46,30 +72,60 @@
 
       <div class="grid content-start gap-6">
         @if (selected(); as selected) {
-          <app-place-card [entry]="selected.entry" [number]="selected.number" />
+          <app-place-card [entry]="selected.entry" [label]="selected.label" />
         }
 
-        <section aria-labelledby="all-places">
-          <h2 id="all-places" class="text-lg font-semibold">All places ({{ pins().length }})</h2>
-          <ul class="mt-3 grid gap-3">
-            @for (pin of pins(); track pin.id; let index = $index) {
-              <li>
-                <button
-                  type="button"
-                  class="flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-start text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-transparent aria-pressed:bg-muted/50"
-                  [attr.aria-pressed]="pin.id === selectedId()"
-                  (click)="choose(pin.id)"
-                >
-                  <span [class]="markerClass" aria-hidden="true">{{ pin.number }}</span>
-                  <span class="grid gap-0.5">
-                    <span class="font-medium">{{ pin.name }}</span>
-                    <span class="text-muted-foreground">{{ stepTitles(index) }}</span>
-                  </span>
-                </button>
-              </li>
-            }
-          </ul>
-        </section>
+        @if (stepPins().length > 0) {
+          <section aria-labelledby="step-places">
+            <h2 id="step-places" class="text-lg font-semibold">
+              Places for your steps ({{ stepPins().length }})
+            </h2>
+            <ul class="mt-3 grid gap-3">
+              @for (pin of stepPins(); track pin.id; let index = $index) {
+                <li>
+                  <button
+                    type="button"
+                    class="flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-start text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-transparent aria-pressed:bg-muted/50"
+                    [attr.aria-pressed]="pin.id === selectedId()"
+                    (click)="choose(pin.id)"
+                  >
+                    <span [class]="stepMarkerClass" aria-hidden="true">{{ pin.label }}</span>
+                    <span class="grid gap-0.5">
+                      <span class="font-medium">{{ pin.name }}</span>
+                      <span class="text-muted-foreground">{{ stepTitles(index) }}</span>
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (showEveryday()) {
+          <section aria-labelledby="everyday-list">
+            <h2 id="everyday-list" class="text-lg font-semibold">
+              Everyday places ({{ everydayPins.length }})
+            </h2>
+            <ul class="mt-3 grid gap-3">
+              @for (pin of everydayPins; track pin.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-start text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-transparent aria-pressed:bg-muted/50"
+                    [attr.aria-pressed]="pin.id === selectedId()"
+                    (click)="choose(pin.id)"
+                  >
+                    <span [class]="everydayMarkerClass" aria-hidden="true">{{ pin.label }}</span>
+                    <span class="grid gap-0.5">
+                      <span class="font-medium">{{ pin.name }}</span>
+                      <span class="text-muted-foreground">{{ pin.category }}</span>
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
       </div>
     </div>
   }
