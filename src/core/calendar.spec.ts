@@ -5,6 +5,7 @@ import {
   calendarFileName,
   deadlineEvent,
   googleCalendarLink,
+  isIosSafari,
 } from './calendar';
 import { dueDate } from './checklist-items';
 
@@ -231,5 +232,33 @@ describe('calendarFile', () => {
 describe('calendarFileName', () => {
   it('names the file after the step', () => {
     expect(calendarFileName(eventFor())).toBe('residence-permit-deadline.ics');
+  });
+});
+
+describe('isIosSafari', () => {
+  const iphoneSafari =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+  const macSafari =
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
+  const iphoneChrome =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1';
+  const iphoneInstagram =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101';
+  const androidChrome =
+    'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+
+  it('is true for Safari on an iPhone, and on an iPad that says it is a Mac', () => {
+    expect(isIosSafari({ userAgent: iphoneSafari, maxTouchPoints: 5 })).toBe(true);
+    expect(isIosSafari({ userAgent: macSafari, maxTouchPoints: 5 })).toBe(true);
+  });
+
+  it('is false for Safari on a Mac', () => {
+    expect(isIosSafari({ userAgent: macSafari, maxTouchPoints: 0 })).toBe(false);
+  });
+
+  it('is false for other browsers on an iPhone and for Android', () => {
+    expect(isIosSafari({ userAgent: iphoneChrome, maxTouchPoints: 5 })).toBe(false);
+    expect(isIosSafari({ userAgent: iphoneInstagram, maxTouchPoints: 5 })).toBe(false);
+    expect(isIosSafari({ userAgent: androidChrome, maxTouchPoints: 5 })).toBe(false);
   });
 });

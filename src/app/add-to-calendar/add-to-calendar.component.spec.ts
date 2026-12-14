@@ -40,13 +40,30 @@ const trigger = (page: HTMLElement) =>
 const linkNamed = (page: HTMLElement, text: string) =>
   [...page.querySelectorAll('a')].find((a) => a.textContent?.includes(text));
 
-/** The calendar file behind the .ics link, as text. */
-const fileText = (page: HTMLElement) => {
-  const href = linkNamed(page, 'Other calendars')?.getAttribute('href') ?? '';
-  return decodeURIComponent(href.replace(/^data:text\/calendar;charset=utf-8,/, ''));
+/** The calendar file behind the .ics link. */
+const fileBehind = (page: HTMLElement): Blob => {
+  const blob = files.get(linkNamed(page, 'Other calendars')?.getAttribute('href') ?? '');
+  if (!blob) throw new Error('The .ics link has no file behind it');
+  return blob;
 };
 
+/** The files that have a blob URL now; a revoked URL is removed. */
+const files = new Map<string, Blob>();
+
 describe('AddToCalendar', () => {
+  beforeEach(() => {
+    files.clear();
+    let count = 0;
+    vi.spyOn(URL, 'createObjectURL').mockImplementation((file) => {
+      const url = `blob:test/${++count}`;
+      files.set(url, file as Blob);
+      return url;
+    });
+    vi.spyOn(URL, 'revokeObjectURL').mockImplementation((url) => void files.delete(url));
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
   it('shows only a small button until the student opens it', async () => {
     const fixture = await open();
     const page = fixture.nativeElement as HTMLElement;
@@ -75,17 +92,40 @@ describe('AddToCalendar', () => {
     const link = linkNamed(page, 'Other calendars (.ics)');
 
     expect(link?.getAttribute('download')).toBe('residence-permit-deadline.ics');
-    expect(link?.getAttribute('href')).toMatch(/^data:text\/calendar;/);
+    // Safari on iPhone does not open a calendar file from a data URL (#127).
+    expect(link?.getAttribute('href')).toMatch(/^blob:/);
+    expect(fileBehind(page).type).toBe('text/calendar;charset=utf-8');
     expect(link?.getAttribute('target')).toBeNull();
-    expect(fileText(page)).toContain('DTSTART;VALUE=DATE:20270310');
-    expect(fileText(page)).toContain('DTSTAMP:20270220T120000Z');
+    const text = await fileBehind(page).text();
+    expect(text).toContain('DTSTART;VALUE=DATE:20270310');
+    expect(text).toContain('DTSTAMP:20270220T120000Z');
     expect(page.textContent).toContain('Made on this device');
+  });
+
+  describe('on an iPhone (#127)', () => {
+    const iphone = (browser: string) =>
+      `Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${browser} Mobile/15E148 Safari/604.1`;
+
+    const pretendToBe = (userAgent: string) =>
+      Object.defineProperty(navigator, 'userAgent', { configurable: true, value: userAgent });
+
+    // Back to the test browser's own user agent, from its prototype.
+    afterEach(() => delete (navigator as { userAgent?: string }).userAgent);
+
+    it('opens the file in Calendar on Safari, instead of only saving it', async () => {
+      pretendToBe(iphone('Version/18.1'));
+      const page = await render();
+      const link = linkNamed(page, 'Other calendars (.ics)');
+
+      expect(link?.hasAttribute('download')).toBe(false);
+      expect(link?.getAttribute('href')).toMatch(/^blob:/);
+    });
   });
 
   it('adds the reminders to the file unless the student turns them off', async () => {
     const fixture = await open();
     const page = await openPopover(fixture);
-    expect(fileText(page).match(/BEGIN:VALARM/g)).toHaveLength(2);
+    expect((await fileBehind(page).text()).match(/BEGIN:VALARM/g)).toHaveLength(2);
 
     const box = page.querySelector<HTMLButtonElement>('[role="checkbox"]');
     expect(box?.getAttribute('aria-checked')).toBe('true');
@@ -93,7 +133,16 @@ describe('AddToCalendar', () => {
     await fixture.whenStable();
 
     expect(box?.getAttribute('aria-checked')).toBe('false');
-    expect(fileText(page)).not.toContain('BEGIN:VALARM');
+    expect(await fileBehind(page).text()).not.toContain('BEGIN:VALARM');
+    expect(files.size).toBe(1);
+  });
+
+  it('frees the calendar file when the button is gone', async () => {
+    const fixture = await open();
+    expect(files.size).toBe(1);
+
+    fixture.destroy();
+    expect(files.size).toBe(0);
   });
 
   it('names the reminder checkbox by its label', async () => {

@@ -141,7 +141,7 @@
         "page": "Scelta data/ora (choose date and time)",
         "label": "Scegli la data",
         "meaning": "choose the date",
-        "do": "Pick a day marked \"Giorno con disponibilità\" (day with free times), then press \"Scegli l'ora\" (choose the time) to see the times.",
+        "do": "Pick a day marked \"Giorno disponibile\" (day available), then press \"Scegli l'ora\" (choose the time) to see the times.",
         "tip": "The \"Scegli l'ora\" button is easy to miss."
       },
       {
