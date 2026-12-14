@@ -1,0 +1,63 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Despar supermarket, Via Museo",
+  "category": "groceries",
+  "steps": [],
+  "address": "Via Museo 2, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49966,
+    "lon": 11.3524
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "08:00",
+          "to": "19:30"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:00",
+          "to": "19:30"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:00",
+          "to": "19:30"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:00",
+          "to": "19:30"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:00",
+          "to": "19:30"
+        }
+      ],
+      "sat": [
+        {
+          "from": "08:00",
+          "to": "19:30"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "Open on some Sundays and closed or shorter on some public holidays: the store page lists the dates."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Despar: Via Museo 2 store page (Italian)",
+      "url": "https://www.despar.it/it/punto-vendita-despar/22/bolzano/"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}

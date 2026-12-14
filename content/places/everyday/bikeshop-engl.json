@@ -1,0 +1,92 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Bikeshop Engl",
+  "category": "bike",
+  "steps": [],
+  "address": "Via Cavour 20, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.50144,
+    "lon": 11.35993
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "08:30",
+          "to": "12:15"
+        },
+        {
+          "from": "15:00",
+          "to": "18:30"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:30",
+          "to": "12:15"
+        },
+        {
+          "from": "15:00",
+          "to": "18:30"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:30",
+          "to": "12:15"
+        },
+        {
+          "from": "15:00",
+          "to": "18:30"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:30",
+          "to": "12:15"
+        },
+        {
+          "from": "15:00",
+          "to": "18:30"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:30",
+          "to": "12:15"
+        },
+        {
+          "from": "15:00",
+          "to": "18:30"
+        }
+      ],
+      "sat": [
+        {
+          "from": "08:30",
+          "to": "12:30"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "Sells, rents and repairs bikes.",
+      "To rent, book ahead and bring a valid ID and a €50 cash deposit per bike."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Bikeshop Engl: opening hours (German)",
+      "url": "https://www.bikeshop-engl.it/shop_content.php?coID=19"
+    },
+    {
+      "title": "Bikeshop Engl: bike rental (German)",
+      "url": "https://www.bikeshop-engl.it/shop_content.php?coID=17"
+    },
+    {
+      "title": "South Tyrol tourism: Bike Shop Engl",
+      "url": "https://www.suedtirol.info/en/en/experiences-and-events/plp-experiences/experiences-south-tyrol/pdp-experience.smgpoi563ae0ced2a3501dc387b9848c63eed1.bike-shop-engl.bolzano-centro-bozen-zentrum"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}

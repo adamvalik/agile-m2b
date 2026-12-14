@@ -1,0 +1,73 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "unibz University Library, Bolzano city centre",
+  "category": "unibz",
+  "steps": [],
+  "address": "Piazza Università 1, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49812,
+    "lon": 11.3507
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "08:00",
+          "to": "23:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "08:00",
+          "to": "23:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "08:00",
+          "to": "23:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "08:00",
+          "to": "23:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "08:00",
+          "to": "23:00"
+        }
+      ],
+      "sat": [
+        {
+          "from": "09:00",
+          "to": "20:00"
+        }
+      ],
+      "sun": [
+        {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ]
+    },
+    "notes": [
+      "Open to everyone, but only with a student or member card after 20:00 on weekdays and after 18:00 on Saturday. Sunday is for unibz students only.",
+      "The hours change in summer and during holidays: check the library's calendar."
+    ]
+  },
+  "sources": [
+    {
+      "title": "unibz: Campus Libraries, opening hours",
+      "url": "https://www.unibz.it/en/services/library/campus-libraries"
+    },
+    {
+      "title": "unibz: Library, contacts",
+      "url": "https://www.unibz.it/en/services/library/"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}

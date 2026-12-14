@@ -1,0 +1,68 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "Sportler Bike Bolzano",
+  "category": "bike",
+  "steps": [],
+  "address": "Via Bruno Buozzi 18, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.47312,
+    "lon": 11.3249
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ],
+      "tue": [
+        {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ],
+      "wed": [
+        {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ],
+      "thu": [
+        {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ],
+      "fri": [
+        {
+          "from": "10:00",
+          "to": "18:00"
+        }
+      ],
+      "sat": [
+        {
+          "from": "09:30",
+          "to": "18:00"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "Sells and repairs bikes, and rents them for one or more days.",
+      "Shorter hours on 24 and 31 December; closed on 25 and 26 December and 1 January."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sportler: Bike Bolzano store page (Italian)",
+      "url": "https://www.sportler.com/it/lp/store/bolzano-bike"
+    },
+    {
+      "title": "South Tyrol tourism: Sportler Bike",
+      "url": "https://www.suedtirol.info/en/en/experiences-and-events/plp-experiences/experiences-south-tyrol/pdp-experience.smgpoi0fdb7903d287beaf21e5fd784b938949.sportler-bike.industriezone-bozen-zona-industriale-bolzano"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}

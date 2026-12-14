@@ -1,0 +1,84 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "unibz canteen (UniMensa), Bolzano city centre",
+  "category": "unibz",
+  "steps": [],
+  "address": "Piazza Università 1, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.49849,
+    "lon": 11.35073
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "11:30",
+          "to": "14:30"
+        },
+        {
+          "from": "18:30",
+          "to": "20:30"
+        }
+      ],
+      "tue": [
+        {
+          "from": "11:30",
+          "to": "14:30"
+        },
+        {
+          "from": "18:30",
+          "to": "20:30"
+        }
+      ],
+      "wed": [
+        {
+          "from": "11:30",
+          "to": "14:30"
+        },
+        {
+          "from": "18:30",
+          "to": "20:30"
+        }
+      ],
+      "thu": [
+        {
+          "from": "11:30",
+          "to": "14:30"
+        },
+        {
+          "from": "18:30",
+          "to": "20:30"
+        }
+      ],
+      "fri": [
+        {
+          "from": "11:30",
+          "to": "14:30"
+        },
+        {
+          "from": "18:30",
+          "to": "20:30"
+        }
+      ],
+      "sat": [
+        {
+          "from": "11:30",
+          "to": "14:30"
+        }
+      ],
+      "sun": []
+    },
+    "notes": [
+      "On the ground floor, next to the main entrance.",
+      "You pay with the SmartEat Markas app, not with the student card. Top it up before you go."
+    ]
+  },
+  "sources": [
+    {
+      "title": "unibz Study Guide: Canteens",
+      "url": "https://guide.unibz.it/en/life-on-campus/canteens"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}
