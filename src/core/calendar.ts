@@ -185,3 +185,22 @@ function utf8Size(text: string): number {
   }
   return size;
 }
+
+/** What the browser says about itself, as `navigator` gives it. */
+export interface BrowserInfo {
+  readonly userAgent: string;
+  readonly maxTouchPoints: number;
+}
+
+/**
+ * Whether the browser is Safari on an iPhone or iPad. Safari there adds a calendar file to
+ * Calendar only when the link does not ask to save it (the `download` attribute); with it, the
+ * file just goes to Downloads (#127). iPadOS says it is a Mac, so a Mac with touch counts too.
+ * Other browsers on iOS (Chrome, Firefox, Edge) and in-app browsers keep the download.
+ */
+export function isIosSafari({ userAgent, maxTouchPoints }: BrowserInfo): boolean {
+  const ios =
+    /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+  const otherBrowser = /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(userAgent);
+  return ios && /Safari\//.test(userAgent) && !otherBrowser;
+}

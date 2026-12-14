@@ -102,6 +102,26 @@ describe('AddToCalendar', () => {
     expect(page.textContent).toContain('Made on this device');
   });
 
+  describe('on an iPhone (#127)', () => {
+    const iphone = (browser: string) =>
+      `Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${browser} Mobile/15E148 Safari/604.1`;
+
+    const pretendToBe = (userAgent: string) =>
+      Object.defineProperty(navigator, 'userAgent', { configurable: true, value: userAgent });
+
+    // Back to the test browser's own user agent, from its prototype.
+    afterEach(() => delete (navigator as { userAgent?: string }).userAgent);
+
+    it('opens the file in Calendar on Safari, instead of only saving it', async () => {
+      pretendToBe(iphone('Version/18.1'));
+      const page = await render();
+      const link = linkNamed(page, 'Other calendars (.ics)');
+
+      expect(link?.hasAttribute('download')).toBe(false);
+      expect(link?.getAttribute('href')).toMatch(/^blob:/);
+    });
+  });
+
   it('adds the reminders to the file unless the student turns them off', async () => {
     const fixture = await open();
     const page = await openPopover(fixture);
