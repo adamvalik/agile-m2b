@@ -35,7 +35,8 @@ We test the app, not the student. Pre-arrival value can only be checked indirect
 
 - [ ] On the morning of the sessions, check that nothing merged since Sunday changes the flow.
 - [ ] Run through the whole script once on a phone, as the scenario student below, and time it.
-- [ ] **In the dry run, try "Add to Google Calendar" from a private tab,** on an iPhone and on an Android phone if possible. A private tab is not signed in to Google, so it will probably ask for a sign-in, and on Android the .ics file often can't be opened by Google Calendar. If either is a problem, run all sessions in a **normal tab** (see Part 2).
+- [x] **Dry run on an iPhone (Safari, 14 December):** "Add to Google Calendar" worked from a private tab, because it opened the Google app, which was already signed in. The calendar file (.ics) did **not** open, in a private or a normal tab. The app showed 29 December, as expected.
+- [ ] **Still to try on an Android phone:** both calendar options from a private tab. If Google Calendar asks for a sign-in, use a normal tab on Android (see Part 2).
 - [ ] Each team member who guides Part 5 agrees to type **their own** name and email on the booking site (see Part 5), and has the booking page open on their phone: [Prenota un appuntamento](https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento).
 - [ ] Give each participant a code. Sprint 2 participants keep their code (T1 to T3); new participants get T4, T5, T6 and so on. Use only the code in the notes.
 - [ ] Print or copy the note sheet (end of this file), one per participant. Have a timer ready (a phone stopwatch).
@@ -85,7 +86,7 @@ Ask them to open a **private or incognito tab** on their phone, so no earlier an
 
 > You're a non-EU student coming for one semester, and you arrive in 5 days. Use these answers to get to your checklist.
 
-**If the dry run showed a problem with the private tab,** use a normal tab instead. If the app already has answers saved from before, ask the participant whether you may remove them, then use "Clear my data" before you start. At the end of the session, use "Clear my data" again.
+**Use a normal tab instead** if the app does not open in the private tab, or if Google Calendar asks the participant to sign in. If the app already has answers saved from before, ask the participant whether you may remove them, then use "Clear my data" before you start. At the end of the session, use "Clear my data" again.
 
 Note anything that slows them down.
 
@@ -132,6 +133,7 @@ Say:
 - When the event is on screen, ask: "What date is it on, and what does it say?" Check that the date matches the due date in the app (**Tuesday 29 December** for arrival on 19 December), and that the description says how the deadline was counted and to follow the official source.
 - The official last day is Thursday 31 December, because 25 and 26 December are public holidays and the app doesn't skip holidays. This is expected, and the event text says so: don't note it as a mistake, but do note if the participant is confused by it.
 - Note which phone (iPhone or Android), which option, which calendar app, and whether they were asked to sign in to Google.
+- **Known problem:** on an iPhone in Safari, the .ics file did not open in the dry run. Let the participant choose freely. If they tap the file and nothing useful happens, note what they see and what they try next, then ask them to use "Add to Google Calendar". If they don't use Google Calendar, note "not saved: .ics did not open" and go on.
 - Only for the .ics file: note whether they left the reminders checkbox on (3 days and 1 day before) and whether the reminders arrived in the calendar. Google Calendar adds its own default reminders.
 - At the end of the part, ask them to delete the event (or do it with them).
 
