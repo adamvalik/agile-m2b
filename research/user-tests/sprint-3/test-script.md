@@ -30,11 +30,12 @@ We test the app, not the student. Pre-arrival value can only be checked indirect
   |---|---|---|
   | 3. Map | the map page with the office places, reachable from the checklist or a guide | #133, #131, #134 |
   | 3. Everyday places (optional) | the everyday layer with some places | #143, #142 |
-  | 4. Calendar | the calendar box in the residence permit guide | #136 |
+  | 4. Calendar | the "Add to calendar" button next to the due date in the residence permit guide | #136 |
   | 5. Booking | the walkthrough in the tax code guide | #145, #146 |
 
 - [ ] On the morning of the sessions, check that nothing merged since Sunday changes the flow.
 - [ ] Run through the whole script once on a phone, as the scenario student below, and time it.
+- [ ] **In the dry run, try "Add to Google Calendar" from a private tab,** on an iPhone and on an Android phone if possible. A private tab is not signed in to Google, so it will probably ask for a sign-in, and on Android the .ics file often can't be opened by Google Calendar. If either is a problem, run all sessions in a **normal tab** (see Part 2).
 - [ ] Each team member who guides Part 5 agrees to type **their own** name and email on the booking site (see Part 5), and has the booking page open on their phone: [Prenota un appuntamento](https://www.agenziaentrate.gov.it/portale/prenota-un-appuntamento).
 - [ ] Give each participant a code. Sprint 2 participants keep their code (T1 to T3); new participants get T4, T5, T6 and so on. Use only the code in the notes.
 - [ ] Print or copy the note sheet (end of this file), one per participant. Have a timer ready (a phone stopwatch).
@@ -54,7 +55,7 @@ We test the app, not the student. Pre-arrival value can only be checked indirect
 |---|---|
 | EU or non-EU | non-EU |
 | Stay | one semester |
-| Age | under 26 (or "Prefer not to say") |
+| Under 26 (optional question) | "Yes, under 26" |
 | Arrival date | **5 days from today** (Saturday 19 December on the day) |
 
 ## Part 0: Welcome and consent (2 min)
@@ -84,6 +85,8 @@ Ask them to open a **private or incognito tab** on their phone, so no earlier an
 
 > You're a non-EU student coming for one semester, and you arrive in 5 days. Use these answers to get to your checklist.
 
+**If the dry run showed a problem with the private tab,** use a normal tab instead. If the app already has answers saved from before, ask the participant whether you may remove them, then use "Clear my data" before you start. At the end of the session, use "Clear my data" again.
+
 Note anything that slows them down.
 
 ## Part 3: Find a place on the map (4 min, goal A)
@@ -96,7 +99,7 @@ Say each task, and wait for the answer before giving the next.
 
 | Expected answer | Notes |
 |---|---|
-| the post office Bolzano Centro (Piazza della Parrocchia 13); yes, Saturday 08:20–12:35 | Note how they reach the map (from the checklist, from the guide, or not at all), whether they use the filter "Show places for", and whether they read the note that the hours can change in holiday weeks. |
+| the post office Bolzano Centro (Piazza della Parrocchia 13); yes, Saturday 08:20–12:35 | Note how they reach the map (from the checklist, from the guide, or not at all), whether they use the filter "Show places for", and whether they read the note that the hours can change in some weeks. |
 
 **Task A2:**
 
@@ -124,10 +127,12 @@ Say:
 
 > One of your steps has a deadline. Put it in your phone's calendar so you don't forget it.
 
-- Expected: they open the residence permit (from the checklist or the map), find the calendar box in the guide, and choose "Add to Google Calendar" or "Other calendars (.ics)".
+- Expected: they open the residence permit (from the checklist or the map), find the "Add to calendar" button next to the due date in the guide, and choose "Add to Google Calendar" or "Other calendars (.ics)".
 - Ask before they save: "Is it OK to save it in your calendar? You can delete it right after." If they'd rather not, they stop at the save screen; note "not saved".
-- When the event is on screen, ask: "What date is it on, and what does it say?" Check that the date matches the due date in the app, and that the description says how the deadline was counted and to follow the official source.
-- Note which phone (iPhone or Android), which option, which calendar app, and whether the reminders were added.
+- When the event is on screen, ask: "What date is it on, and what does it say?" Check that the date matches the due date in the app (**Tuesday 29 December** for arrival on 19 December), and that the description says how the deadline was counted and to follow the official source.
+- The official last day is Thursday 31 December, because 25 and 26 December are public holidays and the app doesn't skip holidays. This is expected, and the event text says so: don't note it as a mistake, but do note if the participant is confused by it.
+- Note which phone (iPhone or Android), which option, which calendar app, and whether they were asked to sign in to Google.
+- Only for the .ics file: note whether they left the reminders checkbox on (3 days and 1 day before) and whether the reminders arrived in the calendar. Google Calendar adds its own default reminders.
 - At the end of the part, ask them to delete the event (or do it with them).
 
 ## Part 5: Book a tax code appointment (6 min, goal C)
@@ -171,7 +176,7 @@ Then say:
 
 > That's all. Thank you, this helps a lot. Is there anything else you want to tell us about the app?
 
-Make sure the private tab is closed and the test event is deleted.
+Make sure the test event is deleted and the private tab is closed. If you used a normal tab, use "Clear my data" in the app.
 
 ## After the session (10 min, both team members)
 
@@ -194,7 +199,7 @@ Team: guide _, notes _.
 | A2. Card pickup, Sunday | place: _ ; hours: _ ; hint: yes/no | |
 | A3. Directions | found: yes/no | |
 | Everyday layer (if live) | found switch: yes/no; told apart from offices: yes/no | |
-| B. Calendar | saved: yes/no; date right: yes/no; text says how counted: yes/no | phone: iPhone/Android; option: Google/.ics; app: _ ; reminders: yes/no |
+| B. Calendar | saved: yes/no; date right: yes/no; text says how counted: yes/no | phone: iPhone/Android; option: Google/.ics; app: _ ; Google sign-in asked: yes/no; reminders (.ics only): yes/no |
 | C. Booking | reached summary: yes/no; time _ min _ s; result: without help / with _ hints / stopped at _ | hesitations, unexplained Italian: |
 | D. Map / calendar / everyday places | would use: _ / _ / _ | missing: |
 
