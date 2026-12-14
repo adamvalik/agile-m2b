@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideCalendarPlus, lucideDownload, lucideExternalLink } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -38,11 +38,17 @@ export class AddToCalendar {
   protected readonly fileName = computed(() => calendarFileName(this.event()));
 
   /**
-   * The calendar file as a data URL, so the link works offline and nothing leaves the device.
-   * A browser that cannot open it saves it, and the student opens it in their calendar app.
+   * A link to the calendar file, made on the device so nothing leaves it. It is a blob URL because
+   * Safari on iPhone does not open a calendar file from a data URL.
    */
-  protected readonly fileUrl = computed(() => {
-    const text = calendarFile(this.event(), { now: this.now, reminders: this.reminders() });
-    return `data:text/calendar;charset=utf-8,${encodeURIComponent(text)}`;
-  });
+  protected readonly fileUrl = signal<string | null>(null);
+
+  constructor() {
+    effect((onCleanup) => {
+      const text = calendarFile(this.event(), { now: this.now, reminders: this.reminders() });
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+      this.fileUrl.set(url);
+      onCleanup(() => URL.revokeObjectURL(url));
+    });
+  }
 }
