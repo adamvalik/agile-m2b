@@ -1,0 +1,47 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "unibz Faculty of Engineering, NOI Techpark",
+  "category": "unibz",
+  "steps": [],
+  "address": "Via Bruno Buozzi 1, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.47917,
+    "lon": 11.32955
+  },
+  "openingHours": {
+    "appointment": "unknown",
+    "days": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": null,
+      "fri": null,
+      "sat": null,
+      "sun": null
+    },
+    "notes": [
+      "The library here is open Monday to Friday, 10:00–17:00, with other hours in summer and during holidays.",
+      "The canteen is in building D2, third floor, Via Gianni Brida 17.",
+      "Bus 10B goes there from the city centre."
+    ]
+  },
+  "sources": [
+    {
+      "title": "unibz: Campus NOI Techpark",
+      "url": "https://www.unibz.it/en/applicants/our-four-campuses/bozen-bolzano-noi-techpark"
+    },
+    {
+      "title": "unibz: Library, contacts",
+      "url": "https://www.unibz.it/en/services/library/"
+    },
+    {
+      "title": "unibz: Campus Libraries, opening hours",
+      "url": "https://www.unibz.it/en/services/library/campus-libraries"
+    },
+    {
+      "title": "unibz Study Guide: Canteens",
+      "url": "https://guide.unibz.it/en/life-on-campus/canteens"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}

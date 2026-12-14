@@ -1,0 +1,66 @@
+{
+  "$schema": "../../place.schema.json",
+  "name": "dm drugstore, Via Museo",
+  "category": "shopping",
+  "steps": [],
+  "address": "Via Museo 50-52, 39100 Bolzano",
+  "coordinates": {
+    "lat": 46.50004,
+    "lon": 11.34999
+  },
+  "openingHours": {
+    "appointment": "none",
+    "days": {
+      "mon": [
+        {
+          "from": "09:00",
+          "to": "19:30"
+        }
+      ],
+      "tue": [
+        {
+          "from": "09:00",
+          "to": "19:30"
+        }
+      ],
+      "wed": [
+        {
+          "from": "09:00",
+          "to": "19:30"
+        }
+      ],
+      "thu": [
+        {
+          "from": "09:00",
+          "to": "19:30"
+        }
+      ],
+      "fri": [
+        {
+          "from": "09:00",
+          "to": "19:30"
+        }
+      ],
+      "sat": [
+        {
+          "from": "09:00",
+          "to": "19:30"
+        }
+      ],
+      "sun": [
+        {
+          "from": "10:00",
+          "to": "19:00"
+        }
+      ]
+    },
+    "notes": ["The store page does not give the hours on public holidays."]
+  },
+  "sources": [
+    {
+      "title": "dm: Via Museo store page (Italian)",
+      "url": "https://www.dm-drogeriemarkt.it/store/i02l/bolzano-bz/via-museo-50-52"
+    }
+  ],
+  "lastChecked": "2026-12-14"
+}
