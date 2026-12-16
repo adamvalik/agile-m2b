@@ -158,7 +158,7 @@ We work in Scrum with three sprints in five weeks: Sprint 2 is one week, the oth
 | --- | --- | --- |
 | 1 | 11 to 25 November | Public app with intake and a personal, ordered checklist built from checked facts ([plan](sprints/sprint-1-plan.md)) |
 | 2 | 26 November to 2 December | Mark steps as done and see a personal timeline of the first weeks, tested with students in Bolzano ([plan](sprints/sprint-2-plan.md), [review](sprints/sprint-2-review.md), [retrospective](sprints/sprint-2-retrospective.md)) |
-| 3 | 3 to 16 December | Planned at Sprint 3 Planning |
+| 3 | 3 to 16 December | Find the places for each step on a map, add deadlines to a calendar and get through the tax code booking page, tested with students in Bolzano ([plan](sprints/sprint-3-plan.md), [review](sprints/sprint-3-review.md), [retrospective](sprints/sprint-3-retrospective.md)) |
 
 - **Backlog and task board:** [M2B Agile Processes](https://github.com/users/adamvalik/projects/1) on GitHub Projects. Stories (label `story`) and their tasks (sub-issues, label `task`) are issues in this repository, with priority (P0 to P2) and estimates in story points on stories; see [CONTRIBUTING.md](CONTRIBUTING.md#issues-and-the-board).
 - **Workflow:** Product Backlog → Sprint Backlog → In progress → In review → Ready for acceptance → Done. In review is for tasks with an open pull request; Ready for acceptance is for finished stories waiting for the Product Owner to accept them at the Sprint Review.
