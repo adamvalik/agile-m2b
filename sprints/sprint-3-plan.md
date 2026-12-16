@@ -3,7 +3,7 @@
 **Dates:** Friday 4 to Wednesday 16 December 2026 (the last sprint)
 **Board:** [M2B Agile Processes](https://github.com/users/adamvalik/projects/1)
 **Definition of Done:** [definition-of-done.md](../definition-of-done.md)
-**Input:** [Sprint 2 Review](sprint-2-review.md), [Sprint 2 Retrospective](sprint-2-retrospective.md), [user test findings](../research/user-tests/findings.md), Lab 6
+**Input:** [Sprint 2 Review](sprint-2-review.md), [Sprint 2 Retrospective](sprint-2-retrospective.md), [user test findings](../research/user-tests/sprint-2/findings.md), Lab 6
 
 ## Start
 

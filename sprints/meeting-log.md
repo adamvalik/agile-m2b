@@ -21,6 +21,40 @@ Template for a new entry:
 
 ---
 
+## 2026-12-16, Sprint 3 Retrospective (13:00–13:30)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+Full notes: [sprint-3-retrospective.md](sprint-3-retrospective.md)
+
+### Discussed and decided
+
+- **Sprint 2 improvements:** unknown facts shown as unknown and the Ready for acceptance column worked. Instead of two short syncs a week we had one long, productive working session on 9 December and kept track of the work on WhatsApp.
+- **Went well:** all 19 points delivered; the working session on 9 December; reviews and the dry run caught real bugs before the tests; an experiment, answered within a day.
+- **Difficulties:** the calendar file was not checked on enough phones; four days without a merge and a late finish, so the tests moved to 15 December; the booking walkthrough was not fully tested.
+- **Planning:** 19 planned, 19 done. As agreed, the sprint ended with the user tests, and the findings became new Product Backlog issues, so we can weigh their importance before a future sprint.
+- **Next steps:** check phone features on iPhone and Android before closing a task, plan one working session a week, and recruit new students, one without any Italian.
+- **Definition of Done:** no changes.
+
+---
+
+## 2026-12-16, Sprint 3 Review (12:30–13:00)
+
+**Attended:** Adam, Laurel, Tom, Richard
+
+Full notes: [sprint-3-review.md](sprint-3-review.md)
+
+### Discussed and decided
+
+- **Demo:** showed on the [live app](https://m2b-agile.vercel.app/) the map with the offices and the everyday places, adding a deadline to a calendar, the booking walkthrough and the small UI fixes; then the results of the experiment.
+- **Accepted stories:** #23, #127, #128, #21, #22, #123, #15, #121: 19 of 19 points. #22 and #15 are accepted with gaps in the test sessions, noted in the review.
+- **Sprint Goal:** met; three students tried the new features and both channels answered.
+- **User feedback:** every place and opening time was found and the deadline was right. Two serious problems: the calendar file on Android, and one step of the booking page. No blockers.
+- **Experiment:** the International Relations Office would not share the app; the student association (ESU) is open to it and sees more value in practical tips about living in Bolzano.
+- **Product Backlog changes:** new stories #174 to #178 cover all 20 problems from the tests; #24, #25 and #26 are supported by the tests or the experiment.
+
+---
+
 ## 2026-12-09, team sync and development (20:45–22:30)
 
 **Attended:** Adam, Laurel, Tom, Richard
