@@ -32,7 +32,7 @@ We did some research: 5 student interviews and 44 responds on a survey. They all
 
 - **Timing matters:** students who arranged the tax code from home had no delay, while those who found out on arrival waited up to 2 weeks and had no transport pass meanwhile.
 - **Scattered advice:** students rely on many sources, and peers pass on wrong tips as well as useful ones.
-- **First user tests (Sprint 2):** 3 students already in Bolzano, 1 of them non-EU, got their checklist in about a minute, named a sensible next step and followed the guides. All three rated the app 4 out of 5 for before arrival and said they would have opened it after acceptance or a few weeks before travel. The non-EU student named the order of the steps and the 8-day deadline as what they had to ask others about ([findings](research/user-tests/findings.md)).
+- **First user tests (Sprint 2):** 3 students already in Bolzano, 1 of them non-EU, got their checklist in about a minute, named a sensible next step and followed the guides. All three rated the app 4 out of 5 for before arrival and said they would have opened it after acceptance or a few weeks before travel. The non-EU student named the order of the steps and the 8-day deadline as what they had to ask others about ([findings](research/user-tests/sprint-2/findings.md)).
 
 Other observations:
 

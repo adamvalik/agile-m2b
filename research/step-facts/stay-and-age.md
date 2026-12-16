@@ -74,7 +74,7 @@ Each monthly pass runs **30 calendar days** from the day it is issued and has to
 
 | Pass | Conditions | Fits non-EU students | Source |
 |---|---|---|---|
-| U26 Fix30, U26 Fix365 | live in the EU or Switzerland, or resident in the province; Italian tax code | **yes, in practice**: a non-EU student under 26 got the U26 Pass with only a tax code (user test T1, 2026-12-02, [sessions/T1.md](../user-tests/sessions/T1.md)) | [3] |
+| U26 Fix30, U26 Fix365 | live in the EU or Switzerland, or resident in the province; Italian tax code | **yes, in practice**: a non-EU student under 26 got the U26 Pass with only a tax code (user test T1, 2026-12-02, [sprint-2/T1.md](../user-tests/sprint-2/T1.md)) | [3] |
 | Fix30 | Italian tax code only | yes | [11] |
 | Fix365 | "a resident of the European Union" or Switzerland, or work in South Tyrol; Italian tax code | **unknown**: yes if they work in South Tyrol; otherwise depends on whether living in Bolzano counts as EU residence | [4] |
 | Flex | live in the EU or Switzerland, or **work or study** in South Tyrol; Italian tax code | yes, because they study in South Tyrol | [5] |

@@ -5,7 +5,7 @@
 | Issue | #94 (part of #14) |
 | Sessions | Wed 2 December 2026, in Bolzano, with the live app on the participant's own phone |
 | Participants | 3 students already in Bolzano: T1 (non-EU, semester), T2 (EU, semester), T3 (EU, year), arrived 10 to 12 weeks ago |
-| Method | [test-script.md](test-script.md); raw notes per participant in [sessions/](sessions/) |
+| Method | [test-script.md](test-script.md); raw notes per participant in [T1.md](T1.md), [T2.md](T2.md) and [T3.md](T3.md) |
 | Written by | Laurel |
 
 No names, nationalities, exact dates or other identifying details are in this file or in the session notes.
@@ -96,9 +96,9 @@ For the team to decide in the Sprint 2 review (#14, last criterion):
 | Problems 5 to 7 (small UI issues) | grouped into one story, #121 |
 | T1 missed where things are at unibz and everyday basics | new story #123, to be confirmed with more students before building; related to #23 (map) and #25 (tips) |
 | All three would have opened the app after acceptance or a few weeks before travel | supports #21 (share the app with accepted students) and #22 (before-departure test); #22 can ask the same question with a before-departure scenario |
-| The residence permit price (about €116) was not confirmed by a student | stays as in the sources; added as an open question in [step-facts/residence-permit.md](../step-facts/residence-permit.md) |
-| U26 Pass open to a non-EU student with only a tax code | step-facts updated in #95; a Service Desk confirmation is still open ([step-facts/transport-pass.md](../step-facts/transport-pass.md), question 1) |
-| Product Vision | evidence, assumptions and ideas updated in [product-vision.md](../../product-vision.md) |
+| The residence permit price (about €116) was not confirmed by a student | stays as in the sources; added as an open question in [step-facts/residence-permit.md](../../step-facts/residence-permit.md) |
+| U26 Pass open to a non-EU student with only a tax code | step-facts updated in #95; a Service Desk confirmation is still open ([step-facts/transport-pass.md](../../step-facts/transport-pass.md), question 1) |
+| Product Vision | evidence, assumptions and ideas updated in [product-vision.md](../../../product-vision.md) |
 
 ## Limits
 
@@ -106,4 +106,4 @@ For the team to decide in the Sprint 2 review (#14, last criterion):
 - Everyone had arrived 10 to 12 weeks earlier, so their answers about before arrival rely on memory.
 - The participants already knew the steps, which makes the guide questions easier than for a new student.
 - T1's session differed from the script (past arrival date, the guide gone through together, notes written afterwards).
-- The residence permit price and travel with the receipt were not checked by a student; they still rest on the sources in [step-facts/residence-permit.md](../step-facts/residence-permit.md).
+- The residence permit price and travel with the receipt were not checked by a student; they still rest on the sources in [step-facts/residence-permit.md](../../step-facts/residence-permit.md).

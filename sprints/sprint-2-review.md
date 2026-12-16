@@ -4,7 +4,7 @@
 **Who:** Adam, Laurel, Tom, Richard
 **Live app:** [m2b-agile.vercel.app](https://m2b-agile.vercel.app/)
 **Plan:** [sprint-2-plan.md](sprint-2-plan.md), **Definition of Done:** [definition-of-done.md](../definition-of-done.md)
-**User tests:** [findings](../research/user-tests/findings.md), [test script](../research/user-tests/test-script.md)
+**User tests:** [findings](../research/user-tests/sprint-2/findings.md), [test script](../research/user-tests/sprint-2/test-script.md)
 
 This document covers which stories were completed, what we can demonstrate, whether the acceptance criteria were met, what feedback we received, and whether the Product Backlog changes. Feedback is recorded with our decision to accept, postpone or reject it.
 
@@ -25,7 +25,7 @@ A story counts only if it meets every point of the Definition of Done.
 | #12 See my first weeks as a timeline | 3 | Sketches (PR #105), phases, days left and overdue (PR #108), next step from home before arrival (PR #111), timeline screen (PR #113) | Yes |
 | #76 See the transport pass and prices that fit my stay and age | 3 | Facts for stay and age (PR #99), intake questions (PR #100), passes as data (PR #107), highlighting by status, stay and age (PR #110), Fix30 in the guide (PR #112), price table (PR #114), U26 fix after the tests (PR #119) | Yes |
 | #20 Clear my data from this device | 1 | Clear action with confirmation and a privacy note (PR #101) | Yes |
-| #14 Test the app with students already in Bolzano | 3 | Test script (PRs #109, #115), notes per session (PRs #116 to #119), [findings](../research/user-tests/findings.md) (PR #120), guide fixes (PR #122), backlog and Product Vision update (PR #124) | Yes |
+| #14 Test the app with students already in Bolzano | 3 | Test script (PRs #109, #115), notes per session (PRs #116 to #119), [findings](../research/user-tests/sprint-2/findings.md) (PR #120), guide fixes (PR #122), backlog and Product Vision update (PR #124) | Yes |
 | #7 Tax code guide | 1 | Followed without help by T3 (EU) | Yes |
 | #9 Transport pass guide | 1 | Followed without help by T2 (EU) | Yes |
 | #10 Residence permit guide | 1 | Followed with one hint by T1 (non-EU), who found nothing wrong or missing; the hint (keep the envelope open) is fixed in PR #122 | Yes |
@@ -60,11 +60,11 @@ All criteria are ticked in the issues and were confirmed during the demo.
 | #14 | 6 of 6 | 3 sessions, as planned; 1 non-EU participant |
 | #7 | 5 of 5 | |
 | #9 | 5 of 5 | |
-| #10 | 6 of 6 | Followed with one hint, and T1's session was less strict than the script (see the [limits](../research/user-tests/findings.md#limits)) |
+| #10 | 6 of 6 | Followed with one hint, and T1's session was less strict than the script (see the [limits](../research/user-tests/sprint-2/findings.md#limits)) |
 
 ## User feedback
 
-This sprint we watched three students in Bolzano use the live app on their own phones: T1 (non-EU, semester), T2 (EU, semester) and T3 (EU, full year), all arrived 10 to 12 weeks ago. Full results are in the [findings](../research/user-tests/findings.md).
+This sprint we watched three students in Bolzano use the live app on their own phones: T1 (non-EU, semester), T2 (EU, semester) and T3 (EU, full year), all arrived 10 to 12 weeks ago. Full results are in the [findings](../research/user-tests/sprint-2/findings.md).
 
 - All three got their checklist in about a minute (goal: under 5 minutes) and named a sensible next step that matched the app.
 - The tax code and transport pass guides were followed without help; the residence permit guide with one hint.
